@@ -807,4 +807,19 @@ test.describe('P7 · Docs completion baselines (Playground, Product page, Brand 
   }
 });
 
+test.describe('P8 Wave 1 · Registry my activations + buy +1 activation baselines', () => {
+  for (const theme of THEMES) {
+    for (const state of ['list', 'buy', 'success', 'empty'] as const) {
+      test(`registry-my-activations ${state} (${theme})`, async ({ page }) => {
+        await open(page, `/reference/registry-my-activations?state=${state}&theme=${theme}`);
+        await snap(
+          page.locator('[data-nds="AccountShell"]'),
+          `p8-registry-my-activations-${state}-${theme}.png`,
+        );
+      });
+    }
+  }
+});
+
+
 
