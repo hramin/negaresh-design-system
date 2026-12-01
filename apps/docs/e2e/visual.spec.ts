@@ -821,5 +821,42 @@ test.describe('P8 Wave 1 · Registry my activations + buy +1 activation baseline
   }
 });
 
+test.describe('P8 Wave 2 · Negaresh Shop product page baselines', () => {
+  for (const theme of THEMES) {
+    for (const state of ['default', 'in-cart', 'out-of-stock'] as const) {
+      test(`negaresh-product ${state} (${theme})`, async ({ page, isMobile }) => {
+        await open(page, `/reference/negaresh-product?state=${state}&theme=${theme}`);
+        // Decode below-the-fold data-URI product card images so full-page mobile captures show every illustration.
+        await page.locator('[data-negaresh-product] img').evaluateAll(async (imgs) => {
+          await Promise.all(
+            imgs.map(async (node) => {
+              const img = node as HTMLImageElement;
+              img.loading = 'eager';
+              if (!img.complete) {
+                await new Promise<void>((resolve) => {
+                  img.addEventListener('load', () => resolve(), { once: true });
+                  img.addEventListener('error', () => resolve(), { once: true });
+                });
+              }
+              await img.decode().catch(() => {});
+            }),
+          );
+        });
+        if (isMobile) {
+          // Keep the mobile purchase bar fully visible in tall full-page captures without sticky scroll drift.
+          await page.addStyleTag({
+            content: '[data-testid="mobile-sticky-bar"] { position: static !important; }',
+          });
+        }
+        await snap(
+          page.locator('[data-negaresh-product]'),
+          `p8-negaresh-product-${state}-${theme}.png`,
+        );
+      });
+    }
+  }
+});
+
+
 
 
