@@ -285,6 +285,27 @@ const STATIC_PAGES: readonly SearchDocument[] = [
     ],
   },
   {
+    id: 'page:ref-negaresh-product',
+    title: 'مرجع · صفحهٔ محصول فروشگاه نگرش',
+    summary:
+      'صفحهٔ مرجع تمام‌صفحهٔ فروشگاه نگرش شامل گالری، انتخاب ویرایش، قیمت تومانی، سبد خرید کشویی، مشخصات فنی، پرسش‌های متداول و نوار خرید موبایل.',
+    category: 'ابزارها و مرجع‌ها',
+    to: '/reference/negaresh-product',
+    keywords: [
+      'reference',
+      'negaresh',
+      'shop',
+      'product',
+      'cart',
+      'wishlist',
+      'فروشگاه',
+      'محصول',
+      'سبد خرید',
+      'ویرایش',
+      'تومان',
+    ],
+  },
+  {
     id: 'page:ref-admin',
     title: 'مرجع · پنل مدیریت سریال‌ها',
     summary: 'نمونهٔ تمام‌صفحهٔ جدول مدیریت سریال‌ها با FilterBar، DataTable و BulkActionBar.',

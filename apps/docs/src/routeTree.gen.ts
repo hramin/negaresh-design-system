@@ -43,6 +43,7 @@ import { Route as ProductsRegistryRouteImport } from './routes/products/registry
 import { Route as ProductsTestPlatformRouteImport } from './routes/products/test-platform'
 import { Route as ReferenceAssessmentReportRouteImport } from './routes/reference/assessment-report'
 import { Route as ReferenceKeycloakLoginRouteImport } from './routes/reference/keycloak-login'
+import { Route as ReferenceNegareshProductRouteImport } from './routes/reference/negaresh-product'
 import { Route as ReferenceRegistryActivationRouteImport } from './routes/reference/registry-activation'
 import { Route as ReferenceRegistryMyActivationsRouteImport } from './routes/reference/registry-my-activations'
 import { Route as BrandsBrandSlugRouteImport } from './routes/brands/$brand.$slug'
@@ -221,6 +222,12 @@ const ReferenceKeycloakLoginRoute = ReferenceKeycloakLoginRouteImport.update({
   path: '/reference/keycloak-login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReferenceNegareshProductRoute =
+  ReferenceNegareshProductRouteImport.update({
+    id: '/reference/negaresh-product',
+    path: '/reference/negaresh-product',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ReferenceRegistryActivationRoute =
   ReferenceRegistryActivationRouteImport.update({
     id: '/reference/registry-activation',
@@ -280,6 +287,7 @@ export interface FileRoutesByFullPath {
   '/products/test-platform': typeof ProductsTestPlatformRoute
   '/reference/assessment-report': typeof ReferenceAssessmentReportRoute
   '/reference/keycloak-login': typeof ReferenceKeycloakLoginRoute
+  '/reference/negaresh-product': typeof ReferenceNegareshProductRoute
   '/reference/registry-activation': typeof ReferenceRegistryActivationRoute
   '/reference/registry-my-activations': typeof ReferenceRegistryMyActivationsRoute
   '/assessment/': typeof AssessmentIndexRoute
@@ -321,6 +329,7 @@ export interface FileRoutesByTo {
   '/products/test-platform': typeof ProductsTestPlatformRoute
   '/reference/assessment-report': typeof ReferenceAssessmentReportRoute
   '/reference/keycloak-login': typeof ReferenceKeycloakLoginRoute
+  '/reference/negaresh-product': typeof ReferenceNegareshProductRoute
   '/reference/registry-activation': typeof ReferenceRegistryActivationRoute
   '/reference/registry-my-activations': typeof ReferenceRegistryMyActivationsRoute
   '/assessment': typeof AssessmentIndexRoute
@@ -363,6 +372,7 @@ export interface FileRoutesById {
   '/products/test-platform': typeof ProductsTestPlatformRoute
   '/reference/assessment-report': typeof ReferenceAssessmentReportRoute
   '/reference/keycloak-login': typeof ReferenceKeycloakLoginRoute
+  '/reference/negaresh-product': typeof ReferenceNegareshProductRoute
   '/reference/registry-activation': typeof ReferenceRegistryActivationRoute
   '/reference/registry-my-activations': typeof ReferenceRegistryMyActivationsRoute
   '/assessment/': typeof AssessmentIndexRoute
@@ -406,6 +416,7 @@ export interface FileRouteTypes {
     | '/products/test-platform'
     | '/reference/assessment-report'
     | '/reference/keycloak-login'
+    | '/reference/negaresh-product'
     | '/reference/registry-activation'
     | '/reference/registry-my-activations'
     | '/assessment/'
@@ -447,6 +458,7 @@ export interface FileRouteTypes {
     | '/products/test-platform'
     | '/reference/assessment-report'
     | '/reference/keycloak-login'
+    | '/reference/negaresh-product'
     | '/reference/registry-activation'
     | '/reference/registry-my-activations'
     | '/assessment'
@@ -488,6 +500,7 @@ export interface FileRouteTypes {
     | '/products/test-platform'
     | '/reference/assessment-report'
     | '/reference/keycloak-login'
+    | '/reference/negaresh-product'
     | '/reference/registry-activation'
     | '/reference/registry-my-activations'
     | '/assessment/'
@@ -530,6 +543,7 @@ export interface RootRouteChildren {
   ProductsTestPlatformRoute: typeof ProductsTestPlatformRoute
   ReferenceAssessmentReportRoute: typeof ReferenceAssessmentReportRoute
   ReferenceKeycloakLoginRoute: typeof ReferenceKeycloakLoginRoute
+  ReferenceNegareshProductRoute: typeof ReferenceNegareshProductRoute
   ReferenceRegistryActivationRoute: typeof ReferenceRegistryActivationRoute
   ReferenceRegistryMyActivationsRoute: typeof ReferenceRegistryMyActivationsRoute
   AssessmentIndexRoute: typeof AssessmentIndexRoute
@@ -783,6 +797,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReferenceKeycloakLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reference/negaresh-product': {
+      id: '/reference/negaresh-product'
+      path: '/reference/negaresh-product'
+      fullPath: '/reference/negaresh-product'
+      preLoaderRoute: typeof ReferenceNegareshProductRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reference/registry-activation': {
       id: '/reference/registry-activation'
       path: '/reference/registry-activation'
@@ -850,6 +871,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsTestPlatformRoute: ProductsTestPlatformRoute,
   ReferenceAssessmentReportRoute: ReferenceAssessmentReportRoute,
   ReferenceKeycloakLoginRoute: ReferenceKeycloakLoginRoute,
+  ReferenceNegareshProductRoute: ReferenceNegareshProductRoute,
   ReferenceRegistryActivationRoute: ReferenceRegistryActivationRoute,
   ReferenceRegistryMyActivationsRoute: ReferenceRegistryMyActivationsRoute,
   AssessmentIndexRoute: AssessmentIndexRoute,

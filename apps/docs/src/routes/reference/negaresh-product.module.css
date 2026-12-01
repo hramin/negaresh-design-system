@@ -1,0 +1,260 @@
+/*
+ * Page-level layout for P8 Wave 2 reference screen: Negaresh Shop Product Page.
+ * Uses only semantic --nds-* tokens and CSS logical properties (CLAUDE.md §3, D-77, D-90).
+ */
+@layer nds.patterns {
+  .frame {
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--nds-bg-canvas);
+    color: var(--nds-fg-default);
+  }
+
+  .mainLandmark {
+    flex: 1;
+    display: block;
+    padding-block: var(--nds-space-6) var(--nds-space-16);
+  }
+
+  .mainLandmark:focus {
+    outline: none;
+  }
+
+  .topBarActions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nds-space-2);
+  }
+
+  .cartTriggerLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nds-space-2);
+  }
+
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-3);
+    padding-block-end: var(--nds-space-4);
+    border-block-end: var(--nds-border-width-hairline) solid var(--nds-border-subtle);
+  }
+
+  .mastheadHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--nds-space-4);
+  }
+
+  .mastheadMeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nds-space-3);
+  }
+
+  .metaItem {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nds-space-2);
+    color: var(--nds-fg-muted);
+    font-size: var(--nds-text-sm);
+  }
+
+  .deliveryBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nds-space-4);
+    padding: var(--nds-space-4);
+    border: var(--nds-border-width-hairline) solid var(--nds-border-default);
+    border-radius: var(--nds-radius-lg);
+    background: var(--nds-bg-surface);
+  }
+
+  .deliveryInfo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-1);
+    min-inline-size: 0;
+  }
+
+  .outOfStockActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nds-space-3);
+    padding: var(--nds-space-4);
+    border: var(--nds-border-width-hairline) solid var(--nds-warning-border);
+    border-radius: var(--nds-radius-lg);
+    background: var(--nds-warning-bg);
+  }
+
+  .specsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--nds-space-5);
+    align-items: start;
+  }
+
+  .relatedGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--nds-space-5);
+  }
+
+  .sectionHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--nds-space-3);
+  }
+
+  /* Single-column cart layout inside narrow desktop Sheet (560 px) & mobile bottom Sheet */
+  .sheetCartList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-3);
+  }
+
+  .sheetCartItem {
+    display: grid;
+    grid-template-columns: var(--nds-space-16) minmax(0, 1fr);
+    gap: var(--nds-space-3);
+    padding: var(--nds-space-3);
+    border: var(--nds-border-width-hairline) solid var(--nds-border-default);
+    border-radius: var(--nds-radius-md);
+    background: var(--nds-bg-surface);
+  }
+
+  .sheetCartThumb {
+    inline-size: var(--nds-space-16);
+    block-size: var(--nds-space-16);
+    border-radius: var(--nds-radius-sm);
+    overflow: hidden;
+    background: var(--nds-bg-sunken);
+  }
+
+  .sheetCartBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-2);
+    min-inline-size: 0;
+  }
+
+  .sheetCartControls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nds-space-2);
+  }
+
+  .qtyStepper {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nds-space-1);
+    border: var(--nds-border-width-hairline) solid var(--nds-border-default);
+    border-radius: var(--nds-radius-sm);
+    background: var(--nds-bg-canvas);
+  }
+
+  .qtyValue {
+    min-inline-size: var(--nds-space-6);
+    text-align: center;
+    font-weight: var(--nds-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mobileNavList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-2);
+  }
+
+  .mobileStickyBar {
+    display: none;
+  }
+
+  @media (max-width: 899px) {
+    .mainLandmark {
+      padding-block: var(--nds-space-4) var(--nds-space-10);
+    }
+
+    .cartTriggerText {
+      position: absolute;
+      inline-size: var(--nds-border-width-hairline);
+      block-size: var(--nds-border-width-hairline);
+      padding: 0;
+      margin: calc(var(--nds-border-width-hairline) * -1);
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .specsGrid,
+    .relatedGrid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--nds-space-4);
+    }
+
+    .deliveryBar,
+    .outOfStockActions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .mobileStickyBar {
+      position: sticky;
+      inset-block-end: 0;
+      z-index: var(--nds-z-dropdown);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--nds-space-3);
+      padding-block: var(--nds-space-3)
+        calc(var(--nds-space-3) + env(safe-area-inset-bottom));
+      padding-inline: var(--nds-space-4);
+      background: color-mix(in oklab, var(--nds-bg-canvas) 94%, transparent);
+      backdrop-filter: blur(var(--nds-space-3));
+      border-block-start: var(--nds-border-width-hairline) solid var(--nds-border-default);
+    }
+
+    .mobileStickyPrice {
+      display: flex;
+      flex-direction: column;
+      gap: var(--nds-space-1);
+      min-inline-size: 0;
+    }
+
+    .mobileStickyEdition {
+      font-size: var(--nds-text-xs);
+      color: var(--nds-fg-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .deliveryBar,
+    .outOfStockActions,
+    .sheetCartItem,
+    .mobileStickyBar {
+      border-color: CanvasText;
+    }
+  }
+}
