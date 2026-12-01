@@ -36,9 +36,13 @@ jobs:
       - run: pnpm build
 
   e2e:
-    name: E2E — smoke, axe, reference parity, visual snapshots
+    name: E2E — smoke, axe, reference parity, visual snapshots (${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     # Same image as the committed baselines (apps/docs/e2e/__screenshots__): fonts and
     # rasterisation must match for the 0.1 % visual gate (docs/quality.md).
     container:
@@ -55,15 +59,15 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - name: Playwright (browsers come with the image)
-        run: pnpm test:e2e
+      - name: Playwright (browsers come with the image, shard ${{ matrix.shard }}/3)
+        run: pnpm --filter @negaresh/docs exec playwright test --trace off --shard=${{ matrix.shard }}/3
         env:
           CI: true
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-shard-${{ matrix.shard }}
           path: |
             apps/docs/playwright-report
             apps/docs/test-results
