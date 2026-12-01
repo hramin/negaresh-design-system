@@ -79,6 +79,7 @@ export const PRODUCTS_CATALOG: readonly ProductDoc[] = [
     ],
     referenceLinks: [
       { label: 'صفحهٔ مرجع فعال‌سازی رجیستری', to: '/reference/registry-activation' },
+      { label: 'صفحهٔ مرجع فعال‌سازی‌های من و خرید +۱ ظرفیت', to: '/reference/registry-my-activations' },
       { label: 'نمونهٔ مدیریت · فهرست سریال‌ها', to: '/reference/admin-serials' },
       { label: 'پوستهٔ ورود Keycloak', to: '/reference/keycloak-login' },
     ],

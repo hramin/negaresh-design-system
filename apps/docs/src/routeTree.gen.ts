@@ -44,6 +44,7 @@ import { Route as ProductsTestPlatformRouteImport } from './routes/products/test
 import { Route as ReferenceAssessmentReportRouteImport } from './routes/reference/assessment-report'
 import { Route as ReferenceKeycloakLoginRouteImport } from './routes/reference/keycloak-login'
 import { Route as ReferenceRegistryActivationRouteImport } from './routes/reference/registry-activation'
+import { Route as ReferenceRegistryMyActivationsRouteImport } from './routes/reference/registry-my-activations'
 import { Route as BrandsBrandSlugRouteImport } from './routes/brands/$brand.$slug'
 import { Route as ReferenceAdminSerialsIndexRouteImport } from './routes/reference/admin-serials/index'
 import { Route as ReferenceAdminSerialsSerialRouteImport } from './routes/reference/admin-serials/$serial'
@@ -226,6 +227,12 @@ const ReferenceRegistryActivationRoute =
     path: '/reference/registry-activation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ReferenceRegistryMyActivationsRoute =
+  ReferenceRegistryMyActivationsRouteImport.update({
+    id: '/reference/registry-my-activations',
+    path: '/reference/registry-my-activations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BrandsBrandSlugRoute = BrandsBrandSlugRouteImport.update({
   id: '/brands/$brand/$slug',
   path: '/brands/$brand/$slug',
@@ -274,6 +281,7 @@ export interface FileRoutesByFullPath {
   '/reference/assessment-report': typeof ReferenceAssessmentReportRoute
   '/reference/keycloak-login': typeof ReferenceKeycloakLoginRoute
   '/reference/registry-activation': typeof ReferenceRegistryActivationRoute
+  '/reference/registry-my-activations': typeof ReferenceRegistryMyActivationsRoute
   '/assessment/': typeof AssessmentIndexRoute
   '/brands/': typeof BrandsIndexRoute
   '/charts/': typeof ChartsIndexRoute
@@ -314,6 +322,7 @@ export interface FileRoutesByTo {
   '/reference/assessment-report': typeof ReferenceAssessmentReportRoute
   '/reference/keycloak-login': typeof ReferenceKeycloakLoginRoute
   '/reference/registry-activation': typeof ReferenceRegistryActivationRoute
+  '/reference/registry-my-activations': typeof ReferenceRegistryMyActivationsRoute
   '/assessment': typeof AssessmentIndexRoute
   '/brands': typeof BrandsIndexRoute
   '/charts': typeof ChartsIndexRoute
@@ -355,6 +364,7 @@ export interface FileRoutesById {
   '/reference/assessment-report': typeof ReferenceAssessmentReportRoute
   '/reference/keycloak-login': typeof ReferenceKeycloakLoginRoute
   '/reference/registry-activation': typeof ReferenceRegistryActivationRoute
+  '/reference/registry-my-activations': typeof ReferenceRegistryMyActivationsRoute
   '/assessment/': typeof AssessmentIndexRoute
   '/brands/': typeof BrandsIndexRoute
   '/charts/': typeof ChartsIndexRoute
@@ -397,6 +407,7 @@ export interface FileRouteTypes {
     | '/reference/assessment-report'
     | '/reference/keycloak-login'
     | '/reference/registry-activation'
+    | '/reference/registry-my-activations'
     | '/assessment/'
     | '/brands/'
     | '/charts/'
@@ -437,6 +448,7 @@ export interface FileRouteTypes {
     | '/reference/assessment-report'
     | '/reference/keycloak-login'
     | '/reference/registry-activation'
+    | '/reference/registry-my-activations'
     | '/assessment'
     | '/brands'
     | '/charts'
@@ -477,6 +489,7 @@ export interface FileRouteTypes {
     | '/reference/assessment-report'
     | '/reference/keycloak-login'
     | '/reference/registry-activation'
+    | '/reference/registry-my-activations'
     | '/assessment/'
     | '/brands/'
     | '/charts/'
@@ -518,6 +531,7 @@ export interface RootRouteChildren {
   ReferenceAssessmentReportRoute: typeof ReferenceAssessmentReportRoute
   ReferenceKeycloakLoginRoute: typeof ReferenceKeycloakLoginRoute
   ReferenceRegistryActivationRoute: typeof ReferenceRegistryActivationRoute
+  ReferenceRegistryMyActivationsRoute: typeof ReferenceRegistryMyActivationsRoute
   AssessmentIndexRoute: typeof AssessmentIndexRoute
   BrandsIndexRoute: typeof BrandsIndexRoute
   ChartsIndexRoute: typeof ChartsIndexRoute
@@ -776,6 +790,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReferenceRegistryActivationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reference/registry-my-activations': {
+      id: '/reference/registry-my-activations'
+      path: '/reference/registry-my-activations'
+      fullPath: '/reference/registry-my-activations'
+      preLoaderRoute: typeof ReferenceRegistryMyActivationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/brands/$brand/$slug': {
       id: '/brands/$brand/$slug'
       path: '/brands/$brand/$slug'
@@ -830,6 +851,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReferenceAssessmentReportRoute: ReferenceAssessmentReportRoute,
   ReferenceKeycloakLoginRoute: ReferenceKeycloakLoginRoute,
   ReferenceRegistryActivationRoute: ReferenceRegistryActivationRoute,
+  ReferenceRegistryMyActivationsRoute: ReferenceRegistryMyActivationsRoute,
   AssessmentIndexRoute: AssessmentIndexRoute,
   BrandsIndexRoute: BrandsIndexRoute,
   ChartsIndexRoute: ChartsIndexRoute,
