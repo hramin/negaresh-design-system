@@ -1,8 +1,24 @@
 {
   "name": "@negaresh/utils",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Display and input formatting for Persian products: Jalali dates (Asia/Tehran), Persian digits, Toman, phones, serials.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hramin/negaresh-design-system.git",
+    "directory": "packages/utils"
+  },
+  "homepage": "https://github.com/hramin/negaresh-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/hramin/negaresh-design-system/issues"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -13,7 +29,9 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

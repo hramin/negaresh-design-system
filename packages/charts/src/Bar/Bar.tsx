@@ -3,8 +3,6 @@ import type { ChartLegendItem, ChartTableData } from '../ChartFrame/ChartFrame.t
 import { cx } from '../internal/cx.ts';
 import { buildSeriesPatterns, SeriesPatternDefs } from '../internal/patterns.tsx';
 import {
-  type ChartDirection,
-  type ChartMode,
   createHorizontalBandScale,
   createHorizontalLinearScale,
   createVerticalBandScale,
@@ -13,8 +11,8 @@ import {
   getVizToken,
   resolveTicks,
   roundCoord,
-  type VizToneIndex,
 } from '../internal/scale.ts';
+import type { ChartDirection, ChartMode, VizToneIndex } from '../internal/types.ts';
 import { useChartMessages } from '../messages/context.tsx';
 import type { ChartMessages } from '../messages/types.ts';
 import { Band } from '../primitives/Band.tsx';
@@ -85,7 +83,10 @@ interface BarDatum {
   labelAnchor: 'start' | 'middle' | 'end';
 }
 
-function autoDomain(series: readonly BarSeries[], explicit?: readonly [number, number]): [number, number] {
+function autoDomain(
+  series: readonly BarSeries[],
+  explicit?: readonly [number, number],
+): [number, number] {
   if (explicit) return [explicit[0], explicit[1]];
   let maxVal = 0;
   for (const s of series) {
@@ -166,7 +167,9 @@ export function Bar({
 
   const isHorizontal = orientation === 'horizontal';
   const viewWidth = 560;
-  const viewHeight = isHorizontal ? Math.max(180, categories.length * (series.length > 1 ? 52 : 42) + 56) : 264;
+  const viewHeight = isHorizontal
+    ? Math.max(180, categories.length * (series.length > 1 ? 52 : 42) + 56)
+    : 264;
 
   const bars: BarDatum[] = [];
   let gridElements: React.ReactNode = null;
@@ -192,7 +195,10 @@ export function Bar({
     const resolvedTicks = resolveTicks(yScale, ticks, 5);
     const bandWidth = xBand.bandwidth();
     const gap = series.length > 1 ? 4 : 0;
-    const subWidth = Math.max(8, (bandWidth - gap * (series.length - 1)) / Math.max(1, series.length));
+    const subWidth = Math.max(
+      8,
+      (bandWidth - gap * (series.length - 1)) / Math.max(1, series.length),
+    );
 
     bandElements = bands?.map((b) => (
       <Band
@@ -216,7 +222,12 @@ export function Bar({
       return (
         <g key={`y-${tick}`}>
           <line x1={leftX} y1={y} x2={rightX} y2={y} className={styles.gridLine} />
-          <text x={roundCoord(yLabelX)} y={roundCoord(y + 4)} textAnchor="end" className={styles.axisText}>
+          <text
+            x={roundCoord(yLabelX)}
+            y={roundCoord(y + 4)}
+            textAnchor="end"
+            className={styles.axisText}
+          >
             {formatValue(tick)}
           </text>
         </g>
@@ -230,7 +241,13 @@ export function Bar({
         {categories.map((cat) => {
           const cx = roundCoord((xBand(cat.id) ?? leftX) + bandWidth / 2);
           return (
-            <text key={`cat-${cat.id}`} x={cx} y={bottomY + 22} textAnchor="middle" className={styles.categoryText}>
+            <text
+              key={`cat-${cat.id}`}
+              x={cx}
+              y={bottomY + 22}
+              textAnchor="middle"
+              className={styles.categoryText}
+            >
               {cat.shortLabel ?? cat.label}
             </text>
           );
@@ -297,7 +314,10 @@ export function Bar({
     const resolvedTicks = resolveTicks(xScale, ticks, 5);
     const bandHeight = yBand.bandwidth();
     const gap = series.length > 1 ? 3 : 0;
-    const subHeight = Math.max(8, (bandHeight - gap * (series.length - 1)) / Math.max(1, series.length));
+    const subHeight = Math.max(
+      8,
+      (bandHeight - gap * (series.length - 1)) / Math.max(1, series.length),
+    );
     const zeroX = roundCoord(xScale(resolvedDomain[0]));
 
     bandElements = bands?.map((b) => (
@@ -334,7 +354,13 @@ export function Bar({
         {categories.map((cat) => {
           const cy = roundCoord((yBand(cat.id) ?? topY) + bandHeight / 2 + 4);
           return (
-            <text key={`cat-${cat.id}`} x={roundCoord(catLabelX)} y={cy} textAnchor="end" className={styles.categoryText}>
+            <text
+              key={`cat-${cat.id}`}
+              x={roundCoord(catLabelX)}
+              y={cy}
+              textAnchor="end"
+              className={styles.categoryText}
+            >
               {cat.shortLabel ?? cat.label}
             </text>
           );

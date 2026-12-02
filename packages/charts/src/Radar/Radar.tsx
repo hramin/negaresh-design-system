@@ -10,8 +10,8 @@ import {
   getVizToken,
   normalizeDomain,
   roundCoord,
-  type VizToneIndex,
 } from '../internal/scale.ts';
+import type { VizToneIndex } from '../internal/types.ts';
 import { useChartMessages } from '../messages/context.tsx';
 import type { ChartMessages } from '../messages/types.ts';
 import styles from './Radar.module.css';
@@ -178,7 +178,11 @@ export function Radar({
   const activePoint = vertices.find((v) => v.key === activeKey);
   const readoutText = activePoint
     ? series.length > 1
-      ? m.pointReadout(activePoint.seriesLabel, activePoint.axisLabel, formatValue(activePoint.value))
+      ? m.pointReadout(
+          activePoint.seriesLabel,
+          activePoint.axisLabel,
+          formatValue(activePoint.value),
+        )
       : m.singlePointReadout(activePoint.axisLabel, formatValue(activePoint.value))
     : m.inspectHint;
 
@@ -280,7 +284,12 @@ export function Radar({
               onKeyDown={(e) => handleKeyDown(e, idx)}
             >
               <circle cx={roundCoord(pt.x)} cy={roundCoord(pt.y)} r={12} fill="transparent" />
-              <circle cx={roundCoord(pt.x)} cy={roundCoord(pt.y)} r={8.5} className={styles.focusHalo} />
+              <circle
+                cx={roundCoord(pt.x)}
+                cy={roundCoord(pt.y)}
+                r={8.5}
+                className={styles.focusHalo}
+              />
               <PointMarker
                 shape={getMarkerShape(pt.seriesIndex)}
                 cx={pt.x}

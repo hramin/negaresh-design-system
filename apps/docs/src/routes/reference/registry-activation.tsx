@@ -133,7 +133,7 @@ const COPY: Record<State, [string, string]> = {
 
 const NAV: [string, string][] = [
   ['فعال‌سازی', '#main'],
-  ['فعال‌سازی‌های من', '#activations'],
+  ['فعال‌سازی‌های من', '/reference/registry-my-activations'],
   ['خریدها', '#purchases'],
   ['پشتیبانی', '#support'],
 ];
@@ -400,7 +400,7 @@ function RegistryActivationContent() {
 
                 <Section tone="sunken" className={styles.actionsSection} data-actions="success">
                   <ButtonGroup>
-                    <LinkButton href="#" size="sm">
+                    <LinkButton href="/reference/registry-my-activations" size="sm">
                       فعال‌سازی‌های من
                     </LinkButton>
                     <Button variant="ghost" size="sm" onPress={handleResendSms}>
@@ -618,7 +618,13 @@ function RegistryHeader() {
             ltr
             aria-label={`حساب کاربری ${maskedPhone}`}
             showThemeToggle
-            items={[{ id: 'activations', label: 'فعال‌سازی‌های من', href: '#activations' }]}
+            items={[
+              {
+                id: 'activations',
+                label: 'فعال‌سازی‌های من',
+                href: '/reference/registry-my-activations',
+              },
+            ]}
             onSignOut={() => {}}
             signOutLabel="خروج"
           />

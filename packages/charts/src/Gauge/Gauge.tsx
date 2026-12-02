@@ -4,14 +4,12 @@ import type { Ref } from 'react';
 import type { ChartTableData } from '../ChartFrame/ChartFrame.tsx';
 import { cx } from '../internal/cx.ts';
 import {
-  type ChartDirection,
-  type ChartMode,
-  type ChartSeverity,
   formatChartNumber,
   normalizeDomain,
   roundCoord,
   severityStrokeToken,
 } from '../internal/scale.ts';
+import type { ChartDirection, ChartMode, ChartSeverity } from '../internal/types.ts';
 import type { ChartMessages } from '../messages/types.ts';
 import type { BandSpec, BandTone, ReferenceLineSpec } from '../primitives/types.ts';
 import styles from './Gauge.module.css';

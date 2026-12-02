@@ -11,7 +11,8 @@ import {
 import type { ReactNode, Ref } from 'react';
 import { cx } from '../internal/cx.ts';
 import { type MarkerShape, PointMarker } from '../internal/markers.tsx';
-import { getVizToken, type VizToneIndex } from '../internal/scale.ts';
+import { getVizToken } from '../internal/scale.ts';
+import type { VizToneIndex } from '../internal/types.ts';
 import { useChartMessages } from '../messages/context.tsx';
 import type { ChartMessages } from '../messages/types.ts';
 import styles from './ChartFrame.module.css';
@@ -91,13 +92,7 @@ export interface ChartFrameProps {
   ref?: Ref<HTMLElement> | undefined;
 }
 
-function DataTable({
-  table,
-  fallbackCaption,
-}: {
-  table: ChartTableData;
-  fallbackCaption: string;
-}) {
+function DataTable({ table, fallbackCaption }: { table: ChartTableData; fallbackCaption: string }) {
   return (
     <table className={styles.table}>
       <caption>{table.caption ?? fallbackCaption}</caption>

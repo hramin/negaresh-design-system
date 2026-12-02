@@ -1,0 +1,135 @@
+@layer nds.patterns {
+  .licenseGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--nds-space-4);
+    min-inline-size: 0;
+  }
+
+  .licenseCard {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .licenseBody {
+    flex: 1;
+  }
+
+  .licenseHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--nds-space-3);
+    min-inline-size: 0;
+  }
+
+  .licenseIdentity {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--nds-space-3);
+    min-inline-size: 0;
+  }
+
+  .productThumb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    inline-size: var(--nds-space-10);
+    block-size: var(--nds-space-10);
+    border-radius: var(--nds-radius-md);
+    border: var(--nds-border-width-hairline) solid var(--nds-border-subtle);
+    background: var(--nds-bg-sunken);
+    color: var(--nds-accent-fg);
+  }
+
+  .licenseActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nds-space-3);
+    margin-block-start: auto;
+  }
+
+  .priceCaption {
+    color: var(--nds-fg-muted);
+    font-size: var(--nds-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .checkoutGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--nds-space-6);
+    align-items: start;
+    min-inline-size: 0;
+  }
+
+  .stickySummary {
+    position: sticky;
+    inset-block-start: calc(var(--nds-topbar) + var(--nds-space-5));
+    min-inline-size: 0;
+  }
+
+  .receiptGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--nds-space-5);
+    align-items: start;
+    min-inline-size: 0;
+  }
+
+  .sectionHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nds-space-3);
+    min-inline-size: 0;
+  }
+
+  .mobileActionRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nds-space-2);
+  }
+
+  .dialogFooter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nds-space-3);
+    inline-size: 100%;
+  }
+
+  @media (max-width: 899px) {
+    .licenseGrid,
+    .checkoutGrid,
+    .receiptGrid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--nds-space-4);
+    }
+
+    .stickySummary {
+      position: static;
+    }
+
+    .licenseActions,
+    .mobileActionRow,
+    .dialogFooter {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .productThumb {
+      border-color: CanvasText;
+    }
+  }
+}

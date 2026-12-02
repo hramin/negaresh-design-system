@@ -4,8 +4,6 @@ import type { ChartLegendItem, ChartTableData } from '../ChartFrame/ChartFrame.t
 import { cx } from '../internal/cx.ts';
 import { getMarkerShape, PointMarker } from '../internal/markers.tsx';
 import {
-  type ChartDirection,
-  type ChartMode,
   createHorizontalPointScale,
   createVerticalLinearScale,
   formatChartNumber,
@@ -13,8 +11,8 @@ import {
   getVizToken,
   resolveTicks,
   roundCoord,
-  type VizToneIndex,
 } from '../internal/scale.ts';
+import type { ChartDirection, ChartMode, VizToneIndex } from '../internal/types.ts';
 import { useChartMessages } from '../messages/context.tsx';
 import type { ChartMessages } from '../messages/types.ts';
 import { Band } from '../primitives/Band.tsx';
@@ -99,9 +97,7 @@ interface FlatPoint {
 }
 
 /** Builds legend descriptors matching `ProfileLine`'s colours, dash patterns, and non-diamond shapes. */
-export function buildProfileLineLegend(
-  series: readonly ProfileLineSeries[],
-): ChartLegendItem[] {
+export function buildProfileLineLegend(series: readonly ProfileLineSeries[]): ChartLegendItem[] {
   return series.map((s, idx) => ({
     id: s.id,
     label: s.label,
@@ -229,7 +225,11 @@ export function ProfileLine({
   const activePoint = flatPoints.find((p) => p.key === activeKey);
   const readoutText = activePoint
     ? series.length > 1
-      ? m.pointReadout(activePoint.seriesLabel, activePoint.categoryLabel, formatValue(activePoint.value))
+      ? m.pointReadout(
+          activePoint.seriesLabel,
+          activePoint.categoryLabel,
+          formatValue(activePoint.value),
+        )
       : m.singlePointReadout(activePoint.categoryLabel, formatValue(activePoint.value))
     : m.inspectHint;
 
@@ -391,7 +391,12 @@ export function ProfileLine({
                 onKeyDown={(e) => handleKeyDown(e, idx)}
               >
                 <circle cx={roundCoord(pt.x)} cy={roundCoord(pt.y)} r={12} fill="transparent" />
-                <circle cx={roundCoord(pt.x)} cy={roundCoord(pt.y)} r={8.5} className={styles.focusHalo} />
+                <circle
+                  cx={roundCoord(pt.x)}
+                  cy={roundCoord(pt.y)}
+                  r={8.5}
+                  className={styles.focusHalo}
+                />
                 <PointMarker
                   shape={getMarkerShape(pt.seriesIndex)}
                   cx={pt.x}

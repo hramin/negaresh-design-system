@@ -79,6 +79,7 @@ export const PRODUCTS_CATALOG: readonly ProductDoc[] = [
     ],
     referenceLinks: [
       { label: 'صفحهٔ مرجع فعال‌سازی رجیستری', to: '/reference/registry-activation' },
+      { label: 'صفحهٔ مرجع فعال‌سازی‌های من و خرید +۱ ظرفیت', to: '/reference/registry-my-activations' },
       { label: 'نمونهٔ مدیریت · فهرست سریال‌ها', to: '/reference/admin-serials' },
       { label: 'پوستهٔ ورود Keycloak', to: '/reference/keycloak-login' },
     ],
@@ -147,6 +148,9 @@ export const PRODUCTS_CATALOG: readonly ProductDoc[] = [
       },
     ],
     referenceLinks: [
+      { label: 'صفحهٔ مرجع محصول فروشگاه نگرش', to: '/reference/negaresh-product' },
+      { label: 'صفحهٔ مرجع مقاله و بلوک‌های محتوای مجلهٔ نگرش', to: '/reference/negaresh-article' },
+      { label: 'صفحهٔ مرجع پروفایل متخصص تأییدشده', to: '/reference/negaresh-expert' },
       { label: 'الگوی صفحهٔ محصول و فروشگاه', to: '/patterns/commerce-catalog' },
       { label: 'الگوی مقاله و بلوک‌های محتوا', to: '/patterns/content-editorial' },
       { label: 'پوستهٔ ورود Keycloak', to: '/reference/keycloak-login' },
@@ -209,6 +213,15 @@ export const PRODUCTS_CATALOG: readonly ProductDoc[] = [
       },
     ],
     referenceLinks: [
+      {
+        label: 'صفحهٔ مرجع پاسخ‌دهی، نتیجهٔ آرام و PDF (Wellbeing-8)',
+        to: '/reference/test-platform-flow',
+      },
+      {
+        label: 'صفحهٔ مرجع نتیجهٔ آرام و نمودارهای بهزیستی',
+        to: '/reference/test-platform-flow?state=result',
+      },
+      { label: 'گزارش چاپی A4 · Wellbeing-8 (نمای آرام)', to: '/reference/assessment-report?fixture=wellbeing-8&mode=calm' },
       { label: 'گزارش چاپی A4 · MMPI-Teen-13 (حرفه‌ای)', to: '/reference/assessment-report' },
       { label: 'الگوی کاتالوگ آزمون', to: '/patterns/test-platform-catalog' },
       { label: 'پوستهٔ ورود Keycloak', to: '/reference/keycloak-login' },

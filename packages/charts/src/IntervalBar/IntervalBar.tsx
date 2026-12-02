@@ -2,15 +2,13 @@ import { type KeyboardEvent, type Ref, useRef, useState } from 'react';
 import type { ChartTableData } from '../ChartFrame/ChartFrame.tsx';
 import { cx } from '../internal/cx.ts';
 import {
-  type ChartDirection,
-  type ChartMode,
-  type ChartSeverity,
   createHorizontalLinearScale,
   formatChartNumber,
   resolveTicks,
   roundCoord,
   severityStrokeToken,
 } from '../internal/scale.ts';
+import type { ChartDirection, ChartMode, ChartSeverity } from '../internal/types.ts';
 import { useChartMessages } from '../messages/context.tsx';
 import type { ChartMessages } from '../messages/types.ts';
 import { Band } from '../primitives/Band.tsx';
@@ -368,10 +366,7 @@ export function IntervalBar({
               <div className={styles.valueCell}>
                 <span className={styles.scoreNum}>{formatValue(item.value)}</span>
                 {bandWord !== undefined && (
-                  <span
-                    className={styles.bandBadge}
-                    data-tone={badgeToneFor(item.severity, mode)}
-                  >
+                  <span className={styles.bandBadge} data-tone={badgeToneFor(item.severity, mode)}>
                     {bandWord}
                   </span>
                 )}

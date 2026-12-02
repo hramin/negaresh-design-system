@@ -25,7 +25,13 @@ export interface ChartMessages {
   /** Default active-point hint shown before keyboard/pointer inspection. */
   inspectHint: string;
   /** Screen-reader / readout phrasing for a point with confidence interval. */
-  intervalReadout: (label: string, value: string, low?: string, high?: string, band?: string) => string;
+  intervalReadout: (
+    label: string,
+    value: string,
+    low?: string,
+    high?: string,
+    band?: string,
+  ) => string;
   /** Screen-reader / readout phrasing for a series point. */
   pointReadout: (series: string, category: string, value: string) => string;
   /** Screen-reader / readout phrasing for a single-series bar/axis point. */

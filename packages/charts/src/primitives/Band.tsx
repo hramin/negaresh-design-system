@@ -28,8 +28,12 @@ export function Band({
 
   const x = roundCoord(isVertical ? Math.min(fromCoord, toCoord) : Math.min(spanStart, spanEnd));
   const y = roundCoord(isVertical ? Math.min(spanStart, spanEnd) : Math.min(fromCoord, toCoord));
-  const width = roundCoord(isVertical ? Math.abs(toCoord - fromCoord) : Math.abs(spanEnd - spanStart));
-  const height = roundCoord(isVertical ? Math.abs(spanEnd - spanStart) : Math.abs(toCoord - fromCoord));
+  const width = roundCoord(
+    isVertical ? Math.abs(toCoord - fromCoord) : Math.abs(spanEnd - spanStart),
+  );
+  const height = roundCoord(
+    isVertical ? Math.abs(spanEnd - spanStart) : Math.abs(toCoord - fromCoord),
+  );
 
   if (width <= 0 || height <= 0) return null;
 

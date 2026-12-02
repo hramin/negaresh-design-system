@@ -1,8 +1,24 @@
 {
   "name": "@negaresh/icons",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "NDS icon set: Lucide-derived SVG definitions on a 24 grid (ISC), plain data with a mirrored flag for RTL. Rendered by <Icon> in @negaresh/react.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hramin/negaresh-design-system.git",
+    "directory": "packages/icons"
+  },
+  "homepage": "https://github.com/hramin/negaresh-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/hramin/negaresh-design-system/issues"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -19,7 +35,9 @@
   },
   "files": [
     "dist",
-    "LICENSE"
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

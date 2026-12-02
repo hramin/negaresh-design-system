@@ -807,4 +807,147 @@ test.describe('P7 · Docs completion baselines (Playground, Product page, Brand 
   }
 });
 
+test.describe('P8 Wave 1 · Registry my activations + buy +1 activation baselines', () => {
+  for (const theme of THEMES) {
+    for (const state of ['list', 'buy', 'success', 'empty'] as const) {
+      test(`registry-my-activations ${state} (${theme})`, async ({ page }) => {
+        await open(page, `/reference/registry-my-activations?state=${state}&theme=${theme}`);
+        await snap(
+          page.locator('[data-nds="AccountShell"]'),
+          `p8-registry-my-activations-${state}-${theme}.png`,
+        );
+      });
+    }
+  }
+});
+
+test.describe('P8 Wave 2 · Negaresh Shop product page baselines', () => {
+  for (const theme of THEMES) {
+    for (const state of ['default', 'in-cart', 'out-of-stock'] as const) {
+      test(`negaresh-product ${state} (${theme})`, async ({ page, isMobile }) => {
+        await open(page, `/reference/negaresh-product?state=${state}&theme=${theme}`);
+        // Decode below-the-fold data-URI product card images so full-page mobile captures show every illustration.
+        await page.locator('[data-negaresh-product] img').evaluateAll(async (imgs) => {
+          await Promise.all(
+            imgs.map(async (node) => {
+              const img = node as HTMLImageElement;
+              img.loading = 'eager';
+              if (!img.complete) {
+                await new Promise<void>((resolve) => {
+                  img.addEventListener('load', () => resolve(), { once: true });
+                  img.addEventListener('error', () => resolve(), { once: true });
+                });
+              }
+              await img.decode().catch(() => {});
+            }),
+          );
+        });
+        if (isMobile) {
+          // Keep the mobile purchase bar fully visible in tall full-page captures without sticky scroll drift.
+          await page.addStyleTag({
+            content: '[data-testid="mobile-sticky-bar"] { position: static !important; }',
+          });
+        }
+        await snap(
+          page.locator('[data-negaresh-product]'),
+          `p8-negaresh-product-${state}-${theme}.png`,
+        );
+      });
+    }
+  }
+});
+
+test.describe('P8 Wave 3 · Negaresh Magazine (article + expert profile) baselines', () => {
+  for (const theme of THEMES) {
+    for (const pollState of ['open', 'voted'] as const) {
+      test(`negaresh-article ${pollState} (${theme})`, async ({ page, isMobile }) => {
+        const query = pollState === 'open' ? `theme=${theme}` : `poll=voted&theme=${theme}`;
+        await open(page, `/reference/negaresh-article?${query}`);
+        await page.locator('[data-negaresh-magazine="article"] img').evaluateAll(async (imgs) => {
+          await Promise.all(
+            imgs.map(async (node) => {
+              const img = node as HTMLImageElement;
+              img.loading = 'eager';
+              if (!img.complete) {
+                await new Promise<void>((resolve) => {
+                  img.addEventListener('load', () => resolve(), { once: true });
+                  img.addEventListener('error', () => resolve(), { once: true });
+                });
+              }
+              await img.decode().catch(() => {});
+            }),
+          );
+        });
+        if (isMobile) {
+          await page.addStyleTag({
+            content: '[data-testid="mobile-article-bar"] { position: static !important; }',
+          });
+        }
+        await snap(
+          page.locator('[data-negaresh-magazine="article"]'),
+          `p8-negaresh-article-${pollState}-${theme}.png`,
+        );
+      });
+    }
+
+    test(`negaresh-expert (${theme})`, async ({ page, isMobile }) => {
+      await open(page, `/reference/negaresh-expert?theme=${theme}`);
+      await page.locator('[data-negaresh-magazine="expert"] img').evaluateAll(async (imgs) => {
+        await Promise.all(
+          imgs.map(async (node) => {
+            const img = node as HTMLImageElement;
+            img.loading = 'eager';
+            if (!img.complete) {
+              await new Promise<void>((resolve) => {
+                img.addEventListener('load', () => resolve(), { once: true });
+                img.addEventListener('error', () => resolve(), { once: true });
+              });
+            }
+            await img.decode().catch(() => {});
+          }),
+        );
+      });
+      if (isMobile) {
+        await page.addStyleTag({
+          content: '[data-testid="mobile-expert-bar"] { position: static !important; }',
+        });
+      }
+      await snap(
+        page.locator('[data-negaresh-magazine="expert"]'),
+        `p8-negaresh-expert-${theme}.png`,
+      );
+    });
+  }
+});
+
+test.describe('P8 Wave 4 · Test platform (answering + calm result + A4 PDF) baselines', () => {
+  for (const theme of THEMES) {
+    for (const state of ['start', 'answering', 'submitted', 'result'] as const) {
+      test(`test-platform-flow ${state} (${theme})`, async ({ page, isMobile }) => {
+        const query = state === 'answering' ? `theme=${theme}` : `state=${state}&theme=${theme}`;
+        await open(page, `/reference/test-platform-flow?${query}`);
+        if (isMobile && state === 'result') {
+          await page.addStyleTag({
+            content: '[data-testid="mobile-result-bar"] { position: static !important; }',
+          });
+        }
+        await snap(
+          page.locator(`[data-test-platform-flow="${state}"]`),
+          `p8-test-platform-flow-${state}-${theme}.png`,
+        );
+      });
+    }
+  }
+
+  test('test-platform-flow print A4 calm layout', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'A4 print baselines run on desktop viewport');
+    await page.setViewportSize({ width: 794, height: 1123 });
+    await open(page, '/reference/test-platform-flow?state=print&theme=light');
+    await page.emulateMedia({ media: 'print' });
+    await snap(page.locator('[data-nds="PrintLayout"]'), 'p8-test-platform-flow-print-calm.png');
+  });
+});
+
+
+
 

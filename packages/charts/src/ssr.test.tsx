@@ -71,14 +71,22 @@ describe('@negaresh/charts Node SSR', () => {
               categories={profileCats}
               series={profileSeries}
               domain={[30, 85]}
-              referenceLines={[{ value: 50, label: '۵۰' }, { value: 65, label: '۶۵' }]}
+              referenceLines={[
+                { value: 50, label: '۵۰' },
+                { value: 65, label: '۶۵' },
+              ]}
               dividers={[{ afterCategoryId: 'L', label: 'بالینی' }]}
             />
           </ChartFrame>
 
           <ChartFrame title="ستونی" table={buildBarTable(barCats, barSeries)}>
             <Bar ariaLabel="ستونی" categories={barCats} series={barSeries} />
-            <Bar ariaLabel="افقی" orientation="horizontal" categories={barCats} series={barSeries} />
+            <Bar
+              ariaLabel="افقی"
+              orientation="horizontal"
+              categories={barCats}
+              series={barSeries}
+            />
           </ChartFrame>
 
           <ChartFrame

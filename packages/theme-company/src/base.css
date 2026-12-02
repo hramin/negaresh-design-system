@@ -53,7 +53,7 @@
 
 @layer nds.foundation {
   html {
-    font-family: var(--nds-font-sans);
+    font-family: Vazirmatn, "Vazirmatn Fallback", "Vazirmatn Fallback Linux", var(--nds-font-sans);
     font-size: 100%;
     line-height: var(--nds-leading-ui);
     color: var(--nds-fg-default);

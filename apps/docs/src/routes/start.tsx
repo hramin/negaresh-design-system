@@ -9,14 +9,24 @@ export const Route = createFileRoute('/start')({
   component: StartPage,
 });
 
-const INSTALL_SNIPPET = `pnpm add @negaresh/tokens @negaresh/theme-company @negaresh/react @negaresh/icons @negaresh/utils
-# بسته‌های اختیاری بر اساس نیاز محصول:
-pnpm add @negaresh/charts @negaresh/assessment @negaresh/patterns`;
+const INSTALL_SNIPPET = `# بسته‌های پایه برای همهٔ محصولات شرکتی (رجیستری، سایت اصلی نگرش، پلتفرم آزمون)
+pnpm add @negaresh/tokens@1.0.0 @negaresh/theme-company@1.0.0 @negaresh/react@1.0.0 @negaresh/icons@1.0.0 @negaresh/utils@1.0.0
 
-const CSS_SNIPPET = `/* app.css — لایه‌های آبشاری NDS همیشه پیش از استایل اختصاصی برنامه می‌آیند (CLAUDE.md §6) */
+# بسته‌های اختیاری بر اساس نیاز محصول:
+pnpm add @negaresh/patterns@1.0.0
+pnpm add @negaresh/charts@1.0.0 @negaresh/assessment@1.0.0`;
+
+const CSS_SNIPPET = `/* app.css — ترتیب الزامی لایه‌های آبشاری NDS در بسته‌های ساخته‌شدهٔ ۱.۰.۰ (CLAUDE.md §6) */
+/* ۱) پوستهٔ شرکتی (توکن‌ها + وزیرمتن خودمیزبان + فونت جایگزین هم‌اندازه + ترتیب @layer) */
 @import "@negaresh/theme-company";
 
-/* استایل اختصاصی محصول بیرون از لایه‌های @layer nds.* قرار می‌گیرد */`;
+/* ۲) استایل بسته‌های نصب‌شده (خارج از مونوپو باید صریح وارد شوند) */
+@import "@negaresh/react/styles.css";
+@import "@negaresh/charts/styles.css";      /* فقط پلتفرم آزمون / گزارش‌ها */
+@import "@negaresh/assessment/styles.css";  /* فقط پلتفرم آزمون / روانما */
+@import "@negaresh/patterns/styles.css";    /* در صورت استفاده از @negaresh/patterns */
+
+/* ۳) استایل اختصاصی محصول همیشه پس از لایه‌های @layer nds.* قرار می‌گیرد */`;
 
 const ROOT_SNIPPET = `import {
   ThemeProvider,
@@ -27,6 +37,7 @@ const ROOT_SNIPPET = `import {
   themeAttribute,
 } from '@negaresh/react';
 import { faMessages } from '@negaresh/react/messages/fa';
+import vazirmatnWoff2 from '@negaresh/theme-company/fonts/vazirmatn-subset.woff2?url';
 
 // ۱) روی سرور: کوکی تم را بخوانید و data-theme را روی <html> بنشانید (بدون پرش رنگی)
 const initialTheme = readThemeCookie(request.headers.get('cookie')) ?? 'system';
@@ -35,6 +46,8 @@ export function Document({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl" data-theme={themeAttribute(initialTheme)}>
       <head>
+        {/* پیش‌بارگذاری فونت خودمیزبان وزیرمتن (۶۹٫۹۱ KB، بدون CDN خارجی) */}
+        <link rel="preload" as="font" type="font/woff2" href={vazirmatnWoff2} crossOrigin="anonymous" />
         {/* ۲) ترجمهٔ فارسی داخلی ۲۳ بستهٔ React Aria پیش از hydration (D-97) */}
         <ReactAriaLocalizationScript />
       </head>
@@ -71,7 +84,7 @@ function StartPage() {
       <header className={styles.header}>
         <Inline gap="2" align="center">
           <Badge tone="accent" size="sm">
-            راهنمای راه‌اندازی
+            راهنمای راه‌اندازی و تحویل v1.0.0
           </Badge>
           <Badge tone="neutral" size="sm">
             React 19 · TanStack Start · SSR
@@ -79,8 +92,10 @@ function StartPage() {
         </Inline>
         <Heading level={1}>شروع کار با دیزاین سیستم نگرش</Heading>
         <Text as="p" size="lg" tone="muted" leading="text" measure>
-          چگونه بسته‌های <Ltr>@negaresh/*</Ltr> را در یک برنامهٔ محصولی نصب، پیکربندی و بدون پرش
-          تم در رندر سرور (SSR) اجرا کنیم.
+          چگونه بسته‌های نسخهٔ <Ltr>1.0.0</Ltr> از <Ltr>@negaresh/*</Ltr> را در برنامه‌های محصولی
+          (رجیستری، فروشگاه و مجلهٔ نگرش، پلتفرم آزمون و روانما) نصب، پیکربندی و بدون پرش تم یا CLS
+          در رندر سرور (SSR) اجرا کنیم. راهنمای کامل تحویل تیم‌های محصول در{' '}
+          <code className={styles.code}>docs/handoff-v1.md</code> نگهداری می‌شود.
         </Text>
       </header>
 
@@ -97,18 +112,21 @@ function StartPage() {
 
       <section className={styles.section} aria-labelledby="step-css">
         <Heading level={2} id="step-css">
-          ۲. فونت خودمیزبان و لایه‌های CSS
+          ۲. فونت خودمیزبان، حفاظ CLS و ترتیب لایه‌های CSS
         </Heading>
         <Text as="p" size="md" tone="muted" leading="text" measure>
           بستهٔ <code className={styles.code}>@negaresh/theme-company</code> به‌طور یکجا متغیرهای
           توکن (<code className={styles.code}>company.css</code>)، فونت زیرمجموعه‌شدهٔ{' '}
-          <strong>وزیرمتن</strong> (بدون نیاز به CDN خارجی) و ترتیب لایه‌های{' '}
+          <strong>وزیرمتن</strong> (۶۹٫۹۱ کیلوبایت، بدون CDN خارجی)، قواعد{' '}
+          <code className={styles.code}>@font-face</code> جایگزین هم‌اندازه برای جلوگیری از پرش
+          چیدمان روی شبکهٔ Slow 4G و ترتیب لایه‌های{' '}
           <code className={styles.codeWrap}>
             @layer nds.reset, nds.foundation, nds.components, nds.patterns, nds.utilities
           </code>{' '}
-          را بارگذاری می‌کند.
+          را بارگذاری می‌کند. در بسته‌های ساخته‌شدهٔ <Ltr>1.0.0</Ltr>، فایل‌های{' '}
+          <code className={styles.code}>styles.css</code> هر بسته را بلافاصله پس از پوسته وارد کنید.
         </Text>
-        <CodeBlock code={CSS_SNIPPET} label="وارد کردن پوسته در CSS اصلی" copyLabel="کپی CSS" />
+        <CodeBlock code={CSS_SNIPPET} label="ترتیب وارد کردن CSS در محصول" copyLabel="کپی CSS" />
       </section>
 
       <section className={styles.section} aria-labelledby="step-provider">
@@ -124,7 +142,7 @@ function StartPage() {
         </Text>
         <CodeBlock
           code={ROOT_SNIPPET}
-          label="سند ریشه (SSR + ThemeProvider + D-97)"
+          label="سند ریشه (SSR + ThemeProvider + D-97 + Font Preload)"
           copyLabel="کپی نمونهٔ ریشه"
         />
         <InlineAlert tone="info" title="پیام‌های فارسی کامپوننت‌ها (D-94 و D-97)">
@@ -147,20 +165,39 @@ function StartPage() {
         <CodeBlock code={FORMATTING_SNIPPET} label="نمونهٔ @negaresh/utils" copyLabel="کپی نمونه" />
       </section>
 
+      <section className={styles.section} aria-labelledby="step-handoff">
+        <Heading level={2} id="step-handoff">
+          ۵. تحویل به تیم‌های محصول، بهداشت باندل و چک‌لیست پیش از تولید
+        </Heading>
+        <Text as="p" size="md" tone="muted" leading="text" measure>
+          پشتهٔ فنی رسمی همهٔ محصولات روی <strong>TanStack Start 1.x + React 19</strong> قفل شده است
+          (فاز P8). برای نگهداری LCP زیر ۲٫۵ ثانیه روی موبایل، برنامه‌های محصولی نباید کد پوستهٔ
+          مستندات، فهرست جست‌وجو یا <code className={styles.code}>@negaresh/*/fixtures</code> را در
+          باندل تولیدی وارد کنند و باید پشت nginx داخلی با HTTP/2 و فشرده‌سازی Brotli/gzip سرو شوند.
+        </Text>
+        <InlineAlert tone="warning" title="چک‌لیست الزامی دستگاه واقعی پیش از انتشار محصول">
+          پیش از عرضهٔ عمومی هر محصول، چک‌لیست دستی <code className={styles.code}>docs/handoff-v1.md</code>{' '}
+          شامل آزمون صفحه‌خوان (NVDA/Firefox، VoiceOver/iOS، TalkBack/Android)، گوشی اندروید
+          اقتصادی واقعی، Windows High Contrast، بزرگ‌نمایی ۲۰۰٪ / عرض ۳۲۰px، تکمیل خودکار پیامک OTP
+          و استقرار فایل <code className={styles.code}>negaresh-keycloak-theme.jar</code> روی Keycloak 26+
+          را تکمیل کنید.
+        </InlineAlert>
+      </section>
+
       <section className={styles.section} aria-labelledby="next-links">
         <Heading level={2} id="next-links">
-          گام‌های بعدی
+          گام‌های بعدی و منابع تحویل
         </Heading>
         <div className={fStyles.grid3}>
           <Surface>
             <Section>
               <Stack gap="2">
-                <Heading level={3}>توکن‌ها و رنگ</Heading>
+                <Heading level={3}>نقشهٔ الگوها به تفکیک محصول</Heading>
                 <Text size="sm" tone="muted">
-                  ۱۱۸ متغیر CSS با کنتراست تضمینی در روشن و تیره.
+                  رجیستری، فروشگاه و مجلهٔ نگرش، پلتفرم آزمون و جایگاه برند روانما با صفحه‌های مرجع.
                 </Text>
-                <Link to="/tokens" className={styles.link}>
-                  مشاهدهٔ همهٔ توکن‌ها
+                <Link to="/products" className={styles.link}>
+                  مشاهدهٔ راهنمای محصولات
                 </Link>
               </Stack>
             </Section>
@@ -168,12 +205,12 @@ function StartPage() {
           <Surface>
             <Section>
               <Stack gap="2">
-                <Heading level={3}>آداپتور فرم</Heading>
+                <Heading level={3}>یادداشت‌های انتشار و مهاجرت v1.0.0</Heading>
                 <Text size="sm" tone="muted">
-                  الگوی اتصال فیلدهای NDS به TanStack Form و Zod v4.
+                  گزارش تغییرات تمامی ۱۱ بسته، مهاجرت از پشتهٔ قدیم و تاریخچهٔ فازهای P1 تا P8.
                 </Text>
-                <Link to="/guides/tanstack-form-zod" className={styles.link}>
-                  مشاهدهٔ راهنمای فرم
+                <Link to="/changelog" className={styles.link}>
+                  مشاهدهٔ تاریخچهٔ تغییرات
                 </Link>
               </Stack>
             </Section>
@@ -181,13 +218,18 @@ function StartPage() {
           <Surface>
             <Section>
               <Stack gap="2">
-                <Heading level={3}>الگوها و کامپوننت‌ها</Heading>
+                <Heading level={3}>آداپتور فرم و توکن‌ها</Heading>
                 <Text size="sm" tone="muted">
-                  مرور کاتالوگ کامل اجزای تاییدشده به تفکیک محصول.
+                  اتصال فیلدهای NDS به TanStack Form و Zod v4 در کنار ۱۱۸ متغیر CSS.
                 </Text>
-                <Link to="/components" className={styles.link}>
-                  فهرست کامپوننت‌ها
-                </Link>
+                <Inline gap="3">
+                  <Link to="/guides/tanstack-form-zod" className={styles.link}>
+                    راهنمای فرم
+                  </Link>
+                  <Link to="/tokens" className={styles.link}>
+                    همهٔ توکن‌ها
+                  </Link>
+                </Inline>
               </Stack>
             </Section>
           </Surface>

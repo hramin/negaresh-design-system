@@ -33,7 +33,7 @@ export type {
   ChartMode,
   ChartSeverity,
   VizToneIndex,
-} from './internal/scale.ts';
+} from './internal/types.ts';
 export {
   ChartMessagesProvider,
   type ChartMessagesProviderProps,

@@ -1,8 +1,24 @@
 {
   "name": "@negaresh/keycloak-theme",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "NDS Keycloak login theme built with Keycloakify: PhoneSignIn/OTP, PasswordSignIn, ForgotPassword, Register, VerifyMobile, TwoFactorSetup, Error, and Info.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hramin/negaresh-design-system.git",
+    "directory": "packages/keycloak-theme"
+  },
+  "homepage": "https://github.com/hramin/negaresh-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/hramin/negaresh-design-system/issues"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -27,7 +43,8 @@
   },
   "files": [
     "dist",
-    "dist_keycloak"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json && vite build",

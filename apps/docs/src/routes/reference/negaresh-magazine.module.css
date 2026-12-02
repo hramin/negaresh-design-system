@@ -1,0 +1,273 @@
+/*
+ * Page-level layout for P8 Wave 3 reference screens:
+ * Negaresh Magazine — Article Page with Blocks & Verified Expert Profile.
+ * Uses strictly semantic --nds-* tokens and CSS logical properties (CLAUDE.md §3, D-77, D-90).
+ */
+@layer nds.patterns {
+  .frame {
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--nds-bg-canvas);
+    color: var(--nds-fg-default);
+  }
+
+  .mainLandmark {
+    flex: 1;
+    display: block;
+    padding-block: var(--nds-space-6) var(--nds-space-16);
+  }
+
+  .mainLandmark:focus {
+    outline: none;
+  }
+
+  .topBarActions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nds-space-2);
+  }
+
+  .mobileNavList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-2);
+  }
+
+  /* ── Masthead (shared editorial & expert header) ───────────────────────────────────── */
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-4);
+    padding-block-end: var(--nds-space-5);
+    border-block-end: var(--nds-border-width-hairline) solid var(--nds-border-subtle);
+  }
+
+  .mastheadTop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--nds-space-4);
+  }
+
+  .mastheadLead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-2);
+    max-inline-size: 48rem;
+    min-inline-size: 0;
+  }
+
+  .mastheadActions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nds-space-2);
+  }
+
+  .bylineStrip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nds-space-4);
+    padding: var(--nds-space-4);
+    border: var(--nds-border-width-hairline) solid var(--nds-border-default);
+    border-radius: var(--nds-radius-lg);
+    background: var(--nds-bg-surface);
+  }
+
+  .bylineIdentity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nds-space-3);
+    min-inline-size: 0;
+  }
+
+  .bylineMeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nds-space-4);
+  }
+
+  .metaItem {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nds-space-2);
+    color: var(--nds-fg-muted);
+    font-size: var(--nds-text-sm);
+  }
+
+  /* ── Article supplementary sections ────────────────────────────────────────────────── */
+  .heroFigure {
+    margin: 0;
+  }
+
+  .checklist {
+    margin: 0;
+    padding-inline-start: var(--nds-space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-2);
+    color: var(--nds-fg-default);
+    line-height: var(--nds-leading-text);
+  }
+
+  .codeBlockWrap {
+    padding: var(--nds-space-4);
+    border: var(--nds-border-width-hairline) solid var(--nds-border-default);
+    border-radius: var(--nds-radius-md);
+    background: var(--nds-bg-sunken);
+    overflow-inline: auto;
+  }
+
+  .codeBlockWrap:focus-visible {
+    outline: var(--nds-border-width-thick) solid var(--nds-focus-ring);
+    outline-offset: var(--nds-border-width-thick);
+  }
+
+  .codeBlockPre {
+    margin: 0;
+    font-family: var(--nds-font-mono);
+    font-size: var(--nds-text-xs);
+    line-height: var(--nds-leading-text);
+    color: var(--nds-fg-default);
+    white-space: pre;
+    text-align: start;
+  }
+
+  .referenceGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--nds-space-5);
+    align-items: start;
+  }
+
+  .authorCtaGrid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nds-space-4);
+  }
+
+  .authorCtaIdentity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nds-space-4);
+    max-inline-size: 46rem;
+    min-inline-size: 0;
+  }
+
+  .sectionHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--nds-space-3);
+  }
+
+  .relatedGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--nds-space-5);
+    align-items: start;
+  }
+
+  /* ── Expert profile 2-column desktop composition ───────────────────────────────────── */
+  .expertWorkspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    gap: var(--nds-space-6);
+    align-items: start;
+  }
+
+  .expertSidebar {
+    position: sticky;
+    inset-block-start: calc(var(--nds-topbar) + var(--nds-space-4));
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-4);
+  }
+
+  .mobileStickyBar {
+    display: none;
+  }
+
+  /* ── Independent mobile composition (< 900 px, D-90) ───────────────────────────────── */
+  @media (max-width: 899px) {
+    .mainLandmark {
+      padding-block: var(--nds-space-4) var(--nds-space-10);
+    }
+
+    .bylineStrip,
+    .authorCtaGrid {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .referenceGrid,
+    .relatedGrid,
+    .expertWorkspace {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--nds-space-4);
+    }
+
+    .expertSidebar {
+      position: static;
+      order: -1;
+    }
+
+    .mobileStickyBar {
+      position: sticky;
+      inset-block-end: 0;
+      z-index: var(--nds-z-dropdown);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--nds-space-3);
+      padding-block: var(--nds-space-3)
+        calc(var(--nds-space-3) + env(safe-area-inset-bottom));
+      padding-inline: var(--nds-space-4);
+      background: color-mix(in oklab, var(--nds-bg-canvas) 94%, transparent);
+      backdrop-filter: blur(var(--nds-space-3));
+      border-block-start: var(--nds-border-width-hairline) solid var(--nds-border-default);
+    }
+
+    .mobileBarMeta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--nds-space-1);
+      min-inline-size: 0;
+    }
+
+    .mobileBarActions {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--nds-space-2);
+      flex-shrink: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobileStickyBar {
+      backdrop-filter: none;
+      background: var(--nds-bg-canvas);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bylineStrip,
+    .codeBlockWrap,
+    .mobileStickyBar {
+      border-color: CanvasText;
+    }
+  }
+}

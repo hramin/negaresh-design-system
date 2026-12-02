@@ -1,6 +1,6 @@
 {
   "name": "@negaresh/docs",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "The NDS site: documentation, playground and visual-test target (D-87).",
   "type": "module",
@@ -47,5 +47,9 @@
     "typescript": "6.0.3",
     "vite": "8.3.8",
     "vitest": "5.1.0"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.22.2"
   }
 }

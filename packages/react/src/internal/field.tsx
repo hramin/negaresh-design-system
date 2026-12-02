@@ -11,7 +11,7 @@ import { useNdsMessages } from '../ThemeProvider/ThemeProvider.tsx';
 import type { NdsMessages } from '../messages/types.ts';
 import styles from './field.module.css';
 
-export const fieldStyles = styles;
+export const fieldStyles: Readonly<Record<string, string>> = styles;
 export type FieldSize = 'sm' | 'md' | 'lg';
 
 /** Shared presentation for NDS inputs; behavior remains with the RAC field. */

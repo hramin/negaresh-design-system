@@ -1,0 +1,312 @@
+/*
+ * Page-level layout for P8 Wave 4 reference screen:
+ * Test Platform — Answering Page + Calm Result + A4 PDF (`/reference/test-platform-flow`).
+ * Strictly semantic --nds-* tokens and CSS logical properties (CLAUDE.md §3, D-77, D-90).
+ */
+@layer nds.patterns {
+  .frame {
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--nds-bg-canvas);
+    color: var(--nds-fg-default);
+  }
+
+  .mainLandmark {
+    flex: 1;
+    display: block;
+    padding-block: var(--nds-space-6) var(--nds-space-16);
+  }
+
+  .mainLandmark:focus {
+    outline: none;
+  }
+
+  .topBarActions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nds-space-2);
+  }
+
+  .mobileNavList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-2);
+  }
+
+  /* ── Masthead & Journey Stepper ────────────────────────────────────────────────────── */
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-4);
+    padding-block-end: var(--nds-space-5);
+    border-block-end: var(--nds-border-width-hairline) solid var(--nds-border-subtle);
+  }
+
+  .mastheadTop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--nds-space-4);
+  }
+
+  .mastheadLead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-2);
+    max-inline-size: 48rem;
+    min-inline-size: 0;
+  }
+
+  .mastheadActions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nds-space-2);
+  }
+
+  .stepperSurface {
+    padding: var(--nds-space-4);
+    border: var(--nds-border-width-hairline) solid var(--nds-border-default);
+    border-radius: var(--nds-radius-lg);
+    background: var(--nds-bg-surface);
+  }
+
+  /* ── Focus Workspace (Start / Answering) ───────────────────────────────────────────── */
+  .focusGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+    gap: var(--nds-space-6);
+    align-items: start;
+  }
+
+  .focusPrimary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-5);
+    min-inline-size: 0;
+  }
+
+  .focusAside {
+    position: sticky;
+    inset-block-start: calc(var(--nds-topbar) + var(--nds-space-4));
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-4);
+    min-inline-size: 0;
+  }
+
+  .tipList {
+    margin: 0;
+    padding-inline-start: var(--nds-space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-2);
+    color: var(--nds-fg-muted);
+    font-size: var(--nds-text-sm);
+    line-height: var(--nds-leading-text);
+  }
+
+  /* ── Submitted Centered Stage ──────────────────────────────────────────────────────── */
+  .submittedWrap {
+    max-inline-size: 42rem;
+    margin-inline: auto;
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-5);
+  }
+
+  /* ── Calm Result Reading Composition ───────────────────────────────────────────────── */
+  .resultLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    gap: var(--nds-space-6);
+    align-items: start;
+  }
+
+  .resultMain {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-6);
+    min-inline-size: 0;
+  }
+
+  .resultRail {
+    position: sticky;
+    inset-block-start: calc(var(--nds-topbar) + var(--nds-space-4));
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-4);
+    min-inline-size: 0;
+  }
+
+  .chartsStack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-5);
+    min-inline-size: 0;
+  }
+
+  .calmAssuranceBox {
+    padding: var(--nds-space-4);
+    border: var(--nds-border-width-hairline) solid var(--nds-accent-default);
+    border-radius: var(--nds-radius-md);
+    background: var(--nds-accent-subtle);
+    color: var(--nds-accent-fg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-2);
+  }
+
+  .calmAssuranceTitle {
+    margin: 0;
+    font-size: var(--nds-text-sm);
+    font-weight: var(--nds-weight-bold);
+    line-height: var(--nds-leading-ui);
+  }
+
+  .calmAssuranceBody {
+    margin: 0;
+    font-size: var(--nds-text-sm);
+    line-height: var(--nds-leading-text);
+  }
+
+  .railActions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nds-space-2);
+  }
+
+  .disclaimerNote {
+    margin: 0;
+    color: var(--nds-fg-subtle);
+    font-size: var(--nds-text-xs);
+    line-height: var(--nds-leading-text);
+  }
+
+  /* ── Dedicated A4 Print Stage (`?state=print`) ─────────────────────────────────────── */
+  .printStage {
+    min-block-size: 100dvh;
+    padding-block: var(--nds-space-6);
+    padding-inline: var(--nds-space-4);
+    background: var(--nds-bg-sunken);
+    color: var(--nds-fg-default);
+  }
+
+  .printToolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nds-space-3);
+    max-inline-size: 190mm;
+    margin-inline: auto;
+    margin-block-end: var(--nds-space-4);
+    padding: var(--nds-space-3) var(--nds-space-4);
+    border: var(--nds-border-width-hairline) solid var(--nds-border-default);
+    border-radius: var(--nds-radius-md);
+    background: var(--nds-bg-surface);
+  }
+
+  .printToolbarGroup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nds-space-2);
+  }
+
+  .printMain {
+    min-inline-size: 0;
+  }
+
+  .mobileStickyBar {
+    display: none;
+  }
+
+  /* ── Independent Mobile Composition (< 900 px, D-90) ───────────────────────────────── */
+  @media (max-width: 899px) {
+    .mainLandmark {
+      padding-block: var(--nds-space-4) var(--nds-space-10);
+    }
+
+    .focusGrid,
+    .resultLayout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--nds-space-4);
+    }
+
+    .focusAside,
+    .resultRail {
+      position: static;
+    }
+
+    .printStage {
+      padding-block: var(--nds-space-4);
+      padding-inline: var(--nds-space-3);
+    }
+
+    .mobileStickyBar {
+      position: sticky;
+      inset-block-end: 0;
+      z-index: var(--nds-z-dropdown);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--nds-space-3);
+      padding-block: var(--nds-space-3)
+        calc(var(--nds-space-3) + env(safe-area-inset-bottom));
+      padding-inline: var(--nds-space-4);
+      background: color-mix(in oklab, var(--nds-bg-canvas) 94%, transparent);
+      backdrop-filter: blur(var(--nds-space-3));
+      border-block-start: var(--nds-border-width-hairline) solid var(--nds-border-default);
+    }
+
+    .mobileBarMeta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--nds-space-1);
+      min-inline-size: 0;
+    }
+
+    .mobileBarActions {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--nds-space-2);
+      flex-shrink: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobileStickyBar {
+      backdrop-filter: none;
+      background: var(--nds-bg-canvas);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .stepperSurface,
+    .calmAssuranceBox,
+    .printToolbar,
+    .mobileStickyBar {
+      border-color: CanvasText;
+    }
+  }
+
+  @media print {
+    .printStage {
+      min-block-size: auto;
+      padding: 0;
+      background: var(--nds-bg-canvas);
+    }
+
+    .printToolbar,
+    .mobileStickyBar {
+      display: none;
+    }
+  }
+}
