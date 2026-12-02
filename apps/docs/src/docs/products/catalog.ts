@@ -149,6 +149,8 @@ export const PRODUCTS_CATALOG: readonly ProductDoc[] = [
     ],
     referenceLinks: [
       { label: 'صفحهٔ مرجع محصول فروشگاه نگرش', to: '/reference/negaresh-product' },
+      { label: 'صفحهٔ مرجع مقاله و بلوک‌های محتوای مجلهٔ نگرش', to: '/reference/negaresh-article' },
+      { label: 'صفحهٔ مرجع پروفایل متخصص تأییدشده', to: '/reference/negaresh-expert' },
       { label: 'الگوی صفحهٔ محصول و فروشگاه', to: '/patterns/commerce-catalog' },
       { label: 'الگوی مقاله و بلوک‌های محتوا', to: '/patterns/content-editorial' },
       { label: 'پوستهٔ ورود Keycloak', to: '/reference/keycloak-login' },
