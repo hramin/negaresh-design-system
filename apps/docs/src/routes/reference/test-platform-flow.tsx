@@ -164,7 +164,7 @@ function TestPlatformFlowWorkspace() {
     toast.add(
       {
         tone: 'info',
-        title: 'تلاش ذخیره\u200cشده بازیابی شد',
+        title: 'تلاش ذخیره‌شده بازیابی شد',
         description: `ادامه از صفحهٔ ${formatNumber(WELLBEING_UNFINISHED_ATTEMPT.currentPage)} از ${formatNumber(TOTAL_ANSWER_PAGES)}.`,
       },
       { timeout: 4000 },
@@ -179,7 +179,7 @@ function TestPlatformFlowWorkspace() {
       {
         tone: 'success',
         title: 'تلاش ناتمام قبلی پاک شد',
-        description: 'اکنون می\u200cتوانید با تکمیل مشخصات پایه، ارزیابی تازه را آغاز کنید.',
+        description: 'اکنون می‌توانید با تکمیل مشخصات پایه، ارزیابی تازه را آغاز کنید.',
       },
       { timeout: 4000 },
     );
@@ -194,7 +194,7 @@ function TestPlatformFlowWorkspace() {
       {
         tone: 'success',
         title: 'مشخصات پایه تأیید شد',
-        description: 'پاسخ\u200cدهی در محیط متمرکز و با ذخیرهٔ خودکار آغاز شد.',
+        description: 'پاسخ‌دهی در محیط متمرکز و با ذخیرهٔ خودکار آغاز شد.',
       },
       { timeout: 4000 },
     );
@@ -217,7 +217,7 @@ function TestPlatformFlowWorkspace() {
     toast.add(
       {
         tone: 'success',
-        title: 'پاسخ\u200cهای آزمون با موفقیت ثبت شد',
+        title: 'پاسخ‌های آزمون با موفقیت ثبت شد',
         description: 'نتیجهٔ آرام و گزارش چاپی A4 آمادهٔ مشاهده است.',
       },
       { timeout: 4500 },
@@ -232,7 +232,7 @@ function TestPlatformFlowWorkspace() {
       {
         tone: 'success',
         title: 'پیوند گزارش آرام کپی شد',
-        description: 'می\u200cتوانید این پیوند را برای گفت\u200cوگو با مشاور به اشتراک بگذارید.',
+        description: 'می‌توانید این پیوند را برای گفت‌وگو با مشاور به اشتراک بگذارید.',
       },
       { timeout: 4000 },
     );
@@ -243,8 +243,8 @@ function TestPlatformFlowWorkspace() {
     toast.add(
       {
         tone: 'info',
-        title: 'در حال به\u200cروزرسانی نسخهٔ PDF',
-        description: 'فایل چاپی قطع A4 با فونت وزیرمتن آماده می\u200cشود.',
+        title: 'در حال به‌روزرسانی نسخهٔ PDF',
+        description: 'فایل چاپی قطع A4 با فونت وزیرمتن آماده می‌شود.',
       },
       { timeout: 3000 },
     );
@@ -265,7 +265,7 @@ function TestPlatformFlowWorkspace() {
 
         <nav
           className={styles.printToolbar}
-          aria-label="ابزارهای پیش\u200cنمایش چاپ A4 و PDF"
+          aria-label="ابزارهای پیش‌نمایش چاپ A4 و PDF"
           data-print-hidden="true"
         >
           <div className={styles.printToolbarGroup}>
@@ -369,7 +369,7 @@ function TestPlatformFlowWorkspace() {
     },
     {
       id: 'answering',
-      title: 'پاسخ\u200cدهی پرسش\u200cها',
+      title: 'پاسخ‌دهی پرسش‌ها',
       description: `${formatNumber(sampleQuestions.length)} پرسش در ${formatNumber(TOTAL_ANSWER_PAGES)} صفحه`,
       onPress: () => setStage('answering'),
     },
@@ -391,30 +391,30 @@ function TestPlatformFlowWorkspace() {
     stage === 'result'
       ? 'نتیجهٔ آرام ارزیابی بهزیستی روانشناختی (Wellbeing-8)'
       : stage === 'submitted'
-        ? 'تأیید ثبت پاسخ\u200cهای ارزیابی بهزیستی (Wellbeing-8)'
+        ? 'تأیید ثبت پاسخ‌های ارزیابی بهزیستی (Wellbeing-8)'
         : wellbeing8Fixture.testTitle;
 
   const mastheadSubtitle =
     stage === 'start'
-      ? 'پیش از شروع می\u200cتوانید تلاش ذخیره\u200cشدهٔ قبلی را ادامه دهید یا با تکمیل اطلاعات پایه، اجرای تازه\u200cای را آغاز کنید.'
+      ? 'پیش از شروع می‌توانید تلاش ذخیره‌شدهٔ قبلی را ادامه دهید یا با تکمیل اطلاعات پایه، اجرای تازه‌ای را آغاز کنید.'
       : stage === 'answering'
-        ? 'محیط آرام و متمرکز پاسخ\u200cدهی با ذخیرهٔ خودکار، پشتیبانی کامل صفحه\u200cکلید و اعلام زندهٔ پیشرفت.'
+        ? 'محیط آرام و متمرکز پاسخ‌دهی با ذخیرهٔ خودکار، پشتیبانی کامل صفحه‌کلید و اعلام زندهٔ پیشرفت.'
         : stage === 'submitted'
-          ? 'پاسخ\u200cهای شما با کد پیگیری اختصاصی ثبت شد. اکنون می\u200cتوانید نتیجهٔ آرام و نسخهٔ چاپی A4 را مشاهده کنید.'
-          : 'گزارش خوانا و حمایتی بدون رنگ\u200cهای هشداردهنده (نمای آرام)، همراه با نمودارهای SVG سرورمحور و خروجی چاپی قطع A4.';
+          ? 'پاسخ‌های شما با کد پیگیری اختصاصی ثبت شد. اکنون می‌توانید نتیجهٔ آرام و نسخهٔ چاپی A4 را مشاهده کنید.'
+          : 'گزارش خوانا و حمایتی بدون رنگ‌های هشداردهنده (نمای آرام)، همراه با نمودارهای SVG سرورمحور و خروجی چاپی قطع A4.';
 
   const attemptMetaEntries = [
-    { id: 'code', label: 'کد آزمون', value: wellbeing8Fixture.testCode, ltr: true },
+    { id: 'code', label: 'کد آزمون', value: wellbeing8Fixture.testCode, code: true },
     {
       id: 'attempt',
       label: 'کد پیگیری',
       value: wellbeing8Fixture.attemptCode,
-      ltr: true,
+      code: true,
       copyValue: wellbeing8Fixture.attemptCode,
     },
     {
       id: 'questions',
-      label: 'تعداد پرسش\u200cها',
+      label: 'تعداد پرسش‌ها',
       value: `${formatNumber(sampleQuestions.length)} پرسش (${formatNumber(TOTAL_ANSWER_PAGES)} صفحه)`,
     },
     {
@@ -449,7 +449,7 @@ function TestPlatformFlowWorkspace() {
             <TopBarNavLink href={REPORT_LIFECYCLE_META.referencePrintHref}>
               گزارش چاپی A4
             </TopBarNavLink>
-            <TopBarNavLink href="/patterns/test-platform-catalog">کاتالوگ آزمون\u200cها</TopBarNavLink>
+            <TopBarNavLink href="/patterns/test-platform-catalog">کاتالوگ آزمون‌ها</TopBarNavLink>
             <TopBarNavLink href="/products/test-platform">مستندات محصول</TopBarNavLink>
           </TopBarNav>
         }
@@ -458,7 +458,7 @@ function TestPlatformFlowWorkspace() {
             <IconButton icon={iconMenu} variant="ghost" aria-label="باز کردن فهرست سامانهٔ آزمون" />
             <Sheet
               title="سامانهٔ آزمون نگرش"
-              description="جابه\u200cجایی میان مراحل آزمون و گزارش چاپی"
+              description="جابه‌جایی میان مراحل آزمون و گزارش چاپی"
               side="start"
               size="sm"
             >
@@ -487,7 +487,7 @@ function TestPlatformFlowWorkspace() {
                         close();
                       }}
                     >
-                      ۲. صفحهٔ پاسخ\u200cدهی پرسش\u200cها
+                      ۲. صفحهٔ پاسخ‌دهی پرسش‌ها
                     </Button>
                   </li>
                   <li>
@@ -500,7 +500,7 @@ function TestPlatformFlowWorkspace() {
                         close();
                       }}
                     >
-                      ۳. تأیید ثبت پاسخ\u200cها
+                      ۳. تأیید ثبت پاسخ‌ها
                     </Button>
                   </li>
                   <li>
@@ -577,7 +577,7 @@ function TestPlatformFlowWorkspace() {
                 },
                 {
                   id: 'registry',
-                  label: 'فعال\u200cسازی\u200cهای من (رجیستری)',
+                  label: 'فعال‌سازی‌های من (رجیستری)',
                   href: '/reference/registry-my-activations',
                   icon: iconKey,
                 },
@@ -594,7 +594,7 @@ function TestPlatformFlowWorkspace() {
               <Breadcrumbs
                 items={[
                   { id: 'home', label: 'پلتفرم آزمون', href: '/products/test-platform' },
-                  { id: 'catalog', label: 'آزمون\u200cهای بهزیستی', href: '/patterns/test-platform-catalog' },
+                  { id: 'catalog', label: 'آزمون‌های بهزیستی', href: '/patterns/test-platform-catalog' },
                   { id: 'current', label: 'Wellbeing-8 (نمای آرام)' },
                 ]}
               />
@@ -628,7 +628,7 @@ function TestPlatformFlowWorkspace() {
                       data-testid="result-open-print-btn"
                       onPress={() => setStage('print')}
                     >
-                      پیش\u200cنمایش چاپ A4 / PDF
+                      پیش‌نمایش چاپ A4 / PDF
                     </Button>
                   </div>
                 )}
@@ -664,12 +664,12 @@ function TestPlatformFlowWorkspace() {
 
                   <StartForm
                     title="مشخصات پایه پیش از شروع آزمون"
-                    description="اطلاعات زیر صرفاً برای انتخاب جدول هنجار مناسب و آماده\u200cسازی گزارش آرام شما استفاده می\u200cشود."
+                    description="اطلاعات زیر صرفاً برای انتخاب جدول هنجار مناسب و آماده‌سازی گزارش آرام شما استفاده می‌شود."
                     fields={startFormSchema}
                     values={startValues}
                     onValuesChange={setStartValues}
                     onSubmit={handleStartFormSubmit}
-                    submitLabel="شروع پاسخ\u200cدهی آزمون"
+                    submitLabel="شروع پاسخ‌دهی آزمون"
                   />
                 </div>
 
@@ -680,7 +680,7 @@ function TestPlatformFlowWorkspace() {
                         <Heading level={2} size="md">
                           مشخصات این ارزیابی
                         </Heading>
-                        <KeyValueList items={attemptMetaEntries} />
+                        <KeyValueList layout="stacked" items={attemptMetaEntries} />
                       </Stack>
                     </Section>
                   </Surface>
@@ -689,7 +689,7 @@ function TestPlatformFlowWorkspace() {
                     <Section>
                       <Stack gap="3">
                         <Heading level={2} size="md">
-                          راهنمای پاسخ\u200cدهی آرام
+                          راهنمای پاسخ‌دهی آرام
                         </Heading>
                         <ul className={styles.tipList}>
                           {ANSWERING_GUIDANCE_TIPS.map((tip) => (
@@ -707,7 +707,7 @@ function TestPlatformFlowWorkspace() {
               <div className={styles.focusGrid}>
                 <div className={styles.focusPrimary} data-testid="answering-region">
                   <AnswerPage
-                    title="پرسش\u200cهای ارزیابی بهزیستی روانشناختی"
+                    title="پرسش‌های ارزیابی بهزیستی روانشناختی"
                     questions={pageQuestions}
                     currentPage={currentPage}
                     totalPages={TOTAL_ANSWER_PAGES}
@@ -722,19 +722,20 @@ function TestPlatformFlowWorkspace() {
                   />
                 </div>
 
-                <aside className={styles.focusAside} aria-label="وضعیت جلسه و نکات پاسخ\u200cدهی">
+                <aside className={styles.focusAside} aria-label="وضعیت جلسه و نکات پاسخ‌دهی">
                   <Surface>
                     <Section>
                       <Stack gap="4">
                         <Heading level={2} size="md">
-                          مشخصات جلسهٔ پاسخ\u200cدهی
+                          مشخصات جلسهٔ پاسخ‌دهی
                         </Heading>
                         <KeyValueList
+                          layout="stacked"
                           items={[
                             ...attemptMetaEntries,
                             {
                               id: 'answered',
-                              label: 'پاسخ\u200cهای ثبت\u200cشده',
+                              label: 'پاسخ‌های ثبت‌شده',
                               value: `${formatNumber(answeredCount)} از ${formatNumber(sampleQuestions.length)} پرسش`,
                             },
                           ]}
@@ -747,7 +748,7 @@ function TestPlatformFlowWorkspace() {
                     <Section>
                       <Stack gap="3">
                         <Heading level={2} size="md">
-                          راهنمای پاسخ\u200cدهی با صفحه\u200cکلید
+                          راهنمای پاسخ‌دهی با صفحه‌کلید
                         </Heading>
                         <ul className={styles.tipList}>
                           {ANSWERING_GUIDANCE_TIPS.map((tip) => (
@@ -786,7 +787,7 @@ function TestPlatformFlowWorkspace() {
                         iconStart={iconPrint}
                         onPress={() => setStage('print')}
                       >
-                        پیش\u200cنمایش چاپ A4 / PDF
+                        پیش‌نمایش چاپ A4 / PDF
                       </Button>
                     </>
                   }
@@ -800,7 +801,7 @@ function TestPlatformFlowWorkspace() {
                       </Heading>
                       <KeyValueList
                         items={[
-                          { id: 'taker', label: 'آزمون\u200cدهنده', value: TAKER_ACCOUNT.name },
+                          { id: 'taker', label: 'آزمون‌دهنده', value: TAKER_ACCOUNT.name },
                           {
                             id: 'submitted-at',
                             label: 'زمان ثبت (تهران)',
@@ -810,7 +811,7 @@ function TestPlatformFlowWorkspace() {
                             id: 'tracking',
                             label: 'کد پیگیری',
                             value: wellbeing8Fixture.attemptCode,
-                            ltr: true,
+                            code: true,
                             copyValue: wellbeing8Fixture.attemptCode,
                           },
                           { id: 'view-mode', label: 'قالب نمایش آماده', value: 'نمای آرام + چاپ A4' },
@@ -892,8 +893,8 @@ function TestPlatformFlowWorkspace() {
                     <p className={styles.calmAssuranceTitle}>تضمین طراحی نمای آرام</p>
                     <p className={styles.calmAssuranceBody}>
                       در این نما هیچ رنگ هشداردهنده (رز/قرمز) یا برچسب تشخیصی سنگین نمایش داده
-                      نمی\u200cشود. نمودار رادار همیشه همراه با جدول دادهٔ خوانا (D-67) و الگوهای
-                      خطی سازگار با چاپ سیاه\u200cوسفید ارائه شده است.
+                      نمی‌شود. نمودار رادار همیشه همراه با جدول دادهٔ خوانا (D-67) و الگوهای
+                      خطی سازگار با چاپ سیاه‌وسفید ارائه شده است.
                     </p>
                   </div>
 
@@ -911,7 +912,7 @@ function TestPlatformFlowWorkspace() {
                             fullWidth
                             onPress={() => setStage('print')}
                           >
-                            باز کردن پیش\u200cنمایش چاپ A4
+                            باز کردن پیش‌نمایش چاپ A4
                           </Button>
                           <LinkButton
                             href={REPORT_LIFECYCLE_META.referencePrintHref}
@@ -948,18 +949,18 @@ function TestPlatformFlowWorkspace() {
       </main>
 
       {stage === 'result' && (
-        <div
+        <aside
+          aria-label="اقدامات سریع گزارش آرام"
           className={styles.mobileStickyBar}
           data-testid="mobile-result-bar"
           data-print-hidden="true"
         >
           <div className={styles.mobileBarMeta}>
             <Text size="xs" tone="muted">
-              شاخص بهزیستی · نمای آرام
+              شاخص بهزیستی
             </Text>
             <Text size="sm" weight="bold">
-              {formatNumber(wellbeing8Fixture.indexScore ?? 72)} از {formatNumber(100)} · در بازهٔ
-              معمول
+              {formatNumber(wellbeing8Fixture.indexScore ?? 72)} از {formatNumber(100)} · آرام
             </Text>
           </div>
           <div className={styles.mobileBarActions}>
@@ -982,17 +983,17 @@ function TestPlatformFlowWorkspace() {
               چاپ A4
             </Button>
           </div>
-        </div>
+        </aside>
       )}
 
       <Footer
         size="wide"
         tone="sunken"
         brand={<LogoSlot product="سامانهٔ آزمون" size="sm" />}
-        description="سامانهٔ اجرای آزمون\u200cهای روان‌شناختی نگرش با گزارش\u200cدهی دوگانه (حرفه\u200cای و آرام) و هم\u200cارزی کامل چاپ قطع A4."
+        description="سامانهٔ اجرای آزمون‌های روان‌شناختی نگرش با گزارش‌دهی دوگانه (حرفه‌ای و آرام) و هم‌ارزی کامل چاپ قطع A4."
         groups={FLOW_FOOTER_GROUPS}
         legalLinks={FLOW_LEGAL_LINKS}
-        copyright="© ۱۴۰۵ گروه نرم\u200cافزاری و پژوهشی نگرش — تمام حقوق محفوظ است."
+        copyright="© ۱۴۰۵ گروه نرم‌افزاری و پژوهشی نگرش — تمام حقوق محفوظ است."
       />
     </div>
   );
