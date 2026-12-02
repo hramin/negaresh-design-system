@@ -48,6 +48,7 @@ import { Route as ReferenceNegareshExpertRouteImport } from './routes/reference/
 import { Route as ReferenceNegareshProductRouteImport } from './routes/reference/negaresh-product'
 import { Route as ReferenceRegistryActivationRouteImport } from './routes/reference/registry-activation'
 import { Route as ReferenceRegistryMyActivationsRouteImport } from './routes/reference/registry-my-activations'
+import { Route as ReferenceTestPlatformFlowRouteImport } from './routes/reference/test-platform-flow'
 import { Route as BrandsBrandSlugRouteImport } from './routes/brands/$brand.$slug'
 import { Route as ReferenceAdminSerialsIndexRouteImport } from './routes/reference/admin-serials/index'
 import { Route as ReferenceAdminSerialsSerialRouteImport } from './routes/reference/admin-serials/$serial'
@@ -253,6 +254,12 @@ const ReferenceRegistryMyActivationsRoute =
     path: '/reference/registry-my-activations',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ReferenceTestPlatformFlowRoute =
+  ReferenceTestPlatformFlowRouteImport.update({
+    id: '/reference/test-platform-flow',
+    path: '/reference/test-platform-flow',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BrandsBrandSlugRoute = BrandsBrandSlugRouteImport.update({
   id: '/brands/$brand/$slug',
   path: '/brands/$brand/$slug',
@@ -305,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/reference/negaresh-product': typeof ReferenceNegareshProductRoute
   '/reference/registry-activation': typeof ReferenceRegistryActivationRoute
   '/reference/registry-my-activations': typeof ReferenceRegistryMyActivationsRoute
+  '/reference/test-platform-flow': typeof ReferenceTestPlatformFlowRoute
   '/assessment/': typeof AssessmentIndexRoute
   '/brands/': typeof BrandsIndexRoute
   '/charts/': typeof ChartsIndexRoute
@@ -349,6 +357,7 @@ export interface FileRoutesByTo {
   '/reference/negaresh-product': typeof ReferenceNegareshProductRoute
   '/reference/registry-activation': typeof ReferenceRegistryActivationRoute
   '/reference/registry-my-activations': typeof ReferenceRegistryMyActivationsRoute
+  '/reference/test-platform-flow': typeof ReferenceTestPlatformFlowRoute
   '/assessment': typeof AssessmentIndexRoute
   '/brands': typeof BrandsIndexRoute
   '/charts': typeof ChartsIndexRoute
@@ -394,6 +403,7 @@ export interface FileRoutesById {
   '/reference/negaresh-product': typeof ReferenceNegareshProductRoute
   '/reference/registry-activation': typeof ReferenceRegistryActivationRoute
   '/reference/registry-my-activations': typeof ReferenceRegistryMyActivationsRoute
+  '/reference/test-platform-flow': typeof ReferenceTestPlatformFlowRoute
   '/assessment/': typeof AssessmentIndexRoute
   '/brands/': typeof BrandsIndexRoute
   '/charts/': typeof ChartsIndexRoute
@@ -440,6 +450,7 @@ export interface FileRouteTypes {
     | '/reference/negaresh-product'
     | '/reference/registry-activation'
     | '/reference/registry-my-activations'
+    | '/reference/test-platform-flow'
     | '/assessment/'
     | '/brands/'
     | '/charts/'
@@ -484,6 +495,7 @@ export interface FileRouteTypes {
     | '/reference/negaresh-product'
     | '/reference/registry-activation'
     | '/reference/registry-my-activations'
+    | '/reference/test-platform-flow'
     | '/assessment'
     | '/brands'
     | '/charts'
@@ -528,6 +540,7 @@ export interface FileRouteTypes {
     | '/reference/negaresh-product'
     | '/reference/registry-activation'
     | '/reference/registry-my-activations'
+    | '/reference/test-platform-flow'
     | '/assessment/'
     | '/brands/'
     | '/charts/'
@@ -573,6 +586,7 @@ export interface RootRouteChildren {
   ReferenceNegareshProductRoute: typeof ReferenceNegareshProductRoute
   ReferenceRegistryActivationRoute: typeof ReferenceRegistryActivationRoute
   ReferenceRegistryMyActivationsRoute: typeof ReferenceRegistryMyActivationsRoute
+  ReferenceTestPlatformFlowRoute: typeof ReferenceTestPlatformFlowRoute
   AssessmentIndexRoute: typeof AssessmentIndexRoute
   BrandsIndexRoute: typeof BrandsIndexRoute
   ChartsIndexRoute: typeof ChartsIndexRoute
@@ -859,6 +873,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReferenceRegistryMyActivationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reference/test-platform-flow': {
+      id: '/reference/test-platform-flow'
+      path: '/reference/test-platform-flow'
+      fullPath: '/reference/test-platform-flow'
+      preLoaderRoute: typeof ReferenceTestPlatformFlowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/brands/$brand/$slug': {
       id: '/brands/$brand/$slug'
       path: '/brands/$brand/$slug'
@@ -917,6 +938,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReferenceNegareshProductRoute: ReferenceNegareshProductRoute,
   ReferenceRegistryActivationRoute: ReferenceRegistryActivationRoute,
   ReferenceRegistryMyActivationsRoute: ReferenceRegistryMyActivationsRoute,
+  ReferenceTestPlatformFlowRoute: ReferenceTestPlatformFlowRoute,
   AssessmentIndexRoute: AssessmentIndexRoute,
   BrandsIndexRoute: BrandsIndexRoute,
   ChartsIndexRoute: ChartsIndexRoute,

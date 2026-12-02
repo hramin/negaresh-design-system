@@ -213,6 +213,15 @@ export const PRODUCTS_CATALOG: readonly ProductDoc[] = [
       },
     ],
     referenceLinks: [
+      {
+        label: 'صفحهٔ مرجع پاسخ‌دهی، نتیجهٔ آرام و PDF (Wellbeing-8)',
+        to: '/reference/test-platform-flow',
+      },
+      {
+        label: 'صفحهٔ مرجع نتیجهٔ آرام و نمودارهای بهزیستی',
+        to: '/reference/test-platform-flow?state=result',
+      },
+      { label: 'گزارش چاپی A4 · Wellbeing-8 (نمای آرام)', to: '/reference/assessment-report?fixture=wellbeing-8&mode=calm' },
       { label: 'گزارش چاپی A4 · MMPI-Teen-13 (حرفه‌ای)', to: '/reference/assessment-report' },
       { label: 'الگوی کاتالوگ آزمون', to: '/patterns/test-platform-catalog' },
       { label: 'پوستهٔ ورود Keycloak', to: '/reference/keycloak-login' },
