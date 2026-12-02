@@ -28,9 +28,51 @@ All NDS packages ship as strict TypeScript ESM (`"type": "module"`), SSR-safe (z
 
 ---
 
-## 2. Installation & Registry Setup
+## 2. Installation & Release Distribution (Q-07 · Option C Approved)
 
-Choose the `.npmrc` matching your deployment environment (per `docs/01-decisions.md` Q-07):
+For **v1.0.0**, all `@negaresh/*` packages keep `"private": true` and `"license": "UNLICENSED"` (retaining `ISC` in `@negaresh/icons/LICENSE` and `OFL-1.1` in `@negaresh/theme-company/fonts/OFL.txt`) and are distributed via **GitHub Release `v1.0.0`** as offline `.tgz` tarballs alongside `negaresh-keycloak-theme.jar` and `SHA256SUMS.txt` (docs container image published at `ghcr.io/hramin/negaresh-design-system-docs:1.0.0`).
+
+### 2.1 Approved v1.0.0 Install (Option C — Offline Release Tarballs)
+
+1. Download the `v1.0.0` `.tgz` files and `SHA256SUMS.txt` from **GitHub Release `v1.0.0`** into `./vendor/nds-1.0.0/` in your product repo and verify checksums:
+   ```bash
+   (cd vendor/nds-1.0.0 && sha256sum -c SHA256SUMS.txt)
+   ```
+2. Map `@negaresh/*` transitive workspace references in the product repo's `pnpm-workspace.yaml` (pnpm 12) so internal dependencies resolve 100% locally without contacting a public registry:
+   ```yaml
+   overrides:
+     "@negaresh/tokens": "file:./vendor/nds-1.0.0/negaresh-tokens-1.0.0.tgz"
+     "@negaresh/theme-company": "file:./vendor/nds-1.0.0/negaresh-theme-company-1.0.0.tgz"
+     "@negaresh/utils": "file:./vendor/nds-1.0.0/negaresh-utils-1.0.0.tgz"
+     "@negaresh/icons": "file:./vendor/nds-1.0.0/negaresh-icons-1.0.0.tgz"
+     "@negaresh/react": "file:./vendor/nds-1.0.0/negaresh-react-1.0.0.tgz"
+     "@negaresh/charts": "file:./vendor/nds-1.0.0/negaresh-charts-1.0.0.tgz"
+     "@negaresh/assessment": "file:./vendor/nds-1.0.0/negaresh-assessment-1.0.0.tgz"
+     "@negaresh/patterns": "file:./vendor/nds-1.0.0/negaresh-patterns-1.0.0.tgz"
+   ```
+3. Install only the tarballs each product requires:
+   ```bash
+   # Base packages (all company products: Registry, Negaresh Main Site, Test Platform)
+   pnpm add \
+     ./vendor/nds-1.0.0/negaresh-tokens-1.0.0.tgz \
+     ./vendor/nds-1.0.0/negaresh-theme-company-1.0.0.tgz \
+     ./vendor/nds-1.0.0/negaresh-utils-1.0.0.tgz \
+     ./vendor/nds-1.0.0/negaresh-icons-1.0.0.tgz \
+     ./vendor/nds-1.0.0/negaresh-react-1.0.0.tgz
+
+   # Registry & Negaresh Main Site (add product patterns)
+   pnpm add ./vendor/nds-1.0.0/negaresh-patterns-1.0.0.tgz
+
+   # Psychology Test Platform (add SVG charts, assessment kit, and product patterns)
+   pnpm add \
+     ./vendor/nds-1.0.0/negaresh-charts-1.0.0.tgz \
+     ./vendor/nds-1.0.0/negaresh-assessment-1.0.0.tgz \
+     ./vendor/nds-1.0.0/negaresh-patterns-1.0.0.tgz
+   ```
+
+### 2.2 Future Private Registry Options (When Provisioned)
+
+When migrating later from offline tarballs to a private npm registry, remove `"private": true` from the publishable packages and configure `.npmrc`:
 
 ```ini
 # Option A — GitHub Packages (if product CI runs on GitHub Actions)
@@ -40,21 +82,6 @@ Choose the `.npmrc` matching your deployment environment (per `docs/01-decisions
 # Option B — Self-hosted Verdaccio (if builds run strictly on-prem)
 # @negaresh:registry=https://registry.internal.negaresh.ir/
 # //registry.internal.negaresh.ir/:_authToken=${VERDACCIO_TOKEN}
-```
-
-*(Option C — Offline air-gapped install: download the v1.0.0 `.tgz` tarballs from the GitHub Release and point `package.json` dependencies at `file:./vendor/negaresh-*.tgz`.)*
-
-Install only the packages each product needs:
-
-```bash
-# Base packages (all company products: Registry, Negaresh Main Site, Test Platform)
-pnpm add @negaresh/tokens@1.0.0 @negaresh/theme-company@1.0.0 @negaresh/utils@1.0.0 @negaresh/icons@1.0.0 @negaresh/react@1.0.0
-
-# Registry & Negaresh Main Site (add product patterns)
-pnpm add @negaresh/patterns@1.0.0
-
-# Psychology Test Platform (add SVG charts, assessment kit, and product patterns)
-pnpm add @negaresh/charts@1.0.0 @negaresh/assessment@1.0.0 @negaresh/patterns@1.0.0
 ```
 
 ---

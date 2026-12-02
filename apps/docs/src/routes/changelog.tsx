@@ -29,8 +29,8 @@ function ChangelogPage() {
           <Badge tone="neutral" size="sm">
             Changesets · nds-development
           </Badge>
-          <Badge tone="info" size="sm">
-            آمادهٔ تأیید مالک (فاز P9)
+          <Badge tone="success" size="sm">
+            تأییدشده · ۱۱ آذر ۱۴۰۵ (فاز P9)
           </Badge>
         </Inline>
         <Heading level={1}>تاریخچهٔ تغییرات و یادداشت‌های مهاجرت (v1.0.0)</Heading>
