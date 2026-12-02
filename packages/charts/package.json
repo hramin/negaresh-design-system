@@ -1,8 +1,24 @@
 {
   "name": "@negaresh/charts",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "NDS SSR-capable SVG charts on d3-scale and d3-shape, styled with CSS Modules in cascade layers.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hramin/negaresh-design-system.git",
+    "directory": "packages/charts"
+  },
+  "homepage": "https://github.com/hramin/negaresh-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/hramin/negaresh-design-system/issues"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -21,7 +37,9 @@
     "./styles.css": "./dist/styles.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",

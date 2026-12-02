@@ -1,8 +1,24 @@
 {
   "name": "@negaresh/assessment",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "NDS assessment kit: answering flow, demographics, result summaries, score tables, calm/professional interpretations, report status, and A4 print layout.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hramin/negaresh-design-system.git",
+    "directory": "packages/assessment"
+  },
+  "homepage": "https://github.com/hramin/negaresh-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/hramin/negaresh-design-system/issues"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -26,7 +42,9 @@
     "./styles.css": "./dist/styles.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
