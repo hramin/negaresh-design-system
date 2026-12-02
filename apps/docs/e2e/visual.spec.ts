@@ -857,6 +857,69 @@ test.describe('P8 Wave 2 · Negaresh Shop product page baselines', () => {
   }
 });
 
+test.describe('P8 Wave 3 · Negaresh Magazine (article + expert profile) baselines', () => {
+  for (const theme of THEMES) {
+    for (const pollState of ['open', 'voted'] as const) {
+      test(`negaresh-article ${pollState} (${theme})`, async ({ page, isMobile }) => {
+        const query = pollState === 'open' ? `theme=${theme}` : `poll=voted&theme=${theme}`;
+        await open(page, `/reference/negaresh-article?${query}`);
+        await page.locator('[data-negaresh-magazine="article"] img').evaluateAll(async (imgs) => {
+          await Promise.all(
+            imgs.map(async (node) => {
+              const img = node as HTMLImageElement;
+              img.loading = 'eager';
+              if (!img.complete) {
+                await new Promise<void>((resolve) => {
+                  img.addEventListener('load', () => resolve(), { once: true });
+                  img.addEventListener('error', () => resolve(), { once: true });
+                });
+              }
+              await img.decode().catch(() => {});
+            }),
+          );
+        });
+        if (isMobile) {
+          await page.addStyleTag({
+            content: '[data-testid="mobile-article-bar"] { position: static !important; }',
+          });
+        }
+        await snap(
+          page.locator('[data-negaresh-magazine="article"]'),
+          `p8-negaresh-article-${pollState}-${theme}.png`,
+        );
+      });
+    }
+
+    test(`negaresh-expert (${theme})`, async ({ page, isMobile }) => {
+      await open(page, `/reference/negaresh-expert?theme=${theme}`);
+      await page.locator('[data-negaresh-magazine="expert"] img').evaluateAll(async (imgs) => {
+        await Promise.all(
+          imgs.map(async (node) => {
+            const img = node as HTMLImageElement;
+            img.loading = 'eager';
+            if (!img.complete) {
+              await new Promise<void>((resolve) => {
+                img.addEventListener('load', () => resolve(), { once: true });
+                img.addEventListener('error', () => resolve(), { once: true });
+              });
+            }
+            await img.decode().catch(() => {});
+          }),
+        );
+      });
+      if (isMobile) {
+        await page.addStyleTag({
+          content: '[data-testid="mobile-expert-bar"] { position: static !important; }',
+        });
+      }
+      await snap(
+        page.locator('[data-negaresh-magazine="expert"]'),
+        `p8-negaresh-expert-${theme}.png`,
+      );
+    });
+  }
+});
+
 
 
 
