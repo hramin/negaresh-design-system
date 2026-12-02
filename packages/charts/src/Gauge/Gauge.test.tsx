@@ -25,7 +25,9 @@ describe('Gauge', () => {
     expect(container.querySelector('[data-nds="Gauge"]')).toBeTruthy();
     expect(screen.getByText('۷۴')).toBeTruthy();
     expect(screen.getByText('در محدودهٔ طبیعی')).toBeTruthy();
-    expect(buildGaugeTable('شاخص بهزیستی', 74, [0, 100], 'در محدودهٔ طبیعی').rows[0]?.cells.value).toBe('۷۴');
+    expect(
+      buildGaugeTable('شاخص بهزیستی', 74, [0, 100], 'در محدودهٔ طبیعی').rows[0]?.cells.value,
+    ).toBe('۷۴');
     await expectNoAxeViolations(container);
   });
 

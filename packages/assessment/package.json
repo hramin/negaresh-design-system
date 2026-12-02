@@ -47,7 +47,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs');const p='dist/types/index.d.ts';fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/^import\\s+['\\\"]\\.\\/layers\\.css['\\\"];?\\r?\\n/m,''))\"",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "biome lint ."

@@ -1,4 +1,4 @@
-import type { ChartMode } from '../internal/scale.ts';
+import type { ChartMode } from '../internal/types.ts';
 
 export type ReferenceLineTone = 'ref' | 'accent' | 'info' | 'warning' | 'danger';
 export type ReferenceLineStyle = 'dashed' | 'dotted' | 'solid';

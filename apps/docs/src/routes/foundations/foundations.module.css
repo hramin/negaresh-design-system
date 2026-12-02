@@ -159,6 +159,22 @@
     line-height: var(--nds-leading-text);
   }
 
+  .changelogPre {
+    margin: 0;
+    padding: var(--nds-space-4);
+    border: var(--nds-border-width-hairline) solid var(--nds-border-default);
+    border-radius: var(--nds-radius-md);
+    background: var(--nds-bg-sunken);
+    color: var(--nds-fg-muted);
+    font-family: var(--nds-font-code);
+    font-size: var(--nds-text-xs);
+    line-height: var(--nds-leading-text);
+    direction: ltr;
+    unicode-bidi: isolate;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
   .surfacePreview {
     padding: var(--nds-space-5);
     border: var(--nds-border-width-hairline) solid var(--nds-border-default);

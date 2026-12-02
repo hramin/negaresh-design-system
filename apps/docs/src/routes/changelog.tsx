@@ -109,7 +109,9 @@ function ChangelogPage() {
                 <Heading level={3}>
                   <Ltr>{log.packageName}</Ltr>
                 </Heading>
-                <pre className={styles.codeWrap}>{log.content}</pre>
+                <pre className={fStyles.changelogPre} dir="ltr">
+                  {log.content}
+                </pre>
               </li>
             ))}
           </ul>

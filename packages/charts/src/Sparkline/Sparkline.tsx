@@ -3,13 +3,8 @@ import { scaleLinear } from 'd3-scale';
 import { line } from 'd3-shape';
 import type { Ref } from 'react';
 import { cx } from '../internal/cx.ts';
-import {
-  type ChartDirection,
-  getVizToken,
-  normalizeDomain,
-  roundCoord,
-  type VizToneIndex,
-} from '../internal/scale.ts';
+import { getVizToken, normalizeDomain, roundCoord } from '../internal/scale.ts';
+import type { ChartDirection, VizToneIndex } from '../internal/types.ts';
 import styles from './Sparkline.module.css';
 
 export type SparklineTone = 'accent' | 'positive' | 'negative' | 'neutral' | VizToneIndex;
@@ -82,7 +77,9 @@ export function Sparkline({
   const xScale = scaleLinear<number, number>()
     .domain([0, Math.max(1, valid.length - 1)])
     .range(dir === 'rtl' ? [VIEW_W - PAD_X, PAD_X] : [PAD_X, VIEW_W - PAD_X]);
-  const yScale = scaleLinear<number, number>().domain(domain).range([VIEW_H - PAD_Y, PAD_Y]);
+  const yScale = scaleLinear<number, number>()
+    .domain(domain)
+    .range([VIEW_H - PAD_Y, PAD_Y]);
 
   const pathGenerator = line<number>()
     .x((_, i) => roundCoord(xScale(i)))
@@ -107,11 +104,24 @@ export function Sparkline({
     >
       <title>{summary}</title>
       {baselineY !== undefined && (
-        <line x1={PAD_X} y1={baselineY} x2={VIEW_W - PAD_X} y2={baselineY} className={styles.baseline} />
+        <line
+          x1={PAD_X}
+          y1={baselineY}
+          x2={VIEW_W - PAD_X}
+          y2={baselineY}
+          className={styles.baseline}
+        />
       )}
       {d.length > 0 && <path d={d} stroke={color} className={styles.line} />}
       {highlightLast && lastX !== undefined && lastY !== undefined && (
-        <circle cx={lastX} cy={lastY} r={2.8} fill={color} stroke="var(--nds-bg-surface)" strokeWidth={1.2} />
+        <circle
+          cx={lastX}
+          cy={lastY}
+          r={2.8}
+          fill={color}
+          stroke="var(--nds-bg-surface)"
+          strokeWidth={1.2}
+        />
       )}
     </svg>
   );

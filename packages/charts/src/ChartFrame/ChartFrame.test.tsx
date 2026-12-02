@@ -33,7 +33,14 @@ describe('ChartFrame, ReferenceLine, and Band', () => {
         table={sampleTable}
       >
         <svg viewBox="0 0 320 120" role="img" aria-label="نمونهٔ خطوط و بازه">
-          <Band orientation="vertical" fromCoord={100} toCoord={220} spanStart={10} spanEnd={100} label="بازهٔ هنجار" />
+          <Band
+            orientation="vertical"
+            fromCoord={100}
+            toCoord={220}
+            spanStart={10}
+            spanEnd={100}
+            label="بازهٔ هنجار"
+          />
           <ReferenceLine orientation="vertical" position={160} start={10} end={100} label="۵۰" />
         </svg>
       </ChartFrame>,
