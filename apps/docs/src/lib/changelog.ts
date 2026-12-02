@@ -69,8 +69,58 @@ export function loadPackageChangelogs(): PackageChangelogEntry[] {
     .sort((a, b) => a.packageName.localeCompare(b.packageName));
 }
 
-/** Approved phase-by-phase NDS milestone history (pre-v1 lock; P9 locks semver publication). */
+/** Release & migration highlights prepared for NDS v1.0.0 (awaiting P9 owner sign-off). */
+export const V1_MIGRATION_NOTES: readonly { title: string; detail: string }[] = [
+  {
+    title: 'ترتیب وارد کردن CSS در بسته‌های ساخته‌شدهٔ ۱.۰.۰',
+    detail:
+      'در پروژه‌های محصولی خارج از مونوپو، پس از `@import "@negaresh/theme-company";` حتماً `@import "@negaresh/react/styles.css";` و در صورت نصب، `styles.css` بسته‌های `charts`، `assessment` و `patterns` را پیش از CSS اختصاصی محصول وارد کنید.',
+  },
+  {
+    title: 'خداحافظی با پشته و سبک‌های پیشین (D-31، D-32، D-80، D-83)',
+    detail:
+      'رنگ سبز قدیم (`#00a379`)، فونت `IRANSansX`، الگوهای HTMX / Next.js و قالب‌های Jinja پلتفرم آزمون کنار گذاشته شده‌اند؛ محصولات روی پشتهٔ قفل‌شدهٔ TanStack Start 1.x + React 19 و توکن‌های معنایی `--nds-*` ساخته می‌شوند.',
+  },
+  {
+    title: 'قالب‌بندی تومان، تاریخ جلالی تهران و کدهای LTR (D-26، D-86)',
+    detail:
+      'تمامی قیمت‌ها فقط به تومان (`formatPrice` / `formatToman`)، تاریخ‌ها به جلالی در منطقهٔ زمانی `Asia/Tehran` و سریال/موبایل/کدها درون `<Code>` و `<Ltr>` نمایش داده می‌شوند.',
+  },
+  {
+    title: 'بهداشت باندل و حذف CLS تعویض فونت روی Slow 4G',
+    detail:
+      'بستهٔ `@negaresh/theme-company` دارای `@font-face` جایگزین هم‌اندازه برای وزیرمتن است (کاهش CLS روی Slow 4G از `0.2327` به `0.0008`). برنامه‌های محصولی نباید کد پوسته یا جست‌وجوی سایت مستندات و `@negaresh/*/fixtures` را در باندل نهایی وارد کنند.',
+  },
+];
+
+/** Approved phase-by-phase NDS milestone history (P1..P8 approved; P9 v1.0.0 lock prepared). */
 export const MILESTONE_RELEASES: readonly MilestoneRelease[] = [
+  {
+    phase: 'P8',
+    title: 'چهار صفحهٔ مرجع محصول و قفل پشتهٔ فنی (TanStack Start + React 19)',
+    dateJalali: '۱۱ آذر ۱۴۰۵',
+    dateGregorian: '2026-12-02',
+    status: 'approved',
+    packages: ['@negaresh/docs', '@negaresh/patterns', '@negaresh/assessment', '@negaresh/charts'],
+    highlights: [
+      'چهار صفحهٔ مرجع کامل و تأییدشده برای همهٔ محصولات: فعال‌سازی‌های من رجیستری (`/reference/registry-my-activations`)، صفحهٔ محصول فروشگاه (`/reference/negaresh-product`)، مقاله و پروفایل متخصص مجله (`/reference/negaresh-article`، `/reference/negaresh-expert`) و جریان کامل آزمون + نتیجهٔ آرام + PDF قطع A4 (`/reference/test-platform-flow`).',
+      'قفل رسمی پشتهٔ فنی روی TanStack Start 1.x + React 19 بر پایهٔ اندازه‌گیری واقعی دسکتاپ و موبایل (۶۷۱ تصویر پایهٔ پیکسلی بدون پسرفت و هم‌ارزی چاپی `0.000%`).',
+      'تعیین دو حفاظ فاز P9: افزودن metric override برای فونت جایگزین وزیرمتن در `@negaresh/theme-company` و مستندسازی بهداشت باندل مستقل محصولات.',
+    ],
+  },
+  {
+    phase: 'P7',
+    title: 'تکمیل سایت مستندات، زمین بازی تعاملی و جست‌وجوی فارسی',
+    dateJalali: '۶ آذر ۱۴۰۵',
+    dateGregorian: '2026-11-27',
+    status: 'approved',
+    packages: ['@negaresh/docs', '@negaresh/brand-ravanma'],
+    highlights: [
+      'استخراج خودکار جدول ویژگی‌های ۲۵۷ نماد از TypeScript 6.0 Compiler API (`props.json` بدون انحراف، D-93) و تولید خودکار کاتالوگ ۱۰۱ صفحهٔ مستندات.',
+      'تکمیل ۹ صفحهٔ مبانی، راهنمای شروع کار، تصمیم‌های معماری (`/decisions`)، تاریخچهٔ تغییرات (`/changelog`)، ۴ صفحهٔ محصول (`/products/*`) و نقطهٔ افزونهٔ بستهٔ برند (`docs.manifest.ts`).',
+      'زمین بازی تعاملی چندبسته‌ای (`/playground`) و موتور جست‌وجوی فارسی با نرمال‌سازی ی/ک عربی و نیم‌فاصله همراه با fallback بدون جاوااسکریپت.',
+    ],
+  },
   {
     phase: 'P6',
     title: 'الگوهای محصول و پوستهٔ ورود Keycloak',

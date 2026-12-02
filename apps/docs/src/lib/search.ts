@@ -92,11 +92,23 @@ const STATIC_PAGES: readonly SearchDocument[] = [
   },
   {
     id: 'page:start',
-    title: 'شروع کار و نصب',
-    summary: 'نصب بسته‌های @negaresh/*، فونت وزیرمتن، لایه‌های CSS، ThemeProvider و کوکی تم SSR.',
+    title: 'شروع کار، نصب و تحویل v1.0.0',
+    summary:
+      'نصب بسته‌های @negaresh/*@1.0.0، ترتیب CSS، فونت وزیرمتن و حفاظ CLS، ThemeProvider، بهداشت باندل و راهنمای تحویل تیم‌های محصول (docs/handoff-v1.md).',
     category: 'ابزارها و مرجع‌ها',
     to: '/start',
-    keywords: ['install', 'setup', 'ThemeProvider', 'SSR', 'cookie', 'نصب', 'راه‌اندازی'],
+    keywords: [
+      'install',
+      'setup',
+      'handoff',
+      '1.0.0',
+      'ThemeProvider',
+      'SSR',
+      'cookie',
+      'نصب',
+      'راه‌اندازی',
+      'تحویل',
+    ],
   },
   {
     id: 'page:playground',
@@ -108,11 +120,21 @@ const STATIC_PAGES: readonly SearchDocument[] = [
   },
   {
     id: 'page:changelog',
-    title: 'تاریخچهٔ تغییرات (Changelog)',
-    summary: 'تغییرات بسته‌ها از Changesets و تاریخچهٔ فازهای تأییدشدهٔ P1 تا P6.',
+    title: 'تاریخچهٔ تغییرات و مهاجرت (v1.0.0)',
+    summary:
+      'یادداشت‌های انتشار و مهاجرت نسخهٔ 1.0.0، تغییرات Changesets و تاریخچهٔ فازهای تأییدشدهٔ P1 تا P8.',
     category: 'ابزارها و مرجع‌ها',
     to: '/changelog',
-    keywords: ['changelog', 'changesets', 'releases', 'تغییرات', 'نسخه‌ها'],
+    keywords: [
+      'changelog',
+      'changesets',
+      'releases',
+      'migration',
+      '1.0.0',
+      'تغییرات',
+      'نسخه‌ها',
+      'مهاجرت',
+    ],
   },
   {
     id: 'page:decisions',

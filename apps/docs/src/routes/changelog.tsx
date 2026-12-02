@@ -1,11 +1,12 @@
 import { Badge, Heading, Inline, InlineAlert, Ltr, Text } from '@negaresh/react';
 import { formatNumber } from '@negaresh/utils';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import styles from '../components/Page.module.css';
 import {
   loadPackageChangelogs,
   loadPendingChangesets,
   MILESTONE_RELEASES,
+  V1_MIGRATION_NOTES,
 } from '../lib/changelog.ts';
 import fStyles from './foundations/foundations.module.css';
 
@@ -22,31 +23,55 @@ function ChangelogPage() {
     <article className={styles.page}>
       <header className={styles.header}>
         <Inline gap="2" align="center">
+          <Badge tone="accent" size="sm">
+            <Ltr>v1.0.0</Ltr> · قفل API عمومی
+          </Badge>
           <Badge tone="neutral" size="sm">
             Changesets · nds-development
           </Badge>
           <Badge tone="info" size="sm">
-            پیش از قفل نسخهٔ ۱ (فاز P9)
+            آمادهٔ تأیید مالک (فاز P9)
           </Badge>
         </Inline>
-        <Heading level={1}>تاریخچهٔ تغییرات (Changelog)</Heading>
+        <Heading level={1}>تاریخچهٔ تغییرات و یادداشت‌های مهاجرت (v1.0.0)</Heading>
         <Text as="p" size="lg" tone="muted" leading="text" measure>
-          یادداشت‌های تغییرات بسته‌های <Ltr>@negaresh/*</Ltr> از پوشهٔ{' '}
-          <code className={styles.code}>.changeset/</code> و تاریخچهٔ فازهای تأییدشدهٔ NDS. قفل
-          نسخهٔ <Ltr>1.0.0</Ltr> و انتشار در رجیستری در محدودهٔ فاز P9 انجام می‌شود.
+          یادداشت‌های انتشار نسخهٔ <Ltr>1.0.0</Ltr> برای تمامی بسته‌های <Ltr>@negaresh/*</Ltr>،
+          تغییرات خوانده‌شده از <code className={styles.code}>packages/*/CHANGELOG.md</code> و{' '}
+          <code className={styles.code}>.changeset/</code>، و تاریخچهٔ فازهای تأییدشدهٔ NDS. برای
+          راهنمای کامل تحویل به تیم‌های محصول، به{' '}
+          <Link to="/start" className={styles.link}>
+            صفحهٔ شروع کار و تحویل v1
+          </Link>{' '}
+          و فایل <code className={styles.code}>docs/handoff-v1.md</code> مراجعه کنید.
         </Text>
       </header>
+
+      <section className={styles.section} aria-labelledby="v1-migration">
+        <Heading level={2} id="v1-migration">
+          یادداشت‌های انتشار و مهاجرت به نسخهٔ <Ltr>1.0.0</Ltr>
+        </Heading>
+        <ul className={fStyles.milestoneList}>
+          {V1_MIGRATION_NOTES.map((note) => (
+            <li key={note.title} className={fStyles.milestoneCard}>
+              <Heading level={3}>{note.title}</Heading>
+              <Text as="p" size="sm" tone="muted" leading="text">
+                {note.detail}
+              </Text>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className={styles.section} aria-labelledby="changesets-queue">
         <Heading level={2} id="changesets-queue">
           صف Changesets ({formatNumber(pending.length)})
         </Heading>
         {pending.length === 0 ? (
-          <InlineAlert tone="info" title="صف Changesets آماده است">
+          <InlineAlert tone="info" title="صف Changesets آمادهٔ تغییرات پس از v1.0.0 است">
             پیکربندی <code className={styles.code}>.changeset/config.json</code> روی شاخهٔ{' '}
             <code className={styles.code}>nds-development</code> فعال است. با اجرای{' '}
-            <code className={styles.code}>pnpm changeset</code>، هر یادداشت تغییر به‌صورت خودکار در
-            این بخش ظاهر می‌شود.
+            <code className={styles.code}>pnpm changeset</code>، هر یادداشت تغییر بعدی به‌صورت
+            خودکار در این بخش ظاهر می‌شود.
           </InlineAlert>
         ) : (
           <ul className={fStyles.milestoneList}>
@@ -76,7 +101,7 @@ function ChangelogPage() {
       {packageLogs.length > 0 && (
         <section className={styles.section} aria-labelledby="pkg-changelogs">
           <Heading level={2} id="pkg-changelogs">
-            گزارش نسخه‌های منتشرشدهٔ بسته‌ها
+            گزارش نسخهٔ ۱.۰.۰ بسته‌ها ({formatNumber(packageLogs.length)})
           </Heading>
           <ul className={fStyles.milestoneList}>
             {packageLogs.map((log) => (
@@ -93,7 +118,7 @@ function ChangelogPage() {
 
       <section className={styles.section} aria-labelledby="milestones">
         <Heading level={2} id="milestones">
-          تاریخچهٔ فازهای تأییدشده (P1 تا P6)
+          تاریخچهٔ فازهای تأییدشده (P1 تا P8)
         </Heading>
         <ol className={fStyles.milestoneList}>
           {MILESTONE_RELEASES.map((m) => (
