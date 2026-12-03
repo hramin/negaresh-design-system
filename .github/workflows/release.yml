@@ -1,7 +1,8 @@
 name: Release
 
 # Builds and publishes offline v1+ package tarballs (*.tgz), the Keycloak 26+ theme JAR,
-# and SHA256SUMS.txt to a GitHub Release on `v*` tags or manual `workflow_dispatch`.
+# the portable Agent Skill archive (negaresh-design-system-skill.zip), and SHA256SUMS.txt
+# to a GitHub Release on `v*` tags or manual `workflow_dispatch`.
 
 on:
   push:
@@ -69,18 +70,19 @@ jobs:
       - name: Build Keycloak 26+ theme JAR
         run: pnpm --filter @negaresh/keycloak-theme build:jar
 
-      - name: Pack all 11 package tarballs, copy JAR, and generate SHA256SUMS.txt
+      - name: Pack 11 package tarballs, copy JAR, pack Agent Skill zip, and generate SHA256SUMS.txt
         run: |
           rm -rf release-assets && mkdir -p release-assets
           for d in packages/*; do
             [ -f "$d/package.json" ] && pnpm --dir "$d" pack --pack-destination "$(pwd)/release-assets"
           done
           cp packages/keycloak-theme/dist_keycloak/negaresh-keycloak-theme.jar release-assets/
-          (cd release-assets && sha256sum *.tgz *.jar > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+          pnpm skill:pack --out release-assets/negaresh-design-system-skill.zip
+          (cd release-assets && sha256sum *.tgz *.jar *.zip > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
           ls -lh release-assets/
           count=$(ls -1 release-assets/ | wc -l)
           echo "Total release assets: $count"
-          [ "$count" -eq 13 ]
+          [ "$count" -eq 14 ]
 
       - name: Publish GitHub Release
         env:
@@ -90,12 +92,14 @@ jobs:
             gh release upload "$RELEASE_TAG" \
               release-assets/*.tgz \
               release-assets/negaresh-keycloak-theme.jar \
+              release-assets/negaresh-design-system-skill.zip \
               release-assets/SHA256SUMS.txt \
               --clobber
           else
             gh release create "$RELEASE_TAG" \
               release-assets/*.tgz \
               release-assets/negaresh-keycloak-theme.jar \
+              release-assets/negaresh-design-system-skill.zip \
               release-assets/SHA256SUMS.txt \
               --title "Negaresh Design System ${RELEASE_TAG}" \
               --notes-file docs/handoff-v1.md
