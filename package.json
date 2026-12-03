@@ -13,7 +13,9 @@
     "test:e2e": "turbo run test:e2e --filter=@negaresh/docs",
     "lint": "biome lint . && stylelint \"**/*.css\"",
     "format": "biome format --write .",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck",
+    "skill:sync": "node scripts/skill-sync.ts",
+    "skill:pack": "node scripts/skill-pack.ts"
   },
   "engines": {
     "node": ">=22.22.2"
