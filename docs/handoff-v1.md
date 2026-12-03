@@ -30,13 +30,13 @@ All NDS packages ship as strict TypeScript ESM (`"type": "module"`), SSR-safe (z
 
 ## 2. Installation & Release Distribution (Q-07 · Option C Approved)
 
-For **v1.0.0**, all `@negaresh/*` packages keep `"private": true` and `"license": "UNLICENSED"` (retaining `ISC` in `@negaresh/icons/LICENSE` and `OFL-1.1` in `@negaresh/theme-company/fonts/OFL.txt`) and are distributed via **GitHub Release `v1.0.0`** as offline `.tgz` tarballs alongside `negaresh-keycloak-theme.jar` and `SHA256SUMS.txt` (docs container image published at `ghcr.io/hramin/negaresh-design-system-docs:1.0.0`).
+For **v1.0.0**, all `@negaresh/*` packages keep `"private": true` and `"license": "UNLICENSED"` (retaining `ISC` in `@negaresh/icons/LICENSE` and `OFL-1.1` in `@negaresh/theme-company/fonts/OFL.txt`) and are distributed via **GitHub Release `v1.0.0`** as offline `.tgz` tarballs alongside `negaresh-keycloak-theme.jar`, `negaresh-design-system-skill.zip`, and `SHA256SUMS.txt` (docs container image published at `ghcr.io/hramin/negaresh-design-system-docs:1.0.0`).
 
 ### 2.1 Approved v1.0.0 Install (Option C — Offline Release Tarballs)
 
-1. Download the `v1.0.0` `.tgz` files and `SHA256SUMS.txt` from **GitHub Release `v1.0.0`** into `./vendor/nds-1.0.0/` in your product repo and verify checksums:
+1. Download the `v1.0.0` `.tgz` files (and optionally `negaresh-keycloak-theme.jar` / `negaresh-design-system-skill.zip`) plus `SHA256SUMS.txt` from **GitHub Release `v1.0.0`** into `./vendor/nds-1.0.0/` in your product repo and verify checksums:
    ```bash
-   (cd vendor/nds-1.0.0 && sha256sum -c SHA256SUMS.txt)
+   (cd vendor/nds-1.0.0 && sha256sum --ignore-missing -c SHA256SUMS.txt)
    ```
 2. Map `@negaresh/*` transitive workspace references in the product repo's `pnpm-workspace.yaml` (pnpm 12) so internal dependencies resolve 100% locally without contacting a public registry:
    ```yaml
@@ -312,3 +312,51 @@ Automated CI validates WCAG 2.2 AA (`axe-core` = 0 violations), `671` pinned vis
 | 6 | Zoom & narrow reflow | **200% browser zoom** + **320 px CSS viewport** | Zero horizontal page scroll (WCAG 2.2 `1.4.10`), zero clipped labels/buttons, all interactive targets `>= 44×44 px` | `[ ]` |
 | 7 | Native SMS OTP autofill | **iOS Safari** & **Android Chrome** (real SMS) | `OTPField` and Keycloak `PhoneSignIn` (`autocomplete="one-time-code"`, `inputMode="numeric"`) autofill all 6 digits cleanly and handle Persian/Arabic digit paste | `[ ]` |
 | 8 | Live Keycloak 26+ realm E2E | **Staging Keycloak 26.x** with `negaresh-keycloak-theme.jar` | Phone OTP login, 60-s resend cooldown, 2-min expiry, password login, SMS recovery, migrated-user `verify-mobile`, and staff TOTP setup | `[ ]` |
+
+---
+
+## 8. Portable AI Agent Skill (Antigravity & Claude Code + Context7)
+
+NDS v1.0.0 ships a zero-server, self-contained **Agent Skill** (`skills/negaresh-design-system/` in this repository and `negaresh-design-system-skill.zip` on GitHub Releases) bundling:
+- `SKILL.md` — concise package map, CSS cascade import order, SSR shell recipe, and mandatory NDS rules (`--nds-*` tokens, logical CSS, D-26 Toman, D-77 zero resting shadows, D-86 `<Code>`/`<Ltr>`, D-94/D-97 localization, WCAG 2.2 AA).
+- `references/handoff-v1.md` — full product-team hand-off & per-product integration guide.
+- `references/props.json` — auto-generated TypeScript AST API inventory for all **257** exported symbols across `@negaresh/react`, `@negaresh/charts`, `@negaresh/assessment`, `@negaresh/patterns`, and `@negaresh/keycloak-theme`.
+
+### 8.1 Install in Antigravity
+
+Unzip `negaresh-design-system-skill.zip` (it extracts a single `negaresh-design-system/` directory) into either a project workspace or your global skills folder:
+
+```bash
+# Project-scoped (committed into the product repo for every team member)
+mkdir -p .agents/skills
+unzip -o negaresh-design-system-skill.zip -d .agents/skills/
+
+# Global / user-scoped (available across all local workspaces)
+mkdir -p ~/.gemini/antigravity/skills
+unzip -o negaresh-design-system-skill.zip -d ~/.gemini/antigravity/skills/
+```
+
+### 8.2 Install in Claude Code
+
+```bash
+# Project-scoped (committed into the product repo)
+mkdir -p .claude/skills
+unzip -o negaresh-design-system-skill.zip -d .claude/skills/
+
+# Global / user-scoped
+mkdir -p ~/.claude/skills
+unzip -o negaresh-design-system-skill.zip -d ~/.claude/skills/
+```
+
+*(If you have a local checkout of `negaresh-design-system`, you can also copy `skills/negaresh-design-system/` directly into any of the target skill directories above.)*
+
+### 8.3 Using NDS Skill Side-by-Side with Context7
+
+Keep **Context7** active for third-party libraries and use the **NDS Skill** + installed `node_modules/@negaresh/*/dist/**/*.d.ts` for Negaresh packages. Add this snippet to a new product repository's `AGENTS.md` and/or `CLAUDE.md`:
+
+```markdown
+## Library Documentation & Design System Lookup
+
+- **Third-party libraries** (React Aria Components, TanStack Start/Router/Query/Form, Zod, Vite, Vitest, Playwright, d3): query **Context7** for the exact version pinned in `package.json`.
+- **Negaresh Design System (`@negaresh/*`)**: load the `negaresh-design-system` skill (`.agents/skills/negaresh-design-system/` or `.claude/skills/negaresh-design-system/`) and verify exact exported types in `node_modules/@negaresh/*/dist/**/*.d.ts` plus `references/props.json` and `references/handoff-v1.md`.
+```
