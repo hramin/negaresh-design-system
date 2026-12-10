@@ -5,7 +5,7 @@ description: Use when building, styling, integrating, or reviewing UIs with Nega
 
 # Negaresh Design System (NDS v1.0.0)
 
-Portable, zero-server reference for consuming **Negaresh Design System v1.0.0** (`@negaresh/*`) inside any product repository.
+Portable, zero-server reference for consuming **Negaresh Design System v1.0.0** (دیزاین سیستم نگرش — نگرش برتر سپاهان, `@negaresh/*`) inside any product repository.
 
 ## 1. Lookup Contract: NDS Skill + Context7
 
@@ -97,6 +97,7 @@ See `references/handoff-v1.md` §3.2 for the complete copy-ready `RootDocument` 
   - Never communicate status or severity by colour alone — always pair with text (and an icon where space allows).
   - Respect `prefers-reduced-motion` and `prefers-contrast` / Windows `forced-colors`.
   - On adolescent/parent assessment screens, pass `mode="calm"` (zero danger/severe tones); pair `Radar` charts with `tableMode="visible"` (D-67); keep `forceLightPaper` enabled on `PrintLayout` for A4 PDF parity.
+- **Persian brand & organization naming:** Always write the Persian brand as «نگرش» (exact spelling, strictly no fatha diacritic) and the owning company as «نگرش برتر سپاهان» in headers, footers, copyright/legal notices, and metadata; keep English package scopes (`@negaresh/*`) and identifiers unchanged.
 - **Zero hard-coded visible strings in reusable components (D-94):** Every visible string comes from component props, `NdsMessages` (`@negaresh/react/messages/fa`, `@negaresh/charts/messages/fa`, `@negaresh/assessment/messages/fa`, `@negaresh/patterns/messages/fa`, `@negaresh/keycloak-theme/messages/fa`), or the product app's Paraglide message catalogue.
 
 ## 6. Bundled References
