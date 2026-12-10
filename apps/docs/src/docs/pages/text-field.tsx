@@ -6,7 +6,7 @@ import { fieldA11y, fieldKeyboard, fieldRtl } from './field-docs.ts';
 import styles from './fields.module.css';
 
 function Example() {
-  const [name, setName] = useState('نگارش برتر');
+  const [name, setName] = useState('نگرش برتر سپاهان');
   return (
     <div className={styles.example} data-interactive="text-field">
       <TextField
@@ -42,7 +42,7 @@ export const textFieldDoc: ComponentDoc = {
           <TextField
             className={styles.field}
             label="نام سازمان"
-            defaultValue="نگارش برتر"
+            defaultValue="نگرش برتر سپاهان"
             description="نام رسمی سازمان"
           />
         </State>
@@ -63,7 +63,7 @@ export const textFieldDoc: ComponentDoc = {
           <TextField
             className={styles.field}
             label="نام ثبت‌شده"
-            defaultValue="نگارش برتر"
+            defaultValue="نگرش برتر سپاهان"
             isReadOnly
           />
         </State>

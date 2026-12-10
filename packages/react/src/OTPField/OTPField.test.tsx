@@ -65,7 +65,7 @@ describe('OTPField', () => {
     // Full paste from a Persian SMS into slot 2 still fills from slot 0.
     slots[2]!.focus();
     fireEvent.paste(slots[2]!, {
-      clipboardData: { getData: () => 'کد ورود نگارش: ۱۲۳۴۵۶' },
+      clipboardData: { getData: () => 'کد ورود نگرش: ۱۲۳۴۵۶' },
     });
     expect(slots.map((s) => s.value)).toEqual(['1', '2', '3', '4', '5', '6']);
     expect(onComplete).toHaveBeenCalledWith('123456');

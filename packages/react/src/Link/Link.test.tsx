@@ -21,10 +21,10 @@ describe('Link', () => {
   it('announces external links and opens them safely', async () => {
     const { container } = renderNds(
       <Link href="https://negaresh.ir" external>
-        سایت نگارش
+        سایت نگرش
       </Link>,
     );
-    const link = screen.getByRole('link', { name: /سایت نگارش.*زبانهٔ تازه/ });
+    const link = screen.getByRole('link', { name: /سایت نگرش.*زبانهٔ تازه/ });
     expect(link.getAttribute('target')).toBe('_blank');
     expect(link.getAttribute('rel')).toBe('noopener noreferrer');
     expect(link.querySelector('svg[aria-hidden="true"]')).toBeTruthy();

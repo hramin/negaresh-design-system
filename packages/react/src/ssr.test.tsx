@@ -148,8 +148,8 @@ describe('server rendering', () => {
           <SkipLink />
           <TopBar
             brand={
-              <TopBarBrand href="/" aria-label="رجیستری نگارش برتر">
-                <LogoSlot name="نگارش برتر" product="رجیستری" />
+              <TopBarBrand href="/" aria-label="رجیستری نگرش برتر سپاهان">
+                <LogoSlot name="نگرش برتر سپاهان" product="رجیستری" />
               </TopBarBrand>
             }
             nav={
@@ -165,7 +165,7 @@ describe('server rendering', () => {
           />
           <Container>
             <Stack>
-              <LogoSlot name="نگارش برتر" product="رجیستری" />
+              <LogoSlot name="نگرش برتر سپاهان" product="رجیستری" />
               <Heading level={1}>عنوان</Heading>
               <Text tone="muted">متن</Text>
               <Inline>
@@ -263,7 +263,7 @@ describe('server rendering', () => {
                 />
               </Form>
               <Link href="https://negaresh.ir" external>
-                نگارش
+                نگرش
               </Link>
               <Toolbar aria-label="ابزار">
                 <ToggleButton>پررنگ</ToggleButton>
@@ -423,7 +423,7 @@ describe('server rendering', () => {
                   items={[{ id: 'act', label: 'فعال‌سازی‌های من' }]}
                 />
                 <Footer
-                  brand={<LogoSlot name="نگارش برتر" product="رجیستری" />}
+                  brand={<LogoSlot name="نگرش برتر سپاهان" product="رجیستری" />}
                   groups={[
                     {
                       id: 'g1',
@@ -431,7 +431,7 @@ describe('server rendering', () => {
                       links: [{ id: 'l1', label: 'پشتیبانی', href: '/support' }],
                     },
                   ]}
-                  copyright="© ۱۴۰۵ نگارش برتر"
+                  copyright="© ۱۴۰۵ نگرش برتر سپاهان"
                 />
                 <StatGroup columns={2} aria-label="آمار رجیستری">
                   <StatTile

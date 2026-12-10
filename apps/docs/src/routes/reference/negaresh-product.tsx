@@ -970,7 +970,7 @@ function NegareshProductWorkspace() {
         description="مرجع رسمی نرم‌افزارهای روان‌سنجی، آزمون‌های استاندارد بالینی و دوره‌های تخصصی نگرش با قیمت‌گذاری شفاف به تومان و فعال‌سازی آنلاین."
         groups={SHOP_FOOTER_GROUPS}
         legalLinks={SHOP_LEGAL_LINKS}
-        copyright="© ۱۴۰۵ سامانهٔ نگرش · ساخته‌شده با دیزاین سیستم نگرش (NDS)"
+        copyright="© ۱۴۰۵ نگرش برتر سپاهان · ساخته‌شده با دیزاین سیستم نگرش (NDS)"
       />
 
       <Sheet

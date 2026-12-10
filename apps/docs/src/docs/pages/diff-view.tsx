@@ -4,11 +4,11 @@ import type { ComponentDoc } from '../types.ts';
 import { GalleryRow, State } from '../ui.tsx';
 import styles from './data-display.module.css';
 
-const BEFORE_ARTICLE = `آزمون هوش نگارش برای ارزیابی دقیق توانایی‌های شناختی طراحی شده است.
+const BEFORE_ARTICLE = `آزمون هوش نگرش برای ارزیابی دقیق توانایی‌های شناختی طراحی شده است.
 مدت زمان پاسخ‌گویی ۴۵ دقیقه است.
 گزارش نهایی تنها در نمای تخصصی ارائه می‌شود.`;
 
-const AFTER_ARTICLE = `آزمون هوش نگارش برای ارزیابی دقیق توانایی‌های شناختی در کلینیک‌ها طراحی شده است.
+const AFTER_ARTICLE = `آزمون هوش نگرش برای ارزیابی دقیق توانایی‌های شناختی در کلینیک‌ها طراحی شده است.
 مدت زمان پاسخ‌گویی ۴۵ دقیقه است.
 گزارش نهایی در دو نمای تخصصی و آرام (برای نوجوانان و والدین) ارائه می‌شود.
 نسخهٔ چاپی A4 با حاشیهٔ استاندارد قابل دریافت است.`;
@@ -58,7 +58,7 @@ export const diffViewDoc: ComponentDoc = {
               lines={[
                 {
                   type: 'context',
-                  content: 'محصول: نگارش تست هوش ۴',
+                  content: 'محصول: نگرش تست هوش ۴',
                   oldLineNumber: 1,
                   newLineNumber: 1,
                 },

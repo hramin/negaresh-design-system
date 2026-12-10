@@ -14,7 +14,7 @@ function Example() {
     <div className={styles.block} data-interactive="image">
       <Image
         src={SAMPLE_WIDE}
-        alt="نمونهٔ تصویر گزارش ارزیابی روان‌سنجی نگارش"
+        alt="نمونهٔ تصویر گزارش ارزیابی روان‌سنجی نگرش"
         ratio="16/9"
         radius="lg"
         sizes="(max-width: 900px) 100vw, 520px"

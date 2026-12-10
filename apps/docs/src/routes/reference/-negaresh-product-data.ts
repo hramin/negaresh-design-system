@@ -107,7 +107,7 @@ export const SHOP_MEDIA = {
   suiteOverview: buildProductSvg({
     title: 'نرم‌افزار روان‌سنجی نگرش ۴',
     subtitle: 'میزکار اجرا، نمره‌گذاری خودکار و آرشیو پرونده‌های بالینی',
-    badge: 'نگارش ۴٫۸٫۲',
+    badge: 'نسخهٔ ۴٫۸٫۲',
     variant: 'dashboard',
   }),
   suiteReport: buildProductSvg({

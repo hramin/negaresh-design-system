@@ -182,7 +182,7 @@ test.describe('P8 Wave 1 · Full interactive flow (list → code sheet → resen
 
     // 1. Verify initial limit-reached license N25AG-EMV0K (1 of 1) and FR-23 source note.
     const iqCard = page.getByTestId('license-card-N25AG-EMV0K');
-    await expect(iqCard).toContainText('نگارش تست هوش ۴');
+    await expect(iqCard).toContainText('نگرش تست هوش ۴');
     await expect(iqCard).toContainText('سقف پیش‌فرض محصول');
     await expect(iqCard).toContainText('۱ از ۱');
 

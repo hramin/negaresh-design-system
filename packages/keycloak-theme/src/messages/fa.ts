@@ -16,7 +16,7 @@ export const faAuthMessages: AuthMessages = {
     footerHelp: 'راهنمای ورود',
     footerPrivacy: 'حریم خصوصی',
     footerTerms: 'شرایط استفاده',
-    footerCopyright: 'سامانهٔ احراز هویت نگرش',
+    footerCopyright: 'سامانهٔ احراز هویت نگرش برتر سپاهان',
     skipToForm: 'رفتن به فرم احراز هویت',
   },
   common: {

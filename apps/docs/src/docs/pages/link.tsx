@@ -17,7 +17,7 @@ export const linkDoc: ComponentDoc = {
       اگر همان رایانه را دوباره نصب کرده‌اید، <Link href="#">راهنمای نصب دوباره</Link> را ببینید یا
       به{' '}
       <Link href="https://negaresh.ir" external>
-        سایت نگارش
+        سایت نگرش
       </Link>{' '}
       بروید.
     </Text>
@@ -37,7 +37,7 @@ export const linkDoc: ComponentDoc = {
         </State>
         <State label="external">
           <Link href="https://negaresh.ir" external>
-            سایت نگارش
+            سایت نگرش
           </Link>
         </State>
         <State label="isDisabled">

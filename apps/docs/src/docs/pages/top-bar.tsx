@@ -49,8 +49,8 @@ function SampleBar({
           ) : undefined
         }
         brand={
-          <TopBarBrand href="#top-bar-home" aria-label="رجیستری نگارش برتر، صفحهٔ اصلی">
-            <LogoSlot name="نگارش برتر" product="رجیستری" />
+          <TopBarBrand href="#top-bar-home" aria-label="رجیستری نگرش برتر سپاهان، صفحهٔ اصلی">
+            <LogoSlot name="نگرش برتر سپاهان" product="رجیستری" />
           </TopBarBrand>
         }
         nav={

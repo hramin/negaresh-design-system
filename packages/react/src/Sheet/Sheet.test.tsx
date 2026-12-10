@@ -56,8 +56,8 @@ describe('Sheet / Drawer', () => {
         as="div"
         sticky={false}
         brand={
-          <TopBarBrand href="#home" aria-label="رجیستری نگارش برتر">
-            <LogoSlot name="نگارش برتر" product="رجیستری" />
+          <TopBarBrand href="#home" aria-label="رجیستری نگرش برتر سپاهان">
+            <LogoSlot name="نگرش برتر سپاهان" product="رجیستری" />
           </TopBarBrand>
         }
         mobileMenu={

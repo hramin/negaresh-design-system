@@ -76,7 +76,7 @@ const ACTIVATION_CODE_DISPLAY = '4417 9082 6153';
 const ACTIVATION_TIMESTAMP_ISO = '2026-11-13T13:34:00Z';
 const EXTRA_ACTIVATION_PRICE = 95_000;
 const WRONG_PRODUCT_ERROR =
-  'این سریال برای «نگارش تست هوش ۴» نیست. سریال همین برنامه را وارد کنید.';
+  'این سریال برای «نگرش تست هوش ۴» نیست. سریال همین برنامه را وارد کنید.';
 
 const coerceSearchParam = (value: unknown): string | undefined => {
   if (typeof value === 'string') {
@@ -389,7 +389,7 @@ function RegistryActivationContent() {
                       density="compact"
                       aria-label="جزئیات کد فعال‌سازی"
                     >
-                      <KeyValueItem label="محصول" value="نگارش تست هوش ۴" />
+                      <KeyValueItem label="محصول" value="نگرش تست هوش ۴" />
                       <KeyValueItem label="سریال" value={formattedSerial} code />
                       <KeyValueItem label="کد سیستم" value={sysCode} code />
                       <KeyValueItem label="زمان" value={jalaliTime} />
@@ -494,7 +494,7 @@ function RegistryActivationContent() {
                     <Icon icon={iconApp} size="md" />
                   </span>
                   <Stack gap="1">
-                    <Text weight="bold">نگارش تست هوش ۴</Text>
+                    <Text weight="bold">نگرش تست هوش ۴</Text>
                     <Text size="xs" tone="subtle">
                       ویندوز · نسخهٔ دانلودی
                     </Text>
@@ -592,9 +592,9 @@ function RegistryHeader() {
       brand={
         <TopBarBrand
           href="/reference/registry-activation"
-          aria-label="رجیستری نگارش برتر، صفحهٔ اصلی"
+          aria-label="رجیستری نگرش برتر سپاهان، صفحهٔ اصلی"
         >
-          <LogoSlot name="نگارش برتر" product="رجیستری" />
+          <LogoSlot name="نگرش برتر سپاهان" product="رجیستری" />
         </TopBarBrand>
       }
       nav={

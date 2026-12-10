@@ -2,7 +2,7 @@ import type { Product, Status } from './types.ts';
 
 export const PRODUCT_NAMES: Record<Product, string> = {
   R: 'رجیستری',
-  N: 'سایت نگارش',
+  N: 'سایت نگرش',
   T: 'پلتفرم آزمون',
   V: 'روانما',
 };

@@ -247,13 +247,13 @@ export const PLAYGROUND_PRESETS: readonly PlaygroundPreset[] = [
         errorMessage="انتخاب یک محصول الزامی است."
         isDisabled={Boolean(v.isDisabled)}
       >
-        <SelectItem id="iq4">نگارش تست هوش ۴</SelectItem>
+        <SelectItem id="iq4">نگرش تست هوش ۴</SelectItem>
         <SelectItem id="mmpi">نرم‌افزار تفسیر MMPI-A</SelectItem>
         <SelectItem id="wechsler">مقیاس هوش وکسلر کودکان</SelectItem>
       </Select>
     ),
     code: (v) => `<Select label="${v.label}" size="${v.size}" defaultValue="iq4"${v.isRequired ? ' isRequired' : ''}${v.isInvalid ? ' isInvalid' : ''}${v.isDisabled ? ' isDisabled' : ''}>
-  <SelectItem id="iq4">نگارش تست هوش ۴</SelectItem>
+  <SelectItem id="iq4">نگرش تست هوش ۴</SelectItem>
   <SelectItem id="mmpi">نرم‌افزار تفسیر MMPI-A</SelectItem>
 </Select>`,
   },

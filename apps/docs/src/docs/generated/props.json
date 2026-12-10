@@ -9489,7 +9489,7 @@
           "name": "name",
           "type": "ReactNode",
           "required": false,
-          "description": "Company name next to the mark, e.g. «نگارش برتر»."
+          "description": "Company name next to the mark, e.g. «نگرش برتر سپاهان»."
         },
         {
           "name": "product",

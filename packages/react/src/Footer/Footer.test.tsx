@@ -12,7 +12,7 @@ describe('Footer', () => {
     const { container } = renderNds(
       <Footer
         ref={ref}
-        brand={<LogoSlot name="نگارش برتر" product="روان‌سنجی" />}
+        brand={<LogoSlot name="نگرش برتر سپاهان" product="روان‌سنجی" />}
         description="سامانهٔ آزمون‌ها، دوره‌ها و نرم‌افزارهای تخصصی روان‌شناسی."
         groups={[
           {
@@ -32,7 +32,7 @@ describe('Footer', () => {
             ],
           },
         ]}
-        copyright="© ۱۴۰۵ نگارش برتر. همهٔ حقوق محفوظ است."
+        copyright="© ۱۴۰۵ نگرش برتر سپاهان. همهٔ حقوق محفوظ است."
         legalLinks={[
           { id: 'privacy', label: 'حریم خصوصی', href: '/privacy' },
           { id: 'terms', label: 'قوانین استفاده', href: '/terms' },
@@ -45,7 +45,7 @@ describe('Footer', () => {
     expect(screen.getByRole('contentinfo')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'پلتفرم آزمون' })).toBeTruthy();
     expect(screen.getByRole('link', { name: /مستندات بیرونی/ })).toBeTruthy();
-    expect(screen.getByText('© ۱۴۰۵ نگارش برتر. همهٔ حقوق محفوظ است.')).toBeTruthy();
+    expect(screen.getByText('© ۱۴۰۵ نگرش برتر سپاهان. همهٔ حقوق محفوظ است.')).toBeTruthy();
 
     await expectNoAxeViolations(container);
   });

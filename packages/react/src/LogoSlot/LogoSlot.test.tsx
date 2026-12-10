@@ -5,7 +5,7 @@ import { LogoSlot } from './LogoSlot.tsx';
 describe('LogoSlot', () => {
   it('shows a placeholder mark until a logo is passed', () => {
     const { container, rerender } = renderNds(
-      <LogoSlot name="نگارش برتر" product="رجیستری" size="lg" />,
+      <LogoSlot name="نگرش برتر سپاهان" product="رجیستری" size="lg" />,
     );
     const mark = container.querySelector('[data-placeholder]') as HTMLElement;
     expect(mark.textContent).toBe('لوگو');

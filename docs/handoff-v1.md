@@ -1,6 +1,7 @@
 # Negaresh Design System (NDS) v1.0.0 — Product-Team Hand-Off & Migration Guide
 
 > **Target release:** `1.0.0` (prepared on `nds-development`; locked stack: **TanStack Start 1.x + React 19 + Vite 8**, approved `1 Dec 2026` in `docs/phases/P8.md`)
+> **Organization:** نگرش برتر سپاهان (Negaresh)
 > **Audience:** Frontend, Keycloak/Identity, and DevOps engineers building **Registry**, **Negaresh Shop & Magazine**, **Psychology Test Platform**, and **Ravanma**.
 
 ---

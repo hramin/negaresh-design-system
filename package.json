@@ -2,7 +2,7 @@
   "name": "negaresh-design-system",
   "private": true,
   "type": "module",
-  "description": "Negaresh Design System (NDS) — دیزاین سیستم نگرش",
+  "description": "Negaresh Design System (NDS) — دیزاین سیستم نگرش (نگرش برتر سپاهان)",
   "packageManager": "pnpm@12.18.0",
   "scripts": {
     "dev": "turbo run dev --filter=@negaresh/docs",

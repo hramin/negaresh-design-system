@@ -26,7 +26,7 @@ describe('KeyValueList', () => {
           onCopy={onCopy}
         />
         <KeyValueItem label="شمارهٔ همراه" value="+98 912 345 6789" ltr />
-        <KeyValueItem label="محصول" value="بستهٔ آزمون‌های بالینی نگارش" />
+        <KeyValueItem label="محصول" value="بستهٔ آزمون‌های بالینی نگرش" />
       </KeyValueList>,
     );
 

@@ -270,7 +270,7 @@ const STATIC_PAGES: readonly SearchDocument[] = [
     summary: 'نگاشت صفحه‌های رجیستری، سایت اصلی نگرش، پلتفرم آزمون و روانما به الگوهای NDS.',
     category: 'محصولات و برندها',
     to: '/products',
-    keywords: ['products', 'محصولات', 'رجیستری', 'نگارش', 'آزمون', 'روانما'],
+    keywords: ['products', 'محصولات', 'رجیستری', 'نگرش', 'آزمون', 'روانما'],
   },
   {
     id: 'page:brands-index',

@@ -69,7 +69,7 @@ const SCALE = [
     token: '--nds-text-5xl',
     px: 50,
     use: 'فقط تیتر اصلی صفحهٔ فرود سایت نگرش',
-    sample: 'نگارش برتر',
+    sample: 'نگرش برتر سپاهان',
   },
 ] as const;
 
@@ -168,7 +168,7 @@ function TypographyFoundationPage() {
                     <code className={styles.code}>{w.token}</code>
                   </th>
                   <td>{formatNumber(w.value)}</td>
-                  <td style={{ fontWeight: `var(${w.token})` }}>نگارش برتر · ۱۲۳٬۴۵۶</td>
+                  <td style={{ fontWeight: `var(${w.token})` }}>نگرش برتر سپاهان · ۱۲۳٬۴۵۶</td>
                   <td className={styles.muted}>{w.use}</td>
                 </tr>
               ))}
