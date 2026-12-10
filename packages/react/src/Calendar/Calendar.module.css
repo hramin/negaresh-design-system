@@ -243,6 +243,10 @@
     transform: translateX(-50%);
   }
 
+  .cell[data-today]:dir(rtl)::after {
+    transform: translateX(50%);
+  }
+
   .cell[data-selected] {
     border-color: transparent;
     background: var(--nds-accent-default);

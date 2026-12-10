@@ -14,6 +14,7 @@ import {
 } from '../internal/scale.ts';
 import type { ChartDirection, ChartMode, VizToneIndex } from '../internal/types.ts';
 import { useChartMessages } from '../messages/context.tsx';
+import { faChartMessages } from '../messages/fa.ts';
 import type { ChartMessages } from '../messages/types.ts';
 import { Band } from '../primitives/Band.tsx';
 import { ReferenceLine } from '../primitives/ReferenceLine.tsx';
@@ -117,11 +118,12 @@ export function buildBarTable(
     messages?: ChartMessages | undefined;
   } = {},
 ): ChartTableData {
+  const m = options.messages ?? faChartMessages;
   const fmt = options.formatValue ?? formatChartNumber;
   return {
     ...(options.caption !== undefined ? { caption: options.caption } : {}),
     columns: [
-      { key: 'category', label: options.messages?.columnCategory ?? 'دسته' },
+      { key: 'category', label: m.columnCategory },
       ...series.map((s) => ({ key: s.id, label: s.label, align: 'numeric' as const })),
     ],
     rows: categories.map((cat, idx) => ({

@@ -228,4 +228,10 @@
       padding: 0;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .navLink {
+      transition: none;
+    }
+  }
 }

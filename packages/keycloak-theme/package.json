@@ -47,8 +47,8 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json && vite build",
-    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json",
+    "build": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs');const p='dist/types/index.d.ts';fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/^import\\s+['\\\"]\\.\\/layers\\.css['\\\"];?\\r?\\n/m,''))\" && vite build",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs');const p='dist/types/index.d.ts';fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/^import\\s+['\\\"]\\.\\/layers\\.css['\\\"];?\\r?\\n/m,''))\"",
     "build:theme": "vite build",
     "build:jar": "vite build && env -u npm_config_cafile keycloakify build",
     "test": "vitest run --config vite.lib.config.ts",
