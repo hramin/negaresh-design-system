@@ -1,4 +1,4 @@
-import { iconChevronEnd, iconChevronStart } from '@negaresh/icons';
+import { iconCheck, iconChevronDown, iconChevronEnd, iconChevronStart } from '@negaresh/icons';
 import {
   type CalendarDate,
   createPersianCalendar,
@@ -19,16 +19,24 @@ import {
   CalendarHeaderCell,
   CalendarStateContext,
   Heading,
+  type Key,
+  ListBox,
+  ListBoxItem,
+  Popover,
   Calendar as RacCalendar,
   type CalendarProps as RacCalendarProps,
   RangeCalendar as RacRangeCalendar,
   type RangeCalendarProps as RacRangeCalendarProps,
   RangeCalendarStateContext,
+  Select,
+  SelectValue,
   Text,
 } from 'react-aria-components';
 import { Icon } from '../Icon/Icon.tsx';
 import { cx } from '../internal/cx.ts';
+import listboxStyles from '../internal/listbox.module.css';
 import { useNdsMessages } from '../ThemeProvider/ThemeProvider.tsx';
+import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
 import styles from './Calendar.module.css';
 
 const PERSIAN_MONTH_FMT = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
@@ -36,16 +44,195 @@ const PERSIAN_MONTH_FMT = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
   timeZone: TEHRAN,
 });
 
-function CalendarMonthHeading() {
+/** Earliest Jalali year offered by the year selector when `minValue` is omitted. */
+const CALENDAR_DEFAULT_MIN_YEAR = 1320;
+/** Years after the current Jalali year offered by the year selector when `maxValue` is omitted. */
+const CALENDAR_DEFAULT_YEARS_AHEAD = 10;
+
+interface PickerOption {
+  id: number;
+  label: string;
+}
+
+/** Static 12-month Jalali options (Farvardin … Esfand) formatted via ICU `fa-IR-u-ca-persian`. */
+const PERSIAN_MONTHS: readonly PickerOption[] = (() => {
+  // 2024-03-20 = 1 Farvardin 1403 (anchor year with all 12 Persian months).
+  const anchor = parseIsoDate('2024-03-20');
+  if (!anchor) return [];
+  const list: PickerOption[] = [];
+  for (let month = 1; month <= 12; month++) {
+    const first = anchor.set({ month, day: 1 });
+    list.push({ id: month, label: PERSIAN_MONTH_FMT.format(first.toDate(TEHRAN)) });
+  }
+  return list;
+})();
+
+/** Converts any CalendarDate to a Jalali CalendarDate for year/month bound checks. */
+function toJalaliCalendarDate(date: CalendarDate | undefined): CalendarDate | undefined {
+  if (!date) return undefined;
+  return parseIsoDate(toIsoDate(date)) ?? date;
+}
+
+function useCalendarHeaderState() {
   const calendarState = useContext(CalendarStateContext);
   const rangeState = useContext(RangeCalendarStateContext);
-  const visibleStart = (calendarState ?? rangeState)?.visibleRange.start;
+  return calendarState ?? rangeState;
+}
+
+function CalendarMonthHeading() {
+  const state = useCalendarHeaderState();
+  const visibleStart = state?.visibleRange.start;
   if (!visibleStart) return <Heading className={cx(styles.heading)} />;
   const month = PERSIAN_MONTH_FMT.format(visibleStart.toDate(TEHRAN));
   return (
     <Heading className={cx(styles.heading)}>
       {`${month} ${toPersianDigits(visibleStart.year)}`}
     </Heading>
+  );
+}
+
+function HeaderPicker({
+  label,
+  options,
+  value,
+  disabledKeys,
+  isDisabled,
+  onChange,
+  kind,
+}: {
+  label: string;
+  options: readonly PickerOption[];
+  value: number;
+  disabledKeys: readonly number[];
+  isDisabled: boolean;
+  onChange: (next: number) => void;
+  kind: 'month' | 'year';
+}) {
+  return (
+    <Select
+      aria-label={label}
+      value={value}
+      onChange={(key: Key | null) => {
+        if (key != null) onChange(Number(key));
+      }}
+      disabledKeys={disabledKeys}
+      isDisabled={isDisabled}
+      data-nds={kind === 'year' ? 'CalendarYearPicker' : 'CalendarMonthPicker'}
+      className={cx(styles.picker)}
+    >
+      <Button className={cx(styles.pickerTrigger)}>
+        <SelectValue className={cx(styles.pickerValue)}>
+          {({ selectedText }) => selectedText}
+        </SelectValue>
+        <Icon icon={iconChevronDown} size="sm" className={styles.pickerChevron} />
+      </Button>
+      <Popover
+        placement="bottom"
+        data-nds="CalendarPickerPopover"
+        className={cx(listboxStyles.popover, styles.pickerPopover)}
+      >
+        <ListBox items={options} className={cx(listboxStyles.listbox)}>
+          {(option) => (
+            <ListBoxItem id={option.id} textValue={option.label} className={cx(listboxStyles.item)}>
+              {({ isSelected }) => (
+                <>
+                  <span className={listboxStyles.check} aria-hidden="true">
+                    {isSelected && <Icon icon={iconCheck} size="sm" />}
+                  </span>
+                  <span className={cx(listboxStyles.itemText, styles.pickerItemText)}>
+                    {option.label}
+                  </span>
+                </>
+              )}
+            </ListBoxItem>
+          )}
+        </ListBox>
+      </Popover>
+    </Select>
+  );
+}
+
+/**
+ * Jalali month and year selectors bound to the surrounding React Aria calendar state.
+ * Jumps move the focused date (clamped by `minValue` / `maxValue`) without selecting it.
+ */
+function CalendarMonthYearPickers() {
+  const messages = useNdsMessages();
+  const state = useCalendarHeaderState();
+  const focused = state?.focusedDate;
+  const minValue = (state?.minValue ?? undefined) as CalendarDate | undefined;
+  const maxValue = (state?.maxValue ?? undefined) as CalendarDate | undefined;
+  const focusedYear = focused?.year;
+  const focusedMonth = focused?.month;
+
+  const minJalali = useMemo(() => toJalaliCalendarDate(minValue), [minValue]);
+  const maxJalali = useMemo(() => toJalaliCalendarDate(maxValue), [maxValue]);
+
+  const { years, disabledYears } = useMemo(() => {
+    if (focusedYear === undefined) {
+      return { years: [] as PickerOption[], disabledYears: [] as number[] };
+    }
+    const todayYear = parseIsoDate(getTodayIsoDate())?.year ?? focusedYear;
+    const minYear = minJalali?.year;
+    const maxYear = maxJalali?.year;
+    let start = minYear ?? CALENDAR_DEFAULT_MIN_YEAR;
+    let end = maxYear ?? todayYear + CALENDAR_DEFAULT_YEARS_AHEAD;
+    if (minYear !== undefined && maxYear === undefined) end = Math.max(end, minYear);
+    if (maxYear !== undefined && minYear === undefined) start = Math.min(start, maxYear);
+    // Keep the focused year selectable even if it sits outside the default window.
+    start = Math.min(start, focusedYear);
+    end = Math.max(end, focusedYear);
+    const list: PickerOption[] = [];
+    const disabled: number[] = [];
+    for (let year = start; year <= end; year++) {
+      list.push({ id: year, label: toPersianDigits(year) });
+      if ((minYear !== undefined && year < minYear) || (maxYear !== undefined && year > maxYear)) {
+        disabled.push(year);
+      }
+    }
+    return { years: list, disabledYears: disabled };
+  }, [focusedYear, minJalali, maxJalali]);
+
+  const disabledMonths = useMemo(() => {
+    if (focusedYear === undefined) return [] as number[];
+    const disabled: number[] = [];
+    for (let month = 1; month <= 12; month++) {
+      const beforeMin =
+        minJalali !== undefined &&
+        (focusedYear < minJalali.year ||
+          (focusedYear === minJalali.year && month < minJalali.month));
+      const afterMax =
+        maxJalali !== undefined &&
+        (focusedYear > maxJalali.year ||
+          (focusedYear === maxJalali.year && month > maxJalali.month));
+      if (beforeMin || afterMax) disabled.push(month);
+    }
+    return disabled;
+  }, [focusedYear, minJalali, maxJalali]);
+
+  if (!state || !focused || focusedYear === undefined || focusedMonth === undefined) return null;
+
+  return (
+    <div className={styles.pickers}>
+      <HeaderPicker
+        kind="month"
+        label={messages.selectMonth}
+        options={PERSIAN_MONTHS}
+        value={focusedMonth}
+        disabledKeys={disabledMonths}
+        isDisabled={state.isDisabled}
+        onChange={(month) => state.setFocusedDate(state.focusedDate.set({ month }))}
+      />
+      <HeaderPicker
+        kind="year"
+        label={messages.selectYear}
+        options={years}
+        value={focusedYear}
+        disabledKeys={disabledYears}
+        isDisabled={state.isDisabled}
+        onChange={(year) => state.setFocusedDate(state.focusedDate.set({ year }))}
+      />
+    </div>
   );
 }
 
@@ -123,12 +310,11 @@ function CalendarChrome({ errorMessage }: { errorMessage?: ReactNode }) {
         >
           <Icon icon={iconChevronStart} size="sm" />
         </Button>
-        <CalendarMonthHeading />
-        <Button
-          slot="next"
-          aria-label={messages.nextMonth}
-          className={cx(styles.navButton)}
-        >
+        <VisuallyHidden as="div">
+          <CalendarMonthHeading />
+        </VisuallyHidden>
+        <CalendarMonthYearPickers />
+        <Button slot="next" aria-label={messages.nextMonth} className={cx(styles.navButton)}>
           <Icon icon={iconChevronEnd} size="sm" />
         </Button>
       </div>
@@ -253,12 +439,8 @@ export function Calendar({
       {...(parsedMin !== undefined ? { minValue: parsedMin } : {})}
       {...(parsedMax !== undefined ? { maxValue: parsedMax } : {})}
       {...(parsedFocused !== undefined ? { focusedValue: parsedFocused } : {})}
-      {...(parsedDefaultFocused !== undefined
-        ? { defaultFocusedValue: parsedDefaultFocused }
-        : {})}
-      {...(onChange !== undefined
-        ? { onChange: (next) => onChange(toIsoDate(next)) }
-        : {})}
+      {...(parsedDefaultFocused !== undefined ? { defaultFocusedValue: parsedDefaultFocused } : {})}
+      {...(onChange !== undefined ? { onChange: (next) => onChange(toIsoDate(next)) } : {})}
       {...(onFocusChange !== undefined
         ? { onFocusChange: (next) => onFocusChange(toIsoDate(next)) }
         : {})}
@@ -337,9 +519,7 @@ export function RangeCalendar({
       {...(parsedMin !== undefined ? { minValue: parsedMin } : {})}
       {...(parsedMax !== undefined ? { maxValue: parsedMax } : {})}
       {...(parsedFocused !== undefined ? { focusedValue: parsedFocused } : {})}
-      {...(parsedDefaultFocused !== undefined
-        ? { defaultFocusedValue: parsedDefaultFocused }
-        : {})}
+      {...(parsedDefaultFocused !== undefined ? { defaultFocusedValue: parsedDefaultFocused } : {})}
       {...(onChange !== undefined
         ? {
             onChange: (next) =>
