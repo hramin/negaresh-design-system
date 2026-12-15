@@ -1,45 +1,74 @@
-/* Vazirmatn variable (OFL, fonts/OFL.txt), self-hosted subset: Persian + Basic Latin + punctuation.
-   Interim typeface (D-61, D-81); Abar Pro replaces the font.family.sans token when licensed (D-19). */
+/* Abar Pro 2.2 variable (wght 100–950, CNTR 0–100), official unmodified self-hosted WOFF2 (D-19, D-33).
+   Proprietary FontIran font — see fonts/FontLicense.txt. Keep @negaresh/theme-company strictly private. */
+/*! FontIran License: PENDING-EVALUATION — Replace with your 6-digit FontIran Web/Corporate license code before production */
 @font-face {
-  font-family: Vazirmatn;
-  src: url("../fonts/vazirmatn-subset.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Abar Pro";
+  src: url("../fonts/Abar-VF.woff2") format("woff2");
+  font-weight: 100 950;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0020-007E, U+00A0, U+00AB, U+00B7, U+00BB, U+00D7, U+00F7, U+0600-06FF, U+200C-200F,
-    U+2010-2027, U+2030, U+2039-203A, U+2066-2069, U+2212, U+25CC, U+FD3E-FD3F;
+  unicode-range:
+    U+0020-005D, U+005F, U+0061-007E, U+00A0, U+00A2-00A3, U+00A5-00A6, U+00A9,
+    U+00AB-00AE, U+00B0-00B1, U+00B6-00B7, U+00BB, U+00D7, U+00F7,
+    U+0600-06FF, U+2002-2015, U+2018-2019, U+201C-201D, U+2022, U+2026,
+    U+202F, U+2032-2033, U+2039-203A, U+2044, U+2060, U+20AC, U+2122,
+    U+221E, U+2248, U+2260, U+2264-2265, U+25CC, U+FB50-FDFF, U+FE80-FEFC;
 }
 
-/* Metric-matched local fallbacks for Vazirmatn during font-display: swap (P8 Wave 2 / P9 CLS guardrail).
-   Calibrated from vazirmatn-subset.woff2 OpenType metrics (upm=2048, ascent=2100, descent=-1100, lineGap=0)
-   and restricted to the identical unicode-range so loaded renders remain byte-for-byte unchanged. */
+/* Metric-matched local fallbacks for Abar Pro during font-display: swap (Slow 4G CLS < 0.01 guardrail).
+   Calibrated from Abar-VF.woff2 OpenType metrics (upm=1000, ascent=1100 [110%], descent=-700 [70%], lineGap=0)
+   and restricted to the identical unicode-range so loaded renders remain unaffected on out-of-range glyphs. */
 @font-face {
-  font-family: "Vazirmatn Fallback";
+  font-family: "Abar Pro Fallback";
   src:
     local("Noto Sans Arabic"),
     local("Tahoma"),
     local("Geeza Pro"),
-    local("DejaVu Sans"),
     local("Arial");
-  font-weight: 100 900;
+  font-weight: 100 950;
   font-style: normal;
-  size-adjust: 104%;
-  ascent-override: 98.6%;
-  descent-override: 51.64%;
+  size-adjust: 109%;
+  ascent-override: 100.92%;
+  descent-override: 64.22%;
   line-gap-override: 0%;
-  unicode-range: U+0020-007E, U+00A0, U+00AB, U+00B7, U+00BB, U+00D7, U+00F7, U+0600-06FF, U+200C-200F,
-    U+2010-2027, U+2030, U+2039-203A, U+2066-2069, U+2212, U+25CC, U+FD3E-FD3F;
+  unicode-range:
+    U+0020-005D, U+005F, U+0061-007E, U+00A0, U+00A2-00A3, U+00A5-00A6, U+00A9,
+    U+00AB-00AE, U+00B0-00B1, U+00B6-00B7, U+00BB, U+00D7, U+00F7,
+    U+0600-06FF, U+2002-2015, U+2018-2019, U+201C-201D, U+2022, U+2026,
+    U+202F, U+2032-2033, U+2039-203A, U+2044, U+2060, U+20AC, U+2122,
+    U+221E, U+2248, U+2260, U+2264-2265, U+25CC, U+FB50-FDFF, U+FE80-FEFC;
 }
 
 @font-face {
-  font-family: "Vazirmatn Fallback Linux";
-  src: local("FreeSerif");
-  font-weight: 100 900;
+  font-family: "Abar Pro Fallback DejaVu";
+  src: local("DejaVu Sans");
+  font-weight: 100 950;
   font-style: normal;
-  size-adjust: 123%;
-  ascent-override: 83.37%;
-  descent-override: 43.67%;
+  size-adjust: 97%;
+  ascent-override: 113.4%;
+  descent-override: 72.16%;
   line-gap-override: 0%;
-  unicode-range: U+0020-007E, U+00A0, U+00AB, U+00B7, U+00BB, U+00D7, U+00F7, U+0600-06FF, U+200C-200F,
-    U+2010-2027, U+2030, U+2039-203A, U+2066-2069, U+2212, U+25CC, U+FD3E-FD3F;
+  unicode-range:
+    U+0020-005D, U+005F, U+0061-007E, U+00A0, U+00A2-00A3, U+00A5-00A6, U+00A9,
+    U+00AB-00AE, U+00B0-00B1, U+00B6-00B7, U+00BB, U+00D7, U+00F7,
+    U+0600-06FF, U+2002-2015, U+2018-2019, U+201C-201D, U+2022, U+2026,
+    U+202F, U+2032-2033, U+2039-203A, U+2044, U+2060, U+20AC, U+2122,
+    U+221E, U+2248, U+2260, U+2264-2265, U+25CC, U+FB50-FDFF, U+FE80-FEFC;
+}
+
+@font-face {
+  font-family: "Abar Pro Fallback Linux";
+  src: local("FreeSerif");
+  font-weight: 100 950;
+  font-style: normal;
+  size-adjust: 124%;
+  ascent-override: 88.71%;
+  descent-override: 56.45%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0020-005D, U+005F, U+0061-007E, U+00A0, U+00A2-00A3, U+00A5-00A6, U+00A9,
+    U+00AB-00AE, U+00B0-00B1, U+00B6-00B7, U+00BB, U+00D7, U+00F7,
+    U+0600-06FF, U+2002-2015, U+2018-2019, U+201C-201D, U+2022, U+2026,
+    U+202F, U+2032-2033, U+2039-203A, U+2044, U+2060, U+20AC, U+2122,
+    U+221E, U+2248, U+2260, U+2264-2265, U+25CC, U+FB50-FDFF, U+FE80-FEFC;
 }

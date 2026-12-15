@@ -53,9 +53,15 @@
 
 @layer nds.foundation {
   html {
-    font-family: Vazirmatn, "Vazirmatn Fallback", "Vazirmatn Fallback Linux", var(--nds-font-sans);
+    font-family:
+      "Abar Pro",
+      "Abar Pro Fallback",
+      "Abar Pro Fallback DejaVu",
+      "Abar Pro Fallback Linux",
+      var(--nds-font-sans);
     font-size: 100%;
     line-height: var(--nds-leading-ui);
+    font-variation-settings: "CNTR" var(--nds-font-contrast-low);
     color: var(--nds-fg-default);
     background: var(--nds-bg-canvas);
     accent-color: var(--nds-accent-default);
@@ -63,6 +69,23 @@
 
   body {
     min-block-size: 100dvh;
+  }
+
+  /* Abar Pro CNTR contrast defaults (D-19): low (0) for body/UI/small labels,
+     mid (40) for section headings, high (100) for desktop display/page titles. */
+  h1 {
+    font-variation-settings: "CNTR" var(--nds-font-contrast-high);
+  }
+
+  h2,
+  h3 {
+    font-variation-settings: "CNTR" var(--nds-font-contrast-mid);
+  }
+
+  @media (width < 900px) {
+    h1 {
+      font-variation-settings: "CNTR" var(--nds-font-contrast-mid);
+    }
   }
 
   :focus-visible {

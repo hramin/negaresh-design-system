@@ -49,10 +49,39 @@
     max-inline-size: 66ch;
   }
 
+  /* Abar Pro CNTR presets: low (0) for <=16px headings/UI, mid (40) for section titles, high (100) for display titles. */
+  .heading[data-size="2xs"],
+  .heading[data-size="xs"],
+  .heading[data-size="sm"],
+  .heading[data-size="md"] {
+    font-variation-settings: "CNTR" var(--nds-font-contrast-low);
+  }
+
+  .heading[data-size="lg"],
+  .heading[data-size="xl"],
+  .heading[data-size="2xl"] {
+    font-variation-settings: "CNTR" var(--nds-font-contrast-mid);
+  }
+
+  .heading[data-size="3xl"],
+  .heading[data-size="4xl"],
+  .heading[data-size="5xl"] {
+    font-variation-settings: "CNTR" var(--nds-font-contrast-high);
+  }
+
+  .text[data-contrast="low"] { font-variation-settings: "CNTR" var(--nds-font-contrast-low); }
+  .text[data-contrast="mid"] { font-variation-settings: "CNTR" var(--nds-font-contrast-mid); }
+  .text[data-contrast="high"] { font-variation-settings: "CNTR" var(--nds-font-contrast-high); }
+
   /* Page titles step down one size on mobile (typography.md). */
   @media (width < 900px) {
     .text[data-size="5xl"] { font-size: var(--nds-text-3xl); }
     .text[data-size="4xl"] { font-size: var(--nds-text-2xl); }
     .text[data-size="3xl"] { font-size: var(--nds-text-2xl); }
+
+    .heading[data-size="3xl"]:not([data-contrast]),
+    .heading[data-size="4xl"]:not([data-contrast]) {
+      font-variation-settings: "CNTR" var(--nds-font-contrast-mid);
+    }
   }
 }

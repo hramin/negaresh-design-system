@@ -22,11 +22,16 @@ describe('Text and Heading', () => {
     expect([h3.dataset.size, h3.dataset.weight]).toEqual(['md', 'semibold']);
   });
 
-  it('renders token attributes', () => {
+  it('renders token attributes including Abar Pro contrast preset', () => {
     renderNds(
-      <Text as="p" size="sm" tone="muted" leading="text" tabular measure id="x">
-        متن
-      </Text>,
+      <>
+        <Text as="p" size="sm" tone="muted" leading="text" contrast="low" tabular measure id="x">
+          متن
+        </Text>
+        <Heading level={1} contrast="high">
+          عنوان نمایشی
+        </Heading>
+      </>,
     );
     const p = document.getElementById('x') as HTMLElement;
     expect(p.tagName).toBe('P');
@@ -34,8 +39,10 @@ describe('Text and Heading', () => {
       p.dataset.size,
       p.dataset.tone,
       p.dataset.leading,
+      p.dataset.contrast,
       p.dataset.tabular,
       p.dataset.measure,
-    ]).toEqual(['sm', 'muted', 'text', 'true', 'true']);
+    ]).toEqual(['sm', 'muted', 'text', 'low', 'true', 'true']);
+    expect(screen.getByRole('heading', { level: 1 }).dataset.contrast).toBe('high');
   });
 });
