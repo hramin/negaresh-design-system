@@ -36,7 +36,7 @@ Checked on **13 Nov 2026** by web search. Exact versions are pinned in P1 after 
 
 ## Fonts
 
-Vazirmatn variable (OFL), self-hosted woff2, `font-display: swap`, subset to Arabic + Basic Latin + punctuation. Monospace for codes uses the system stack. Abar Pro replaces the `font.family.sans` token after the D-19 checks.
+Abar Pro 2.2 variable (`Abar-VF.woff2`, proprietary FontIran commercial typeface, official unmodified file — never subsetted), self-hosted WOFF2 (`150.13 KB`), `font-display: swap`, axes `wght 100–950` and `CNTR 0–100`, with calibrated metric-matched local fallback `@font-face` overrides (`CLS < 0.01`). Monospace for codes uses the system stack. `@negaresh/theme-company` remains strictly private (`FontLicense.txt` + preserved CSS license comment).
 
 ## Browser support
 
@@ -71,7 +71,7 @@ Checked on 13 Nov 2026 against the npm registry; API usage checked with Context7
 | Docker base image | node:22.23.5-alpine | Docker Hub | 13 Nov 2026 | `apps/docs/Dockerfile` (`ARG NODE_IMAGE`). Runtime holds only `dist/` + srvx; the SSR build bundles every dependency (`ssr.noExternal` in production) |
 | docker/build-push-action · setup-buildx-action · login-action · metadata-action | v7 · v4 · v4 · v6 | Context7 + GitHub tags | 13 Nov 2026 | `.github/workflows/docs-image.yml`; GHA layer cache (`type=gha,mode=max`) |
 | actions/checkout · setup-node · upload-artifact, pnpm/action-setup | v7 · v7 · v7, v6 | GitHub tags | 13 Nov 2026 | `.github/workflows/ci.yml` |
-| Vazirmatn | 33.0.3 (npm `vazirmatn`) | npm | 13 Nov 2026 | Variable TTF subset with fonttools 4.60.1 (`packages/theme-company/scripts/subset-font.sh`) |
+| Abar Pro | 2.2 (`Abar-VF.woff2`) | FontIran official asset | 15 Dec 2026 | Unmodified proprietary variable WOFF2 (`150.13 KB`, `wght 100–950`, `CNTR 0–100`); `FontLicense.txt` slot in `@negaresh/theme-company/fonts/` (replaces interim Vazirmatn 33.0.3) |
 | @tanstack/react-form / zod | 1.33.5 / 4.6.7 | npm + installed `.d.ts` | 25 Nov 2026 | Installed in `apps/docs` **only** (P3 Wave 4 docs adapter guide; `@negaresh/react` stays strictly free of form/validation runtime dependencies). Zod v4 Standard Schema v1 works directly in `validators.onSubmit` |
 
 ### Surprises

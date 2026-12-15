@@ -94,9 +94,9 @@ function buildProductSvg(options: {
     <rect width="640" height="360" fill="${p.bg}"/>
     <rect x="24" y="24" width="592" height="312" rx="16" fill="${p.bg}" stroke="${p.border}" stroke-width="1.5"/>
     <rect x="48" y="46" width="136" height="30" rx="15" fill="${p.soft}"/>
-    <text x="116" y="66" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" font-weight="600" fill="${p.accent}">${options.badge}</text>
-    <text x="592" y="64" text-anchor="end" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" font-weight="700" fill="${p.accent}">${options.title}</text>
-    <text x="592" y="86" text-anchor="end" font-family="Vazirmatn, Tahoma, sans-serif" font-size="12" fill="${p.muted}">${options.subtitle}</text>
+    <text x="116" y="66" text-anchor="middle" font-family="Abar Pro, Tahoma, sans-serif" font-size="13" font-weight="600" fill="${p.accent}">${options.badge}</text>
+    <text x="592" y="64" text-anchor="end" font-family="Abar Pro, Tahoma, sans-serif" font-size="18" font-weight="700" fill="${p.accent}">${options.title}</text>
+    <text x="592" y="86" text-anchor="end" font-family="Abar Pro, Tahoma, sans-serif" font-size="12" fill="${p.muted}">${options.subtitle}</text>
     ${graphic}
   </svg>`;
 

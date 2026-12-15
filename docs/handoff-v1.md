@@ -12,8 +12,8 @@ All NDS packages ship as strict TypeScript ESM (`"type": "module"`), SSR-safe (z
 
 | Package (`1.0.0`) | Purpose | Required Peers / Runtime Deps | Stylesheet Export |
 | --- | --- | --- | --- |
-| `@negaresh/tokens` | 118 DTCG semantic CSS vars (light/dark) + typed JS `tokens` | None | `@negaresh/tokens/company.css` |
-| `@negaresh/theme-company` | Tokens + self-hosted `Vazirmatn` + fallback metrics + `@layer` base | `@negaresh/tokens` | `@negaresh/theme-company` |
+| `@negaresh/tokens` | 121 DTCG semantic & typography CSS vars (light/dark + `CNTR` contrast) + typed JS `tokens` | None | `@negaresh/tokens/company.css` |
+| `@negaresh/theme-company` | Tokens + self-hosted `Abar Pro 2.2` (`150.13 KB`) + fallback metrics + `FontLicense.txt` + `@layer` base | `@negaresh/tokens` | `@negaresh/theme-company` |
 | `@negaresh/utils` | Jalali dates (`Asia/Tehran`), Persian digits, Toman, phone, serial, mask | `@internationalized/date@3.12.4` | — |
 | `@negaresh/icons` | 76 SVG `IconDefinition` records + `mirrored` RTL flag (ISC + NDS) | None (zero React) | — |
 | `@negaresh/react` | 74 Core RAC components + `faMessages` + D-97 React Aria localization | `react@^19`, `react-dom@^19`, `react-aria-components@1.22.1` | `@negaresh/react/styles.css` |
@@ -31,7 +31,9 @@ All NDS packages ship as strict TypeScript ESM (`"type": "module"`), SSR-safe (z
 
 ## 2. Installation & Release Distribution (Q-07 · Option C Approved)
 
-For **v1.0.0**, all `@negaresh/*` packages keep `"private": true` and `"license": "UNLICENSED"` (retaining `ISC` in `@negaresh/icons/LICENSE` and `OFL-1.1` in `@negaresh/theme-company/fonts/OFL.txt`) and are distributed via **GitHub Release `v1.0.0`** as offline `.tgz` tarballs alongside `negaresh-keycloak-theme.jar`, `negaresh-design-system-skill.zip`, and `SHA256SUMS.txt` (docs container image published at `ghcr.io/hramin/negaresh-design-system-docs:1.0.0`).
+For **v1.0.0**, all `@negaresh/*` packages keep `"private": true` and `"license": "UNLICENSED"` (retaining `ISC` in `@negaresh/icons/LICENSE` and proprietary FontIran commercial licensing in `@negaresh/theme-company/fonts/FontLicense.txt`) and are distributed via private **GitHub Releases** as offline `.tgz` tarballs alongside `negaresh-keycloak-theme.jar`, `negaresh-design-system-skill.zip`, and `SHA256SUMS.txt` (docs container image published at `ghcr.io/hramin/negaresh-design-system-docs:1.0.0`).
+
+> **Proprietary Font Restriction:** `@negaresh/theme-company` bundles unmodified commercial **Abar Pro 2.2** font files (`fonts/Abar-VF.woff2`) and MUST remain strictly private (`"private": true`, `"license": "UNLICENSED"`). Never publish `@negaresh/theme-company` or `negaresh-keycloak-theme.jar` to public npm, public CDNs, or public repositories.
 
 ### 2.1 Approved v1.0.0 Install (Option C — Offline Release Tarballs)
 
@@ -73,7 +75,7 @@ For **v1.0.0**, all `@negaresh/*` packages keep `"private": true` and `"license"
 
 ### 2.2 Future Private Registry Options (When Provisioned)
 
-When migrating later from offline tarballs to a private npm registry, remove `"private": true` from the publishable packages and configure `.npmrc`:
+When migrating later from offline tarballs to a private npm registry, keep access strictly private (`"access": "restricted"` — never public npm, because `@negaresh/theme-company` bundles commercial Abar Pro fonts) and configure `.npmrc`:
 
 ```ini
 # Option A — GitHub Packages (if product CI runs on GitHub Actions)
@@ -94,7 +96,7 @@ When migrating later from offline tarballs to a private npm registry, remove `"p
 Built package entry points (`dist/index.js`) are side-effect-free and do **not** implicitly inject CSS. Import NDS stylesheets **once** in your root stylesheet (`src/styles.css`) in this exact order so the cascade layers (`@layer nds.reset, nds.foundation, nds.components, nds.patterns, nds.utilities;`) are established before component/pattern rules and before your product CSS:
 
 ```css
-/* 1. Company theme FIRST: tokens + Vazirmatn woff2 + fallback metric overrides + @layer declaration + reset/foundation */
+/* 1. Company theme FIRST: tokens + Abar Pro 2.2 WOFF2 + fallback metric overrides + @layer declaration + reset/foundation */
 @import "@negaresh/theme-company";
 
 /* 2. Core component styles (@layer nds.components) */
@@ -123,7 +125,7 @@ import {
   themeAttribute,
 } from '@negaresh/react';
 import { faMessages } from '@negaresh/react/messages/fa';
-import vazirmatnWoff2 from '@negaresh/theme-company/fonts/vazirmatn-subset.woff2?url';
+import abarProWoff2 from '@negaresh/theme-company/fonts/Abar-VF.woff2?url';
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 import { createIsomorphicFn } from '@tanstack/react-start';
 import { getCookie } from '@tanstack/react-start/server';
@@ -142,12 +144,12 @@ export const Route = createRootRoute({
       { name: 'color-scheme', content: 'light dark' },
     ],
     links: [
-      // Self-hosted Vazirmatn subset (69.91 KB, zero external CDN) — preload for mobile LCP
+      // Self-hosted unmodified Abar Pro 2.2 variable WOFF2 (150.13 KB, zero external CDN) — preload for mobile LCP
       {
         rel: 'preload',
         as: 'font',
         type: 'font/woff2',
-        href: vazirmatnWoff2,
+        href: abarProWoff2,
         crossOrigin: 'anonymous',
       },
       { rel: 'stylesheet', href: appCss },
@@ -181,11 +183,15 @@ export const Route = createRootRoute({
 });
 ```
 
-### 3.3 Font Self-Hosting, CLS Guardrail & Future `Abar Pro` Swap
+### 3.3 Font Self-Hosting, FontIran Licensing & Recalibrated CLS Guardrail
 
-- `@negaresh/theme-company` bundles `fonts/vazirmatn-subset.woff2` (`69.91 KB`, Arabic/Persian + Basic Latin + punctuation, OFL `fonts/OFL.txt`) with **zero external CDN requests**.
-- `@negaresh/theme-company/src/fonts.css` ships calibrated `@font-face` fallback metric overrides (`Vazirmatn Fallback` + `Vazirmatn Fallback Linux`) restricted to the identical `unicode-range` as `Vazirmatn`, eliminating Slow 4G `font-display: swap` layout shift (`0.2327 → 0.0008` measured on `/reference/negaresh-product`) while keeping loaded renders pixel-identical.
-- **When `Abar Pro` is licensed (D-19, Q-01):** swap the WOFF2 asset in `@negaresh/theme-company` and the single `font.family.sans` token in `tokens/primitive/typography.tokens.json` — zero component changes are needed in product repos.
+- `@negaresh/theme-company` bundles the official **unmodified** `fonts/Abar-VF.woff2` (`150.13 KB`, `153,728` bytes; `wght` `100–950`, `CNTR` `0–100`; Persian + Latin glyphs + OpenType `tnum` tabular figures for both Persian and Latin digits) with **zero external CDN requests**. Never subset, re-encode, or modify the proprietary WOFF2 binary.
+- **Variable Contrast (`CNTR`) Presets (D-19):** `@negaresh/tokens` exposes `--nds-font-contrast-low: 0` (default on `html`, body copy, UI controls, forms, tables, 12–14 px labels), `--nds-font-contrast-mid: 40` (`h2`/`h3` section headings and mobile `h1`), and `--nds-font-contrast-high: 100` (desktop `h1` and `3xl`–`5xl` editorial/display titles). `<Text>` and `<Heading>` accept an optional `contrast="low" | "mid" | "high"` prop.
+- **CLS Guardrail:** `@negaresh/theme-company/src/fonts.css` ships calibrated `@font-face` fallback metric overrides (`Abar Pro Fallback`, `Abar Pro Fallback DejaVu`, and `Abar Pro Fallback Linux`) matched to `Abar-VF.woff2` OpenType metrics (`upm=1000`, `ascent=1100`, `descent=-700`, `lineGap=0`) and restricted to the identical `unicode-range`, holding Slow 4G `font-display: swap` CLS near zero (`0.0013–0.0015` on `/reference/negaresh-product`, `0.0000` on `/reference/registry-activation`).
+- **FontIran Commercial License Activation (Required Before Production):**
+  1. Keep `@negaresh/theme-company` strictly private (`"private": true`, `"license": "UNLICENSED"`) — never publish it to public npm or a public repository.
+  2. After purchasing the FontIran Web / Corporate license, replace `PENDING-EVALUATION` with your **6-digit FontIran license code** in both `packages/theme-company/fonts/FontLicense.txt` (bundled right beside `Abar-VF.woff2`) and the preserved comment header `/*! FontIran License: ... */` directly above `@font-face` in `packages/theme-company/src/fonts.css`.
+  3. **Note on Vite 8 / Lightning CSS & Per-Domain Licenses:** Vite 8's Lightning CSS minifier strips CSS comments in bundled output, and if your FontIran agreement uses per-product or per-domain license codes (rather than a single corporate/unlimited license), each consuming product app must also place its own `FontLicense.txt` in its `public/` directory (served at `/FontLicense.txt`).
 
 ---
 
@@ -264,10 +270,10 @@ P8 Wave 2 measured the locked TanStack Start `1.169.5` + React `19.3.1` + Vite `
 
 | Asset | Measured Size | Budget (`docs/quality.md`) | Status |
 | --- | --- | --- | --- |
-| `@negaresh/tokens` `company.css` | `5.71 KB` raw / **`1.49 KB` gzip** | `≤ 8 KB` gzip | PASS |
-| `@negaresh/react` CSS (all 74 components) | `206.37 KB` raw / **`25.04 KB` gzip** | `≤ 40 KB` gzip | PASS |
-| `@negaresh/patterns` CSS | `25.46 KB` raw / **`3.99 KB` gzip** | — | — |
-| `vazirmatn-subset.woff2` | **`69.91 KB`** | `≤ 90 KB` | PASS |
+| `@negaresh/tokens` `company.css` | `5.80 KB` raw / **`1.49 KB` gzip** | `≤ 8 KB` gzip | PASS |
+| `@negaresh/react` CSS (all 74 components) | `209.92 KB` raw / **`25.20 KB` gzip** | `≤ 40 KB` gzip | PASS |
+| `@negaresh/patterns` CSS | `25.55 KB` raw / **`3.97 KB` gzip** | — | — |
+| `Abar-VF.woff2` (unmodified variable `wght` + `CNTR`) | **`150.13 KB`** raw (`150.17 KB` gzip) | `≤ 160 KB` | PASS |
 | `/reference/negaresh-product` route chunks | **`6.93 KB` gzip JS + `1.21 KB` gzip CSS** | — | — |
 
 In `apps/docs`, cold transfer reached `632.71 KB` gzip JS **only** because `apps/docs`'s root shell eagerly imports the documentation search index, 257-symbol `props.json`, and playground registries. Standalone product apps **must** enforce these hygiene rules:
@@ -277,7 +283,7 @@ In `apps/docs`, cold transfer reached `632.71 KB` gzip JS **only** because `apps
 3. **Import only needed stylesheets:** E.g., Registry and Negaresh Shop do **not** import `@negaresh/charts/styles.css` or `@negaresh/assessment/styles.css`.
 4. **On-prem nginx compression & caching (`docs/03-architecture.md` §9):**
    - Enable HTTP/2 + Brotli (or gzip level 6) for `.js`, `.css`, `.svg`, and SSR HTML.
-   - Serve `/assets/*` (including hashed `vazirmatn-subset-*.woff2`) with `Cache-Control: public, max-age=31536000, immutable`.
+   - Serve `/assets/*` (including hashed `Abar-VF-*.woff2`) with `Cache-Control: public, max-age=31536000, immutable`.
    - Zero external font/icon/script CDNs.
 
 ---
@@ -285,7 +291,7 @@ In `apps/docs`, cold transfer reached `632.71 KB` gzip JS **only** because `apps
 ## 6. Migration Notes for v1.0.0
 
 ### 6.1 From Legacy Company Stacks (D-31, D-32, D-80, D-83)
-- **Colours & Typography:** Legacy green (`#00a379`) and `IRANSansX` are superseded by the NDS deep teal (`--nds-accent-default`), warm sand (light) / blue-green ink (dark) semantic tokens, and self-hosted `Vazirmatn` (swappable to `Abar Pro` via one token).
+- **Colours & Typography:** Legacy green (`#00a379`) and `IRANSansX` are superseded by the NDS deep teal (`--nds-accent-default`), warm sand (light) / blue-green ink (dark) semantic tokens, and self-hosted **Abar Pro 2.2** (`Abar-VF.woff2`, `wght 100–950`, `CNTR 0–100`, commercial FontIran license).
 - **Frameworks:** Legacy HTMX, Next.js prototypes, and Test Platform Jinja templates are not targeted by NDS. Product apps build on **TanStack Start 1.x + React 19** consuming `/api/v1` OpenAPI JSON contracts (D-28, D-83).
 - **Currency (D-26):** Registry's legacy Rial display is overridden to **Toman** across all UI surfaces (`formatPrice` / `formatToman` from `@negaresh/utils`); backend APIs remain responsible for gateway Rial conversion.
 
@@ -294,14 +300,14 @@ In `apps/docs`, cold transfer reached `632.71 KB` gzip JS **only** because `apps
 - External product repos consume standard `"default"` (`dist/*.js`) + `"types"` (`dist/types/*.d.ts`) exports and **must** explicitly add `@import "@negaresh/react/styles.css";` (plus optional `charts`/`assessment`/`patterns` stylesheets) after `@import "@negaresh/theme-company";` (see §3.1).
 
 ### 6.3 v1.x Semver & API Stability Contract
-- All exported React components, props (`props.json`, 257 symbols), CSS custom properties (`118` `--nds-*` variables), utility signatures, and `DocsManifest` types are frozen for `1.x`.
+- All exported React components, props (`props.json`, 257 symbols), CSS custom properties (`121` `--nds-*` variables), utility signatures, and `DocsManifest` types are frozen for `1.x`.
 - Future changes are tracked via Changesets (`pnpm changeset`) on `nds-development`; breaking changes require `2.0.0`.
 
 ---
 
 ## 7. Pre-Production Real-Device QA Checklist (`docs/quality.md`)
 
-Automated CI validates WCAG 2.2 AA (`axe-core` = 0 violations), `671` pinned visual baselines in Docker, A4 PDF parity (`0.000%`), and simulated Slow 4G Web Vitals (`CLS 0.0008`). Product teams **must** complete this manual physical-device sign-off before production launch:
+Automated CI validates WCAG 2.2 AA (`axe-core` = 0 violations), `671` pinned visual baselines in Docker, A4 PDF parity (`0.000%`), and simulated Slow 4G Web Vitals (`CLS 0.0013–0.0015`). Product teams **must** complete this manual physical-device sign-off before production launch:
 
 | # | Check | Target Environment | Verification Criteria | Sign-Off |
 | --- | --- | --- | --- | --- |

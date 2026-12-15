@@ -2,7 +2,9 @@
 
 ## Typeface
 
-One family everywhere (D-33): **Vazirmatn** variable now, **Abar Pro** when licensed (D-19). Codes use the system monospace stack. Never mix a second display face.
+One universal family everywhere (D-19, D-33): **Abar Pro 2.2** variable (`Abar-VF.woff2`, official unmodified FontIran binary, `150.13 KB`, `wght` `100–950`, `CNTR` `0–100`) bundled privately in `@negaresh/theme-company`. Codes use the system monospace stack (`--nds-font-code`). Never mix a second display face.
+
+> **FontIran Commercial License & Private Distribution:** `@negaresh/theme-company` bundles proprietary Abar Pro 2.2 font files and MUST remain `"private": true` (`"license": "UNLICENSED"`). Never subset or modify `Abar-VF.woff2`, and never publish `@negaresh/theme-company` publicly. Before production launch, replace `PENDING-EVALUATION` with the 6-digit FontIran license code in `packages/theme-company/fonts/FontLicense.txt` and `packages/theme-company/src/fonts.css` (and add a per-app `public/FontLicense.txt` if using per-product/per-domain licenses).
 
 ## Scale
 
@@ -27,6 +29,18 @@ Fluid headings use `clamp()` between the mobile and desktop step; body text is n
 
 400 body · 500 UI labels and nav · 600 buttons and field labels · 700 headings · 800 page titles and prices. No 300 or below (thin Persian strokes break at small sizes).
 
+## Variable Contrast (`CNTR` 0–100)
+
+Abar Pro 2.2 exposes a custom `CNTR` (Contrast) axis (`0` to `100`) with three official `fvar`/`STAT` presets tokenised in `@negaresh/tokens`:
+
+| Token | `CNTR` | Use |
+| --- | --- | --- |
+| `--nds-font-contrast-low` | `0` | Default on `html`, body copy, UI controls, forms, tables, and 12–14 px labels for crisp stroke legibility |
+| `--nds-font-contrast-mid` | `40` | Section/card headings (`h2`, `h3`, `lg`–`2xl`) and mobile page titles |
+| `--nds-font-contrast-high` | `100` | Desktop page titles (`h1`), editorial headings, and hero display titles (`3xl`–`5xl`) |
+
+Apply via `font-variation-settings: "CNTR" var(--nds-font-contrast-*)` or the optional `contrast="low" | "mid" | "high"` prop on `<Text>` / `<Heading>`.
+
 ## Line height
 
 | Token | Value | Use |
@@ -44,5 +58,5 @@ Reading text is capped at **66ch**; forms at 640 px; data views use the full con
 - Use proper ZWNJ (نیم‌فاصله) in all copy: «فعال‌سازی»، «می‌شود».
 - Do not letter-space Persian text. Letter-spacing is allowed only for Latin codes (`0.06–0.12em`).
 - Do not use italic for Persian; emphasise with weight.
-- Numbers inside Persian text use Persian digits; tabular figures (`font-variant-numeric: tabular-nums`) in tables and meters.
-- Mixed-direction strings (Persian + Latin brand or code) must be isolated with `<Ltr>` (`unicode-bidi: isolate`).
+- Numbers inside Persian text use Persian digits; tabular figures (`font-variant-numeric: tabular-nums`, OpenType `tnum`) are mandatory in tables, charts, dates, prices, and counters (Abar Pro locks both Persian and Latin digits to uniform `0.75 em` width across all weights).
+- Mixed-direction strings (Persian + Latin brand such as `Ravanma` or serial codes) must be isolated with `<Ltr>` / `<Code>` (`unicode-bidi: isolate`).

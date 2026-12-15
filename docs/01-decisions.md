@@ -6,7 +6,7 @@ Numbering continues the Ravanma decision log. D-01 … D-76 come from `RAVANMA_A
 
 | # | Decision | Consequence for NDS |
 | --- | --- | --- |
-| D-19, D-33, D-61 | One typeface across products; target Abar Pro; Vazirmatn (OFL) until it is licensed | Typeface is one token (`font.family.sans`). Abar Pro must pass: tabular figures for Persian and Latin digits, legibility at 12–14 px, Enterprise licence covering SSR, PDF and desktop |
+| D-19, D-33, D-61 | One typeface across products; target Abar Pro; Vazirmatn (OFL) until it is licensed | Typeface is one token (`font.family.sans`). Abar Pro 2.2 (`Abar-VF.woff2`, unmodified, `wght 100–950`, `CNTR 0–100`) passed technical checks: `tnum` tabular figures for Persian and Latin digits, crisp 12–14 px legibility at `CNTR=0`, SSR/A4 PDF embedding. Production release requires inserting the 6-digit FontIran Web/Corporate license code in `packages/theme-company/fonts/FontLicense.txt` and `src/fonts.css` |
 | D-24 | Painted art is separate from measurable UI; icons are SVG on a fixed grid with tokenised stroke | `@negaresh/icons`; no icon or text cut from paintings |
 | D-26 | Prices in Toman only; backend converts for gateways | Components never convert units. Registry PRD's "rials" is display-overridden to Toman |
 | D-28 | Backend is FastAPI + PostgreSQL; the only frontend/backend boundary is OpenAPI | NDS has no backend dependency |
@@ -51,7 +51,7 @@ D-05 (light only) → D-82. Phase-1 cold theme (D-07, D-08, D-42–D-49) → not
 
 | # | Question | Default until answered |
 | --- | --- | --- |
-| Q-01 | Abar Pro licence and files | Vazirmatn |
+| Q-01 | Abar Pro licence and files | Abar Pro 2.2 (`Abar-VF.woff2`) bundled in evaluation state (`FontLicense.txt` = `PENDING-EVALUATION`); insert 6-digit FontIran license code before production |
 | Q-02 | New logos for Negaresh, Registry, Test platform | `LogoSlot` placeholder |
 | Q-03 | Who sees an adolescent's result (teen, parent, clinician)? (Test platform brief) | Ship both views: professional and calm |
 | Q-04 | Block editor (Tiptap, Editor.js, Lexical) — Negaresh PRD phase 1 | NDS renders blocks; the editor UI is a later pattern. Proposal: Tiptap (headless, React, structured JSON) |

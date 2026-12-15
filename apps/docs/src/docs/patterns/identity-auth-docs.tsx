@@ -320,7 +320,7 @@ export const identitySignInDoc: ComponentDoc = {
     'پشتیبانی کامل از `forced-colors: active` و `prefers-reduced-motion: reduce` و حلقهٔ فوکوس `--nds-focus-ring`.',
   ],
   rtl: [
-    'کل پوسته راست‌به‌چپ (`dir="rtl"`, `lang="fa"`) با فونت خودمیزبان Vazirmatn است.',
+    'کل پوسته راست‌به‌چپ (`dir="rtl"`, `lang="fa"`) با فونت خودمیزبان Abar Pro است.',
     'ورودی‌های موبایل، کد OTP و ایمیل ایزوله‌شدهٔ چپ‌به‌راست (`dir="ltr"`) با ارقام لاتین هستند؛ زمان و شمارنده‌ها به ارقام فارسی نمایش داده می‌شوند (D-86).',
   ],
 };

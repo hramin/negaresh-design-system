@@ -18,7 +18,7 @@ import page from '../components/Page.module.css';
 import { Shell } from '../components/Shell.tsx';
 import { m } from '../lib/messages.ts';
 import { readThemeCookie, writeThemeCookie } from '../lib/theme.ts';
-import vazirmatnWoff2 from '@negaresh/theme-company/fonts/vazirmatn-subset.woff2?url';
+import abarProWoff2 from '@negaresh/theme-company/fonts/Abar-VF.woff2?url';
 import appCss from '../styles.css?url';
 
 export const Route = createRootRoute({
@@ -38,7 +38,7 @@ export const Route = createRootRoute({
         rel: 'preload',
         as: 'font',
         type: 'font/woff2',
-        href: vazirmatnWoff2,
+        href: abarProWoff2,
         crossOrigin: 'anonymous',
       },
       { rel: 'stylesheet', href: appCss },
