@@ -17,6 +17,8 @@
     border-radius: var(--nds-surface-radius);
     background: var(--nds-bg-canvas);
     color: var(--nds-fg-default);
+    font-family: var(--nds-font-sans);
+    font-variation-settings: "CNTR" var(--nds-font-contrast-low);
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
@@ -59,6 +61,7 @@
     font-size: var(--nds-text-xl);
     font-weight: var(--nds-weight-bold);
     line-height: var(--nds-leading-tight);
+    font-variation-settings: "CNTR" var(--nds-font-contrast-mid);
     break-after: avoid;
     page-break-after: avoid;
   }
@@ -85,6 +88,7 @@
   .metaValue {
     color: var(--nds-fg-default);
     font-weight: var(--nds-weight-medium);
+    font-variant-numeric: tabular-nums;
   }
 
   .actions {

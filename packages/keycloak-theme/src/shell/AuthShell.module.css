@@ -6,6 +6,7 @@
     background: var(--nds-bg-canvas);
     color: var(--nds-fg-default);
     font-family: var(--nds-font-sans);
+    font-variation-settings: "CNTR" var(--nds-font-contrast-low);
   }
 
   .shell[data-embedded="true"] {

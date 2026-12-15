@@ -343,6 +343,8 @@
     border-radius: var(--nds-radius-lg);
     background: var(--nds-bg-surface);
     color: var(--nds-fg-default);
+    font-family: var(--nds-font-sans);
+    font-variation-settings: "CNTR" var(--nds-font-contrast-low);
     break-inside: avoid;
   }
 

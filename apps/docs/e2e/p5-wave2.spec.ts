@@ -29,7 +29,7 @@ interface ParsedPdfSummary {
   byteLength: number;
   pageCount: number;
   mediaBoxA4: boolean;
-  hasEmbeddedVazirmatn: boolean;
+  hasEmbeddedAbarPro: boolean;
 }
 
 /** Pure-Node PDF binary inspector verifying A4 dimensions, page count, and embedded fonts. */
@@ -45,7 +45,7 @@ function inspectPdfBuffer(buf: Buffer): ParsedPdfSummary {
   const wPt = mediaBoxMatch ? Number.parseFloat(mediaBoxMatch[1] ?? '0') : 0;
   const hPt = mediaBoxMatch ? Number.parseFloat(mediaBoxMatch[2] ?? '0') : 0;
   const mediaBoxA4 = Math.abs(wPt - 595.28) <= 2 && Math.abs(hPt - 841.89) <= 2;
-  const hasEmbeddedVazirmatn = /Vazirmatn/i.test(latin);
+  const hasEmbeddedAbarPro = /Abar/i.test(latin);
 
   return {
     headerOk,
@@ -53,7 +53,7 @@ function inspectPdfBuffer(buf: Buffer): ParsedPdfSummary {
     byteLength: buf.byteLength,
     pageCount: pageMatches.length,
     mediaBoxA4,
-    hasEmbeddedVazirmatn,
+    hasEmbeddedAbarPro,
   };
 }
 
@@ -362,7 +362,7 @@ test('A4 PrintLayout generates valid embedded-font A4 PDFs and matches screen vs
     const meta = inspectPdfBuffer(pdfBuf);
     testInfo.annotations.push({
       type: 'pdf-meta',
-      description: `${item.name}: ${meta.byteLength} bytes, ${meta.pageCount} pages, A4=${meta.mediaBoxA4}, Vazirmatn=${meta.hasEmbeddedVazirmatn}`,
+      description: `${item.name}: ${meta.byteLength} bytes, ${meta.pageCount} pages, A4=${meta.mediaBoxA4}, AbarPro=${meta.hasEmbeddedAbarPro}`,
     });
 
     expect(meta.headerOk, `${item.name} valid %PDF- header`).toBe(true);
@@ -371,7 +371,7 @@ test('A4 PrintLayout generates valid embedded-font A4 PDFs and matches screen vs
     expect(meta.mediaBoxA4, `${item.name} exact A4 MediaBox (595x842 pt)`).toBe(true);
     expect(meta.pageCount, `${item.name} bounded page count (1..6)`).toBeGreaterThanOrEqual(1);
     expect(meta.pageCount, `${item.name} bounded page count (1..6)`).toBeLessThanOrEqual(6);
-    expect(meta.hasEmbeddedVazirmatn, `${item.name} embeds Vazirmatn font`).toBe(true);
+    expect(meta.hasEmbeddedAbarPro, `${item.name} embeds Abar Pro font`).toBe(true);
 
     // Restore screen media for next case
     await page.emulateMedia({ media: 'screen' });
