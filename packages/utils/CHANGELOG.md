@@ -1,5 +1,11 @@
 # @negaresh/utils
 
+## 1.1.0
+
+### Minor Changes
+
+- Versioned in lockstep with NDS v1.1.0 (100% statement/branch/function/line coverage preserved).
+
 ## 1.0.0
 
 ### Major Changes

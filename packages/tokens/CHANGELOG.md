@@ -1,5 +1,12 @@
 # @negaresh/tokens
 
+## 1.1.0
+
+### Minor Changes
+
+- Migrated primary font family tokens (`--nds-font-sans`) from Vazirmatn to self-hosted **Abar Pro 2.2** with calibrated fallback stack.
+- Added variable optical contrast (`CNTR`) typography tokens (`--nds-font-contrast-low: 0`, `--nds-font-contrast-mid: 40`, `--nds-font-contrast-high: 100`), bringing the exported token count to 121 CSS custom properties (all 56 WCAG 2.2 AA contrast pairs verified in light and dark modes).
+
 ## 1.0.0
 
 ### Major Changes

@@ -1,5 +1,13 @@
 # @negaresh/theme-company
 
+## 1.1.0
+
+### Minor Changes
+
+- Replaced interim Vazirmatn with official unmodified self-hosted **Abar Pro 2.2** variable font (`fonts/Abar-VF.woff2`, `150.13 KB`, `wght 100–950`, `CNTR 0–100`) and added `CNTR` heading/body typography rules in `src/base.css`.
+- Added proprietary FontIran license slots (`fonts/FontLicense.txt` and preserved CSS comment header in `src/fonts.css`, kept at `PENDING-EVALUATION` for this private release; package remains strictly `private: true` / `UNLICENSED`).
+- Recalibrated `@font-face` fallback metric overrides (`Abar Pro Fallback`, `Abar Pro Fallback DejaVu`, `Abar Pro Fallback Linux`) matching Abar Pro OpenType metrics (`upm=1000`, `ascent=1100`, `descent=-700`), holding Slow 4G font-swap CLS at `0.0008` (`< 0.01`).
+
 ## 1.0.0
 
 ### Major Changes

@@ -1,5 +1,13 @@
 # @negaresh/react
 
+## 1.1.0
+
+### Minor Changes
+
+- Added accessible Jalali year and month selector controls (`Select` dropdowns with keyboard navigation and Persian `faMessages` labels) to the `Calendar` / `DatePicker` header.
+- Added optional `contrast="low" | "mid" | "high"` prop on `Text` and `Heading` for Abar Pro 2.2 variable `CNTR` contrast presets.
+- Resolved CSS cascade, RTL logical property, `prefers-reduced-motion`, and i18n audit findings across `Link`, `ToggleButton`, and `LogoSlot`, and standardized Persian brand naming to «نگرش» / «نگرش برتر سپاهان».
+
 ## 1.0.0
 
 ### Major Changes

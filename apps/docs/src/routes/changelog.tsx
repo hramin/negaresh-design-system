@@ -24,23 +24,23 @@ function ChangelogPage() {
       <header className={styles.header}>
         <Inline gap="2" align="center">
           <Badge tone="accent" size="sm">
-            <Ltr>v1.0.0</Ltr> · قفل API عمومی
+            <Ltr>v1.1.0</Ltr> · سری API پایدار v1
           </Badge>
           <Badge tone="neutral" size="sm">
             Changesets · nds-development
           </Badge>
           <Badge tone="success" size="sm">
-            تأییدشده · ۱۱ آذر ۱۴۰۵ (فاز P9)
+            ۲۵ آذر ۱۴۰۵ · انتشار خصوصی
           </Badge>
         </Inline>
-        <Heading level={1}>تاریخچهٔ تغییرات و یادداشت‌های مهاجرت (v1.0.0)</Heading>
+        <Heading level={1}>تاریخچهٔ تغییرات و یادداشت‌های مهاجرت (v1.1.0)</Heading>
         <Text as="p" size="lg" tone="muted" leading="text" measure>
-          یادداشت‌های انتشار نسخهٔ <Ltr>1.0.0</Ltr> برای تمامی بسته‌های <Ltr>@negaresh/*</Ltr>،
+          یادداشت‌های انتشار نسخهٔ <Ltr>1.1.0</Ltr> برای تمامی بسته‌های <Ltr>@negaresh/*</Ltr>،
           تغییرات خوانده‌شده از <code className={styles.code}>packages/*/CHANGELOG.md</code> و{' '}
           <code className={styles.code}>.changeset/</code>، و تاریخچهٔ فازهای تأییدشدهٔ NDS. برای
           راهنمای کامل تحویل به تیم‌های محصول، به{' '}
           <Link to="/start" className={styles.link}>
-            صفحهٔ شروع کار و تحویل v1
+            صفحهٔ شروع کار و تحویل v1.1.0
           </Link>{' '}
           و فایل <code className={styles.code}>docs/handoff-v1.md</code> مراجعه کنید.
         </Text>
@@ -48,7 +48,7 @@ function ChangelogPage() {
 
       <section className={styles.section} aria-labelledby="v1-migration">
         <Heading level={2} id="v1-migration">
-          یادداشت‌های انتشار و مهاجرت به نسخهٔ <Ltr>1.0.0</Ltr>
+          یادداشت‌های انتشار و مهاجرت به نسخهٔ <Ltr>1.1.0</Ltr>
         </Heading>
         <ul className={fStyles.milestoneList}>
           {V1_MIGRATION_NOTES.map((note) => (
@@ -67,7 +67,7 @@ function ChangelogPage() {
           صف Changesets ({formatNumber(pending.length)})
         </Heading>
         {pending.length === 0 ? (
-          <InlineAlert tone="info" title="صف Changesets آمادهٔ تغییرات پس از v1.0.0 است">
+          <InlineAlert tone="info" title="صف Changesets آمادهٔ تغییرات پس از v1.1.0 است">
             پیکربندی <code className={styles.code}>.changeset/config.json</code> روی شاخهٔ{' '}
             <code className={styles.code}>nds-development</code> فعال است. با اجرای{' '}
             <code className={styles.code}>pnpm changeset</code>، هر یادداشت تغییر بعدی به‌صورت
@@ -101,7 +101,7 @@ function ChangelogPage() {
       {packageLogs.length > 0 && (
         <section className={styles.section} aria-labelledby="pkg-changelogs">
           <Heading level={2} id="pkg-changelogs">
-            گزارش نسخهٔ ۱.۰.۰ بسته‌ها ({formatNumber(packageLogs.length)})
+            گزارش تغییرات بسته‌ها — ۱.۱.۰ و ۱.۰.۰ ({formatNumber(packageLogs.length)})
           </Heading>
           <ul className={fStyles.milestoneList}>
             {packageLogs.map((log) => (
@@ -120,7 +120,7 @@ function ChangelogPage() {
 
       <section className={styles.section} aria-labelledby="milestones">
         <Heading level={2} id="milestones">
-          تاریخچهٔ فازهای تأییدشده (P1 تا P8)
+          تاریخچهٔ انتشارها و فازهای تأییدشده (v1.1.0 و P1 تا P8)
         </Heading>
         <ol className={fStyles.milestoneList}>
           {MILESTONE_RELEASES.map((m) => (

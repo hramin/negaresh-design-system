@@ -1,6 +1,6 @@
 {
   "name": "@negaresh/charts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "NDS SSR-capable SVG charts on d3-scale and d3-shape, styled with CSS Modules in cascade layers.",
   "license": "UNLICENSED",

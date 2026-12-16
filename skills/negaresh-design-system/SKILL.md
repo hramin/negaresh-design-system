@@ -1,11 +1,11 @@
 ---
 name: negaresh-design-system
-description: Use when building, styling, integrating, or reviewing UIs with Negaresh Design System (NDS v1.0.0, `@negaresh/*` packages) in Persian RTL React 19 / TanStack Start products (Registry, Negaresh Shop & Magazine, Psychology Test Platform, Ravanma, or Keycloak login theme). Covers NDS package exports, exact CSS cascade import order, semantic `--nds-*` tokens, logical CSS, Persian Jalali/Toman formatting, LTR code isolation, WCAG 2.2 AA rules, and the 257-symbol component API reference.
+description: Use when building, styling, integrating, or reviewing UIs with Negaresh Design System (NDS v1.1.0, `@negaresh/*` packages) in Persian RTL React 19 / TanStack Start products (Registry, Negaresh Shop & Magazine, Psychology Test Platform, Ravanma, or Keycloak login theme). Covers NDS package exports, exact CSS cascade import order, semantic `--nds-*` tokens, logical CSS, Persian Jalali/Toman formatting, LTR code isolation, WCAG 2.2 AA rules, and the 257-symbol component API reference.
 ---
 
-# Negaresh Design System (NDS v1.0.0)
+# Negaresh Design System (NDS v1.1.0)
 
-Portable, zero-server reference for consuming **Negaresh Design System v1.0.0** (دیزاین سیستم نگرش — نگرش برتر سپاهان, `@negaresh/*`) inside any product repository.
+Portable, zero-server reference for consuming **Negaresh Design System v1.1.0** (دیزاین سیستم نگرش — نگرش برتر سپاهان, `@negaresh/*`) inside any product repository.
 
 ## 1. Lookup Contract: NDS Skill + Context7
 
@@ -22,7 +22,7 @@ Do **not** replace **Context7** with this skill. Use both together with clear ow
 
 Never guess `@negaresh/*` prop names, token names, or utility signatures from memory — verify them in `references/props.json` or `node_modules/@negaresh/*/dist/**/*.d.ts`.
 
-## 2. Package Map (`v1.0.0`, React 19, ESM, SSR-Safe)
+## 2. Package Map (`v1.1.0`, React 19, ESM, SSR-Safe)
 
 | Package | Purpose | Key Subpath Exports |
 | --- | --- | --- |
@@ -105,5 +105,5 @@ See `references/handoff-v1.md` §3.2 for the complete copy-ready `RootDocument` 
 
 Read these bundled files on demand instead of guessing details:
 
-- **`references/handoff-v1.md`** — Full v1.0.0 product-team hand-off guide: Option C offline tarball installation (`pnpm-workspace.yaml` overrides), TanStack Start SSR `RootDocument`, product blueprints (Registry, Negaresh Shop & Magazine, Psychology Test Platform, Keycloak 26+ JAR, Ravanma), bundle size budgets, migration notes, and the 8-item physical-device QA checklist.
+- **`references/handoff-v1.md`** — Full v1.1.0 product-team hand-off guide: Option C offline tarball installation (`pnpm-workspace.yaml` overrides), TanStack Start SSR `RootDocument`, product blueprints (Registry, Negaresh Shop & Magazine, Psychology Test Platform, Keycloak 26+ JAR, Ravanma), bundle size budgets, release & migration notes, and the 8-item physical-device QA checklist.
 - **`references/props.json`** — Machine-readable TypeScript AST inventory of all **257** exported components/hooks across `@negaresh/react`, `@negaresh/charts`, `@negaresh/assessment`, `@negaresh/patterns`, and `@negaresh/keycloak-theme` (`components.<SymbolName>.{packageName, kind, description, props[]}`). Query it directly (e.g. with `jq` or `rg`) before wiring any component props.

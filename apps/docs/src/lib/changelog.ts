@@ -69,10 +69,15 @@ export function loadPackageChangelogs(): PackageChangelogEntry[] {
     .sort((a, b) => a.packageName.localeCompare(b.packageName));
 }
 
-/** Release & migration highlights prepared for NDS v1.0.0 (awaiting P9 owner sign-off). */
+/** Release & migration highlights prepared for NDS v1.1.0. */
 export const V1_MIGRATION_NOTES: readonly { title: string; detail: string }[] = [
   {
-    title: 'ترتیب وارد کردن CSS در بسته‌های ساخته‌شدهٔ ۱.۰.۰',
+    title: 'تازه‌های نسخهٔ ۱.۱.۰ (موج‌های ۱ تا ۳: ابَر پرو ۲٫۲، تقویم جلالی و مستندات)',
+    detail:
+      'در نسخهٔ `1.1.0`، فونت خودمیزبان به **ابَر پرو ۲٫۲** (`Abar-VF.woff2` با محور کنتراست `CNTR` و توکن‌های `--nds-font-contrast-*`) ارتقا یافته، انتخابگر سال و ماه جلالی به سرآیند `Calendar` افزوده شده، نام‌گذاری فارسی به «نگرش» / «نگرش برتر سپاهان» یکپارچه شده، پوسته و نوار کناری مستندات بازآرایی و مهار اسکرول اصلاح شده و ۶۷۱ تصویر پایهٔ پیکسلی بازتولید شده‌اند.',
+  },
+  {
+    title: 'ترتیب وارد کردن CSS در بسته‌های ساخته‌شدهٔ ۱.۱.۰',
     detail:
       'در پروژه‌های محصولی خارج از مونوپو، پس از `@import "@negaresh/theme-company";` حتماً `@import "@negaresh/react/styles.css";` و در صورت نصب، `styles.css` بسته‌های `charts`، `assessment` و `patterns` را پیش از CSS اختصاصی محصول وارد کنید.',
   },
@@ -87,14 +92,36 @@ export const V1_MIGRATION_NOTES: readonly { title: string; detail: string }[] = 
       'تمامی قیمت‌ها فقط به تومان (`formatPrice` / `formatToman`)، تاریخ‌ها به جلالی در منطقهٔ زمانی `Asia/Tehran` و سریال/موبایل/کدها درون `<Code>` و `<Ltr>` نمایش داده می‌شوند.',
   },
   {
-    title: 'بهداشت باندل و حذف CLS تعویض فونت روی Slow 4G',
+    title: 'بهداشت باندل، مجوز فونت‌ایران و حذف CLS روی Slow 4G',
     detail:
-      'بستهٔ `@negaresh/theme-company` دارای `@font-face` جایگزین هم‌اندازه برای وزیرمتن است (کاهش CLS روی Slow 4G از `0.2327` به `0.0008`). برنامه‌های محصولی نباید کد پوسته یا جست‌وجوی سایت مستندات و `@negaresh/*/fixtures` را در باندل نهایی وارد کنند.',
+      'بستهٔ خصوصی `@negaresh/theme-company` دارای `@font-face` جایگزین هم‌اندازه برای ابَر پرو ۲٫۲ است (CLS روی Slow 4G برابر `0.0008`). پیش از انتشار عمومی تولیدی، کد ۶ رقمی فونت‌ایران را جایگزین `PENDING-EVALUATION` در `FontLicense.txt` و `fonts.css` کنید و هرگز کد مستندات یا `@negaresh/*/fixtures` را در باندل محصول وارد نکنید.',
   },
 ];
 
-/** Approved phase-by-phase NDS milestone history (P1..P8 approved; P9 v1.0.0 lock prepared). */
+/** Release and approved phase-by-phase NDS milestone history (v1.1.0 + P1..P8). */
 export const MILESTONE_RELEASES: readonly MilestoneRelease[] = [
+  {
+    phase: 'v1.1.0',
+    title: 'فونت ابَر پرو ۲٫۲، انتخابگر سال/ماه تقویم جلالی و بازآرایی مستندات',
+    dateJalali: '۲۵ آذر ۱۴۰۵',
+    dateGregorian: '2026-12-16',
+    status: 'approved',
+    packages: [
+      '@negaresh/tokens',
+      '@negaresh/theme-company',
+      '@negaresh/react',
+      '@negaresh/charts',
+      '@negaresh/assessment',
+      '@negaresh/patterns',
+      '@negaresh/keycloak-theme',
+      '@negaresh/docs',
+    ],
+    highlights: [
+      'مهاجرت کامل به فونت متغیر رسمی و خودمیزبان ابَر پرو ۲٫۲ (`Abar-VF.woff2`) با ۱۲۱ متغیر CSS، پیش‌تنظیم‌های محور `CNTR` (`contrast="low|mid|high"`)، جایگاه مجوز فونت‌ایران (`PENDING-EVALUATION`) و حفاظ CLS روی Slow 4G (`0.0008`).',
+      'افزودن انتخابگرهای دسترس‌پذیر سال و ماه جلالی به سرآیند `Calendar` / `DatePicker`، یکپارچه‌سازی نام‌گذاری فارسی «نگرش» / «نگرش برتر سپاهان» و رفع یافته‌های ممیزی CSS، RTL و `prefers-reduced-motion`.',
+      'بازآرایی نوار کناری مستندات در ۷ دستهٔ جمع‌شوندهٔ فارسی همراه با کشوی موبایل `Sheet`، حذف اسکرول اضافی و زنجیره‌شدن اسکرول، و بازتولید و راستی‌آزمایی ۶۷۱ تصویر پایهٔ پیکسلی.',
+    ],
+  },
   {
     phase: 'P8',
     title: 'چهار صفحهٔ مرجع محصول و قفل پشتهٔ فنی (TanStack Start + React 19)',

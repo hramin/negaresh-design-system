@@ -1,6 +1,6 @@
 {
   "name": "@negaresh/theme-company",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Company theme for Negaresh main site, Registry and Test platform: token CSS, self-hosted Abar Pro 2.2 variable font (proprietary FontIran license), base layers. Light and dark.",
   "license": "UNLICENSED",
