@@ -43,10 +43,10 @@ function Example() {
     <div className={styles.frame} data-interactive="footer">
       <Footer
         as="div"
-        brand={<LogoSlot name="نگارش برتر" product="پلتفرم روان‌سنجی" />}
+        brand={<LogoSlot name="نگرش برتر سپاهان" product="پلتفرم روان‌سنجی" />}
         description="انتشار نرم‌افزارها، آزمون‌های استاندارد و دوره‌های تخصصی روان‌شناسی برای متخصصان و مراکز مشاوره."
         groups={SAMPLE_GROUPS}
-        copyright="© ۱۴۰۵ نگارش برتر. همهٔ حقوق محفوظ است."
+        copyright="© ۱۴۰۵ نگرش برتر سپاهان. همهٔ حقوق محفوظ است."
         legalLinks={LEGAL_LINKS}
         badges={<Badge tone="neutral">نماد اعتماد</Badge>}
       />
@@ -71,10 +71,10 @@ export const footerDoc: ComponentDoc = {
             <Footer
               as="div"
               tone="surface"
-              brand={<LogoSlot name="نگارش برتر" />}
+              brand={<LogoSlot name="نگرش برتر سپاهان" />}
               description="سامانهٔ یکپارچهٔ محصولات و خدمات تخصصی روان‌شناسی."
               groups={SAMPLE_GROUPS.slice(0, 2)}
-              copyright="© ۱۴۰۵ نگارش برتر"
+              copyright="© ۱۴۰۵ نگرش برتر سپاهان"
               legalLinks={LEGAL_LINKS}
             />
           </div>
@@ -84,7 +84,7 @@ export const footerDoc: ComponentDoc = {
             <Footer
               as="div"
               tone="sunken"
-              copyright="© ۱۴۰۵ نگارش برتر — رجیستری نرم‌افزار"
+              copyright="© ۱۴۰۵ نگرش برتر سپاهان — رجیستری نرم‌افزار"
               legalLinks={LEGAL_LINKS}
             />
           </div>

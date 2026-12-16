@@ -10,14 +10,14 @@ export const Route = createFileRoute('/start')({
 });
 
 const INSTALL_SNIPPET = `# بسته‌های پایه برای همهٔ محصولات شرکتی (رجیستری، سایت اصلی نگرش، پلتفرم آزمون)
-pnpm add @negaresh/tokens@1.0.0 @negaresh/theme-company@1.0.0 @negaresh/react@1.0.0 @negaresh/icons@1.0.0 @negaresh/utils@1.0.0
+pnpm add @negaresh/tokens@1.1.0 @negaresh/theme-company@1.1.0 @negaresh/react@1.1.0 @negaresh/icons@1.1.0 @negaresh/utils@1.1.0
 
 # بسته‌های اختیاری بر اساس نیاز محصول:
-pnpm add @negaresh/patterns@1.0.0
-pnpm add @negaresh/charts@1.0.0 @negaresh/assessment@1.0.0`;
+pnpm add @negaresh/patterns@1.1.0
+pnpm add @negaresh/charts@1.1.0 @negaresh/assessment@1.1.0`;
 
-const CSS_SNIPPET = `/* app.css — ترتیب الزامی لایه‌های آبشاری NDS در بسته‌های ساخته‌شدهٔ ۱.۰.۰ (CLAUDE.md §6) */
-/* ۱) پوستهٔ شرکتی (توکن‌ها + وزیرمتن خودمیزبان + فونت جایگزین هم‌اندازه + ترتیب @layer) */
+const CSS_SNIPPET = `/* app.css — ترتیب الزامی لایه‌های آبشاری NDS در بسته‌های ساخته‌شدهٔ ۱.۱.۰ (CLAUDE.md §6) */
+/* ۱) پوستهٔ شرکتی (توکن‌ها + ابَر پرو ۲٫۲ خودمیزبان + فونت جایگزین هم‌اندازه + ترتیب @layer) */
 @import "@negaresh/theme-company";
 
 /* ۲) استایل بسته‌های نصب‌شده (خارج از مونوپو باید صریح وارد شوند) */
@@ -37,7 +37,7 @@ const ROOT_SNIPPET = `import {
   themeAttribute,
 } from '@negaresh/react';
 import { faMessages } from '@negaresh/react/messages/fa';
-import vazirmatnWoff2 from '@negaresh/theme-company/fonts/vazirmatn-subset.woff2?url';
+import abarProWoff2 from '@negaresh/theme-company/fonts/Abar-VF.woff2?url';
 
 // ۱) روی سرور: کوکی تم را بخوانید و data-theme را روی <html> بنشانید (بدون پرش رنگی)
 const initialTheme = readThemeCookie(request.headers.get('cookie')) ?? 'system';
@@ -46,8 +46,8 @@ export function Document({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl" data-theme={themeAttribute(initialTheme)}>
       <head>
-        {/* پیش‌بارگذاری فونت خودمیزبان وزیرمتن (۶۹٫۹۱ KB، بدون CDN خارجی) */}
-        <link rel="preload" as="font" type="font/woff2" href={vazirmatnWoff2} crossOrigin="anonymous" />
+        {/* پیش‌بارگذاری فونت خودمیزبان ابَر پرو ۲٫۲ (۱۵۰٫۱۳ KB، بدون CDN خارجی) */}
+        <link rel="preload" as="font" type="font/woff2" href={abarProWoff2} crossOrigin="anonymous" />
         {/* ۲) ترجمهٔ فارسی داخلی ۲۳ بستهٔ React Aria پیش از hydration (D-97) */}
         <ReactAriaLocalizationScript />
       </head>
@@ -84,7 +84,7 @@ function StartPage() {
       <header className={styles.header}>
         <Inline gap="2" align="center">
           <Badge tone="accent" size="sm">
-            راهنمای راه‌اندازی و تحویل v1.0.0
+            راهنمای راه‌اندازی و تحویل v1.1.0
           </Badge>
           <Badge tone="neutral" size="sm">
             React 19 · TanStack Start · SSR
@@ -92,7 +92,7 @@ function StartPage() {
         </Inline>
         <Heading level={1}>شروع کار با دیزاین سیستم نگرش</Heading>
         <Text as="p" size="lg" tone="muted" leading="text" measure>
-          چگونه بسته‌های نسخهٔ <Ltr>1.0.0</Ltr> از <Ltr>@negaresh/*</Ltr> را در برنامه‌های محصولی
+          چگونه بسته‌های نسخهٔ <Ltr>1.1.0</Ltr> از <Ltr>@negaresh/*</Ltr> را در برنامه‌های محصولی
           (رجیستری، فروشگاه و مجلهٔ نگرش، پلتفرم آزمون و روانما) نصب، پیکربندی و بدون پرش تم یا CLS
           در رندر سرور (SSR) اجرا کنیم. راهنمای کامل تحویل تیم‌های محصول در{' '}
           <code className={styles.code}>docs/handoff-v1.md</code> نگهداری می‌شود.
@@ -112,20 +112,30 @@ function StartPage() {
 
       <section className={styles.section} aria-labelledby="step-css">
         <Heading level={2} id="step-css">
-          ۲. فونت خودمیزبان، حفاظ CLS و ترتیب لایه‌های CSS
+          ۲. فونت خودمیزبان، مجوز فونت‌ایران، حفاظ CLS و ترتیب لایه‌های CSS
         </Heading>
         <Text as="p" size="md" tone="muted" leading="text" measure>
           بستهٔ <code className={styles.code}>@negaresh/theme-company</code> به‌طور یکجا متغیرهای
-          توکن (<code className={styles.code}>company.css</code>)، فونت زیرمجموعه‌شدهٔ{' '}
-          <strong>وزیرمتن</strong> (۶۹٫۹۱ کیلوبایت، بدون CDN خارجی)، قواعد{' '}
-          <code className={styles.code}>@font-face</code> جایگزین هم‌اندازه برای جلوگیری از پرش
-          چیدمان روی شبکهٔ Slow 4G و ترتیب لایه‌های{' '}
+          توکن (<code className={styles.code}>company.css</code>)، فونت متغیر رسمی و تغییرنیافتهٔ{' '}
+          <strong>ابَر پرو ۲٫۲</strong> (<Ltr>Abar-VF.woff2</Ltr>، ۱۵۰٫۱۳ کیلوبایت، بدون CDN خارجی)،
+          قواعد <code className={styles.code}>@font-face</code> جایگزین هم‌اندازه برای جلوگیری از
+          پرش چیدمان روی شبکهٔ Slow 4G و ترتیب لایه‌های{' '}
           <code className={styles.codeWrap}>
             @layer nds.reset, nds.foundation, nds.components, nds.patterns, nds.utilities
           </code>{' '}
-          را بارگذاری می‌کند. در بسته‌های ساخته‌شدهٔ <Ltr>1.0.0</Ltr>، فایل‌های{' '}
+          را بارگذاری می‌کند. در بسته‌های ساخته‌شدهٔ <Ltr>1.1.0</Ltr>، فایل‌های{' '}
           <code className={styles.code}>styles.css</code> هر بسته را بلافاصله پس از پوسته وارد کنید.
         </Text>
+        <InlineAlert tone="warning" title="بستهٔ خصوصی و الزام مجوز فونت‌ایران (Abar Pro 2.2)">
+          بستهٔ <code className={styles.code}>@negaresh/theme-company</code> حاوی فونت تجاری ابَر پرو
+          است و باید همیشه خصوصی بماند (هرگز در npm یا مخزن عمومی منتشر نشود). پیش از انتشار تولیدی،
+          کد ۶ رقمی مجوز فونت‌ایران را در{' '}
+          <code className={styles.code}>packages/theme-company/fonts/FontLicense.txt</code> و توضیح
+          حفظ‌شدهٔ <code className={styles.code}>packages/theme-company/src/fonts.css</code> ثبت
+          کنید؛ در صورت خرید مجوز مجزا برای هر محصول یا دامنه، هر برنامه باید فایل{' '}
+          <code className={styles.code}>FontLicense.txt</code> اختصاصی خود را در{' '}
+          <code className={styles.code}>public/</code> قرار دهد.
+        </InlineAlert>
         <CodeBlock code={CSS_SNIPPET} label="ترتیب وارد کردن CSS در محصول" copyLabel="کپی CSS" />
       </section>
 
@@ -205,7 +215,7 @@ function StartPage() {
           <Surface>
             <Section>
               <Stack gap="2">
-                <Heading level={3}>یادداشت‌های انتشار و مهاجرت v1.0.0</Heading>
+                <Heading level={3}>یادداشت‌های انتشار و مهاجرت v1.1.0</Heading>
                 <Text size="sm" tone="muted">
                   گزارش تغییرات تمامی ۱۱ بسته، مهاجرت از پشتهٔ قدیم و تاریخچهٔ فازهای P1 تا P8.
                 </Text>
@@ -220,7 +230,7 @@ function StartPage() {
               <Stack gap="2">
                 <Heading level={3}>آداپتور فرم و توکن‌ها</Heading>
                 <Text size="sm" tone="muted">
-                  اتصال فیلدهای NDS به TanStack Form و Zod v4 در کنار ۱۱۸ متغیر CSS.
+                  اتصال فیلدهای NDS به TanStack Form و Zod v4 در کنار ۱۲۱ متغیر CSS.
                 </Text>
                 <Inline gap="3">
                   <Link to="/guides/tanstack-form-zod" className={styles.link}>

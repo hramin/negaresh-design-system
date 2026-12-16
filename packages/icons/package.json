@@ -1,6 +1,6 @@
 {
   "name": "@negaresh/icons",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "NDS icon set: Lucide-derived SVG definitions on a 24 grid (ISC), plain data with a mirrored flag for RTL. Rendered by <Icon> in @negaresh/react.",
   "license": "UNLICENSED",

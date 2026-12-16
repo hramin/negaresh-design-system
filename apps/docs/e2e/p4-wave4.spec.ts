@@ -99,7 +99,7 @@ test('FilterBar removes active chips, resets filters, and opens mobile Sheet dra
   const region = page.locator(example('filter-bar'));
 
   await expect(region).toContainText('وضعیت: فعال');
-  await expect(region).toContainText('محصول: نگارش تست هوش ۴');
+  await expect(region).toContainText('محصول: نگرش تست هوش ۴');
 
   if (isMobile) {
     const mobileBtn = region.getByRole('button', { name: /^فیلترها/ });

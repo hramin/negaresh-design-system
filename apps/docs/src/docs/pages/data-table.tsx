@@ -36,7 +36,7 @@ const DEMO_ROWS: DemoSerial[] = [
   {
     id: 's1',
     serial: 'N25AG-EMV0K',
-    product: 'نگارش تست هوش ۴',
+    product: 'نگرش تست هوش ۴',
     phone: '09123456789',
     used: 2,
     limit: 3,
@@ -69,7 +69,7 @@ const DEMO_ROWS: DemoSerial[] = [
   {
     id: 's4',
     serial: 'N25DT-8W2ZN',
-    product: 'نگارش تست هوش ۴',
+    product: 'نگرش تست هوش ۴',
     phone: '09127778899',
     used: 1,
     limit: 1,

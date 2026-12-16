@@ -520,9 +520,10 @@ test.describe('P8 Wave 2 · Resilience, SSR Completeness & Stack Measurement (Do
     expect(report.html.count).toBeGreaterThanOrEqual(1);
     expect(report.css.count).toBeGreaterThanOrEqual(1);
     expect(report.font.count).toBeGreaterThanOrEqual(1);
-    expect(report.font.rawBytes, 'Vazirmatn subset font budget <= 90 KB').toBeLessThanOrEqual(
-      90 * 1024,
-    );
+    expect(
+      report.font.rawBytes,
+      'Abar Pro 2.2 unmodified variable WOFF2 font budget <= 160 KB',
+    ).toBeLessThanOrEqual(160 * 1024);
 
     const summary = JSON.stringify(report);
     test.info().annotations.push({ type: 'bundle-transfer', description: summary });

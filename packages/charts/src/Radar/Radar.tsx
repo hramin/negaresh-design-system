@@ -13,6 +13,7 @@ import {
 } from '../internal/scale.ts';
 import type { VizToneIndex } from '../internal/types.ts';
 import { useChartMessages } from '../messages/context.tsx';
+import { faChartMessages } from '../messages/fa.ts';
 import type { ChartMessages } from '../messages/types.ts';
 import styles from './Radar.module.css';
 
@@ -89,11 +90,12 @@ export function buildRadarTable(
     messages?: ChartMessages | undefined;
   } = {},
 ): ChartTableData {
+  const m = options.messages ?? faChartMessages;
   const fmt = options.formatValue ?? formatChartNumber;
   return {
     ...(options.caption !== undefined ? { caption: options.caption } : {}),
     columns: [
-      { key: 'axis', label: options.messages?.columnScale ?? 'مقیاس' },
+      { key: 'axis', label: m.columnScale },
       ...series.map((s) => ({ key: s.id, label: s.label, align: 'numeric' as const })),
     ],
     rows: axes.map((axis, idx) => ({

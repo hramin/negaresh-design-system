@@ -1,5 +1,11 @@
 # @negaresh/brand-ravanma
 
+## 1.1.0
+
+### Minor Changes
+
+- Versioned in lockstep with NDS v1.1.0 (preserves the frozen `DocsManifest` brand-package extension contract).
+
 ## 1.0.0
 
 ### Major Changes

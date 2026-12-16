@@ -6,7 +6,7 @@ import styles from './LogoSlot.module.css';
 export interface LogoSlotProps {
   /** The logo artwork (brand kits, Q-02). Without it a placeholder is shown. */
   logo?: ReactNode | undefined;
-  /** Company name next to the mark, e.g. «نگارش برتر». */
+  /** Company name next to the mark, e.g. «نگرش برتر سپاهان». */
   name?: ReactNode | undefined;
   /** Product label after a separator, e.g. «رجیستری». Hidden on mobile. */
   product?: ReactNode | undefined;

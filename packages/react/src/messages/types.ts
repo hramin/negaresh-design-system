@@ -59,6 +59,9 @@ export interface NdsMessages {
   openCalendar: string;
   previousMonth: string;
   nextMonth: string;
+  /** Accessible labels for the Jalali Calendar header year and month selectors. */
+  selectYear: string;
+  selectMonth: string;
   /** Accessible stepper prefixes for NumberField (SSR-safe). */
   numberIncrement: string;
   numberDecrement: string;

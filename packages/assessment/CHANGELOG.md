@@ -1,5 +1,11 @@
 # @negaresh/assessment
 
+## 1.1.0
+
+### Minor Changes
+
+- Aligned `PrintLayout` A4 print styles with Abar Pro 2.2 variable typography (`0.000%` screen-vs-PDF visual diff preserved in calm and professional modes).
+
 ## 1.0.0
 
 ### Major Changes

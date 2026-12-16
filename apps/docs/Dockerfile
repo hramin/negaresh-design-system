@@ -71,5 +71,5 @@ USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD wget -q -O /dev/null "http://127.0.0.1:${PORT}/healthz" || exit 1
-# Fonts (Vazirmatn subset) are part of dist/client: no CDN at runtime.
+# Fonts (Abar Pro 2.2 variable WOFF2) are part of dist/client: no CDN at runtime.
 CMD ["sh", "-c", "exec node node_modules/srvx/bin/srvx.mjs --prod --port \"$PORT\" --static ../client dist/server/server.js"]

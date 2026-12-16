@@ -1,0 +1,34 @@
+================================================================================
+FONTIRAN COMMERCIAL FONT LICENSE — ABAR PRO 2.2 (PROPRIETARY)
+================================================================================
+
+Font Family:    Abar Pro 2.2 Variable (Abar-VF.woff2)
+Designer:       Reza Bakhtiarifard (FontIran — https://fontiran.com/licenses)
+Organization:   نگرش برتر سپاهان (Negaresh Bartar Sepahan)
+Package:        @negaresh/theme-company (PRIVATE — DO NOT PUBLISH PUBLICLY)
+
+--------------------------------------------------------------------------------
+FontIran License Code: PENDING-EVALUATION
+--------------------------------------------------------------------------------
+
+PRE-PRODUCTION ACTIVATION INSTRUCTIONS
+1. Purchase the appropriate FontIran Web / Corporate license for Abar Pro 2.2
+   covering all target products and domains (Registry, Negaresh Main Site,
+   Psychology Test Platform, Ravanma, Keycloak login, and A4 PDF generation).
+2. Replace `PENDING-EVALUATION` above with your 6-digit FontIran license code.
+3. Also replace `PENDING-EVALUATION` in the preserved CSS license header inside:
+   `packages/theme-company/src/fonts.css`
+4. Per-product / per-domain licensing: if your FontIran agreement issues
+   separate per-product or per-domain license codes rather than a single
+   corporate/unlimited license, each consuming product app MUST also place its
+   own `FontLicense.txt` (with that product's 6-digit license code) in its
+   `public/` directory so it is served at `/FontLicense.txt`.
+
+LEGAL & DISTRIBUTION RESTRICTIONS
+- Do NOT subset, re-encode, rename internal tables, or modify `Abar-VF.woff2`.
+  This package ships the official unmodified binary from FontIran
+  (SHA-256: b4770462a2f8fadaaeaa57a5a7d0bfb4ab8bd0c75e50533bd18cbedc4c4eadc7).
+- `@negaresh/theme-company` bundles proprietary commercial font files and MUST
+  remain `"private": true` / `"license": "UNLICENSED"`. NEVER publish this
+  package or its font binaries to public npm, public CDNs, or public GitHub
+  repositories.

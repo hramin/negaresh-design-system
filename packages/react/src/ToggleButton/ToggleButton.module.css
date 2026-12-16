@@ -98,4 +98,10 @@
     justify-content: flex-start;
     border-radius: var(--nds-radius-sm);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toggle {
+      transition: none;
+    }
+  }
 }

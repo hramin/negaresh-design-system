@@ -13,7 +13,7 @@ export const ltrDoc: ComponentDoc = {
   Example: () => (
     <Stack gap="2">
       <Text as="p">
-        سریال <Code>N25AG-EMV0K</Code> برای «نگارش تست هوش ۴» ثبت شد.
+        سریال <Code>N25AG-EMV0K</Code> برای «نگرش تست هوش ۴» ثبت شد.
       </Text>
       <Text as="p">
         پاسخ به <Ltr>support@negaresh.ir</Ltr> فرستاده می‌شود.

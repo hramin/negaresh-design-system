@@ -993,7 +993,7 @@ function TestPlatformFlowWorkspace() {
         description="سامانهٔ اجرای آزمون‌های روان‌شناختی نگرش با گزارش‌دهی دوگانه (حرفه‌ای و آرام) و هم‌ارزی کامل چاپ قطع A4."
         groups={FLOW_FOOTER_GROUPS}
         legalLinks={FLOW_LEGAL_LINKS}
-        copyright="© ۱۴۰۵ گروه نرم‌افزاری و پژوهشی نگرش — تمام حقوق محفوظ است."
+        copyright="© ۱۴۰۵ نگرش برتر سپاهان — تمام حقوق محفوظ است."
       />
     </div>
   );

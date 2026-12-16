@@ -1,6 +1,6 @@
 # Negaresh Design System (NDS)
 
-**دیزاین سیستم نگرش** — one design system for every Negaresh product:
+**دیزاین سیستم نگرش** (نگرش برتر سپاهان) — one design system for every Negaresh product:
 
 | Product | Status | Theme |
 | --- | --- | --- |

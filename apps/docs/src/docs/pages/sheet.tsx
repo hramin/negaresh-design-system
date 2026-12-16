@@ -76,8 +76,8 @@ function Example() {
             as="div"
             sticky={false}
             brand={
-              <TopBarBrand href="#sheet-home" aria-label="رجیستری نگارش برتر">
-                <LogoSlot name="نگارش برتر" product="رجیستری" />
+              <TopBarBrand href="#sheet-home" aria-label="رجیستری نگرش برتر سپاهان">
+                <LogoSlot name="نگرش برتر سپاهان" product="رجیستری" />
               </TopBarBrand>
             }
             nav={

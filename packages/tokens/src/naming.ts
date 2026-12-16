@@ -24,6 +24,7 @@ export function cssName(path: readonly string[]): string | null {
       if (second === 'size') return tail(['text', ...rest]);
       if (second === 'lineHeight') return tail(['leading', ...rest]);
       if (second === 'weight') return tail(['weight', ...rest]);
+      if (second === 'contrast') return tail(['font-contrast', ...rest]);
       return null;
     }
     case 'size': {

@@ -175,7 +175,7 @@ export function MagazineChrome({
         description="انتشارات تخصصی روان‌شناسی، روان‌سنجی بالینی و راهنماهای معتبر برای متخصصان و خانواده‌ها."
         groups={MAGAZINE_FOOTER_GROUPS}
         legalLinks={MAGAZINE_LEGAL_LINKS}
-        copyright="© ۱۴۰۵ گروه نرم‌افزاری و پژوهشی نگرش — تمام حقوق محفوظ است."
+        copyright="© ۱۴۰۵ نگرش برتر سپاهان — تمام حقوق محفوظ است."
       />
     </div>
   );

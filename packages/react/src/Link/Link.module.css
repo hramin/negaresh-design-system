@@ -42,4 +42,10 @@
     margin-inline-start: var(--nds-space-1);
     vertical-align: -0.125em;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link {
+      transition: none;
+    }
+  }
 }

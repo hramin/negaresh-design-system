@@ -11,7 +11,7 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const PRODUCT_LABELS: Record<string, string> = {
-  iq4: 'نگارش تست هوش ۴',
+  iq4: 'نگرش تست هوش ۴',
   clinical: 'بستهٔ بالینی',
   mmpi: 'تفسیر MMPI-2',
 };
@@ -65,7 +65,7 @@ function Example() {
                 size="sm"
               >
                 <SelectItem id="all">همهٔ محصولات</SelectItem>
-                <SelectItem id="iq4">نگارش تست هوش ۴</SelectItem>
+                <SelectItem id="iq4">نگرش تست هوش ۴</SelectItem>
                 <SelectItem id="clinical">بستهٔ بالینی</SelectItem>
                 <SelectItem id="mmpi">تفسیر MMPI-2</SelectItem>
               </Select>

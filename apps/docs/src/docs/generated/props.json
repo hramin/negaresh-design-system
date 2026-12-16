@@ -8014,6 +8014,12 @@
           "description": "—"
         },
         {
+          "name": "contrast",
+          "type": "TextContrast",
+          "required": false,
+          "description": "Abar Pro variable contrast preset (`CNTR` axis: `low`=0, `mid`=40, `high`=100)."
+        },
+        {
           "name": "tone",
           "type": "TextTone",
           "required": false,
@@ -8244,7 +8250,7 @@
         },
         {
           "name": "fetchPriority",
-          "type": "\"auto\" | \"high\" | \"low\"",
+          "type": "\"low\" | \"high\" | \"auto\"",
           "required": false,
           "description": "Native fetch priority hint (use `'high'` for hero LCP images)."
         },
@@ -9489,7 +9495,7 @@
           "name": "name",
           "type": "ReactNode",
           "required": false,
-          "description": "Company name next to the mark, e.g. «نگارش برتر»."
+          "description": "Company name next to the mark, e.g. «نگرش برتر سپاهان»."
         },
         {
           "name": "product",
@@ -16934,6 +16940,12 @@
           "type": "TextWeight",
           "required": false,
           "description": "—"
+        },
+        {
+          "name": "contrast",
+          "type": "TextContrast",
+          "required": false,
+          "description": "Abar Pro variable contrast preset (`CNTR` axis: `low`=0, `mid`=40, `high`=100)."
         },
         {
           "name": "tone",

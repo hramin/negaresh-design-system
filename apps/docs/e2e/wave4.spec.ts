@@ -41,7 +41,7 @@ test('OTPField normalizes Persian/Arabic/Latin digits, handles SMS paste, keyboa
   await slots.nth(2).focus();
   await slots.nth(2).evaluate((el) => {
     const dt = new DataTransfer();
-    dt.setData('text/plain', 'کد ورود نگارش: ۹۸۷۶۵۴');
+    dt.setData('text/plain', 'کد ورود نگرش: ۹۸۷۶۵۴');
     el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
   });
   await expect(slots.nth(0)).toHaveValue('9');
@@ -144,7 +144,7 @@ test('Registry activation rebuild validates serials, handles error/limit/success
   await page.goto('/reference/registry-activation?state=error');
   await page.waitForLoadState('networkidle');
   await expect(page.locator('[data-nds="FormErrorSummary"]')).toContainText(
-    'این سریال برای «نگارش تست هوش ۴» نیست',
+    'این سریال برای «نگرش تست هوش ۴» نیست',
   );
 
   // 2. Empty serial -> Persian error + focus moves to #registry-serial

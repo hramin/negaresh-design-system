@@ -1,5 +1,12 @@
 # @negaresh/keycloak-theme
 
+## 1.1.0
+
+### Minor Changes
+
+- Aligned Keycloak 26+ login theme (`theme.css`, `layers.css`, `AuthShell`, and `vite.config.ts`) with self-hosted **Abar Pro 2.2** typography and FontIran private licensing rules.
+- Standardized Persian brand naming to «نگرش» / «نگرش برتر سپاهان» in `messages/fa.ts` and documentation.
+
 ## 1.0.0
 
 ### Major Changes

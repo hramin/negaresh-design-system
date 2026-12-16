@@ -1,6 +1,6 @@
 {
   "name": "@negaresh/assessment",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "NDS assessment kit: answering flow, demographics, result summaries, score tables, calm/professional interpretations, report status, and A4 print layout.",
   "license": "UNLICENSED",

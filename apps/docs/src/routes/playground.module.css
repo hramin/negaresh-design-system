@@ -47,6 +47,7 @@
     color: var(--nds-fg-default);
     min-inline-size: 0;
     overflow: auto;
+    overscroll-behavior: contain;
   }
 
   .canvasFrame {

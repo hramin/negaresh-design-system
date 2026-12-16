@@ -1,5 +1,5 @@
 import { NumberField, Stack, Text } from '@negaresh/react';
-import { formatNumber } from '@negaresh/utils';
+import { formatNumber, formatPercent } from '@negaresh/utils';
 import { useState } from 'react';
 import type { ComponentDoc } from '../types.ts';
 import { GalleryRow, State } from '../ui.tsx';
@@ -33,7 +33,7 @@ function Example() {
         />
         <Text size="sm" tone="muted" className={styles.output}>
           مقدار فعلی: {Number.isNaN(seats) ? 'خالی' : `${formatNumber(seats)} نفر`} · تخفیف:{' '}
-          {Number.isNaN(discount) ? '—' : new Intl.NumberFormat('fa-IR', { style: 'percent' }).format(discount)}
+          {Number.isNaN(discount) ? '—' : formatPercent(discount * 100)}
         </Text>
       </Stack>
     </div>

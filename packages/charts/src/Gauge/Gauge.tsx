@@ -10,6 +10,7 @@ import {
   severityStrokeToken,
 } from '../internal/scale.ts';
 import type { ChartDirection, ChartMode, ChartSeverity } from '../internal/types.ts';
+import { faChartMessages } from '../messages/fa.ts';
 import type { ChartMessages } from '../messages/types.ts';
 import type { BandSpec, BandTone, ReferenceLineSpec } from '../primitives/types.ts';
 import styles from './Gauge.module.css';
@@ -73,15 +74,16 @@ export function buildGaugeTable(
     messages?: ChartMessages | undefined;
   } = {},
 ): ChartTableData {
+  const m = options.messages ?? faChartMessages;
   const fmt = options.formatValue ?? formatChartNumber;
   const [min, max] = normalizeDomain(domain);
   return {
     ...(options.caption !== undefined ? { caption: options.caption } : {}),
     columns: [
-      { key: 'scale', label: options.messages?.columnScale ?? 'شاخص' },
-      { key: 'value', label: options.messages?.columnValue ?? 'مقدار', align: 'numeric' },
-      { key: 'range', label: options.messages?.columnInterval ?? 'دامنه', align: 'numeric' },
-      { key: 'band', label: options.messages?.columnBand ?? 'وضعیت' },
+      { key: 'scale', label: m.columnScale },
+      { key: 'value', label: m.columnValue, align: 'numeric' },
+      { key: 'range', label: m.columnInterval, align: 'numeric' },
+      { key: 'band', label: m.columnBand },
     ],
     rows: [
       {
@@ -89,9 +91,7 @@ export function buildGaugeTable(
         cells: {
           scale: label,
           value: fmt(value),
-          range: options.messages
-            ? options.messages.rangeBetween(fmt(min), fmt(max))
-            : `${fmt(min)} تا ${fmt(max)}`,
+          range: m.rangeBetween(fmt(min), fmt(max)),
           band: bandWord,
         },
       },

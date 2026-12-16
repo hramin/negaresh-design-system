@@ -24,8 +24,8 @@ describe('TopBar', () => {
         data-region="header"
         mobileMenu={<IconButton icon={iconMenu} aria-label="باز کردن منوی ناوبری" />}
         brand={
-          <TopBarBrand ref={brandRef} href="/" aria-label="رجیستری نگارش برتر، صفحهٔ اصلی">
-            <LogoSlot name="نگارش برتر" product="رجیستری" />
+          <TopBarBrand ref={brandRef} href="/" aria-label="رجیستری نگرش برتر سپاهان، صفحهٔ اصلی">
+            <LogoSlot name="نگرش برتر سپاهان" product="رجیستری" />
           </TopBarBrand>
         }
         nav={
@@ -56,7 +56,7 @@ describe('TopBar', () => {
     expect(header.dataset.region).toBe('header');
     expect(header.hasAttribute('data-sticky')).toBe(true);
 
-    const brand = screen.getByRole('link', { name: 'رجیستری نگارش برتر، صفحهٔ اصلی' });
+    const brand = screen.getByRole('link', { name: 'رجیستری نگرش برتر سپاهان، صفحهٔ اصلی' });
     expect(brand).toBe(brandRef.current);
     expect(brand.dataset.nds).toBe('TopBarBrand');
 

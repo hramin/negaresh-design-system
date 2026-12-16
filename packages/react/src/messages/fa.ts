@@ -58,6 +58,8 @@ export const faMessages: NdsMessages = {
   openCalendar: 'باز کردن تقویم',
   previousMonth: 'ماه قبل',
   nextMonth: 'ماه بعد',
+  selectYear: 'انتخاب سال',
+  selectMonth: 'انتخاب ماه',
   numberIncrement: 'افزایش',
   numberDecrement: 'کاهش',
   otpSlotLabel: (index, total) => `رقم ${toPersianDigits(index)} از ${toPersianDigits(total)}`,

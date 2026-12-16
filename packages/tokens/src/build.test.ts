@@ -47,13 +47,23 @@ describe('build output', () => {
     }
   });
 
-  it('matches the reference foundation variables', async () => {
+  it('matches the reference foundation variables (with D-19 Abar Pro typeface)', async () => {
     const css = themeCss(await collectTokens('company'));
     const expected = declarations(ref('nds.css'), /:root\{/);
     const actual = declarations(css, /^:root\{/m);
     expect(expected.size).toBeGreaterThan(30);
-    for (const [name, value] of expected)
+    for (const [name, value] of expected) {
+      if (name === '--nds-font-sans') {
+        expect(norm(actual.get(name) ?? 'MISSING')).toEqual(
+          norm('"Abar Pro", system-ui, sans-serif'),
+        );
+        continue;
+      }
       expect([name, norm(actual.get(name) ?? 'MISSING')]).toEqual([name, norm(value)]);
+    }
+    expect(actual.get('--nds-font-contrast-low')).toBe('0');
+    expect(actual.get('--nds-font-contrast-mid')).toBe('40');
+    expect(actual.get('--nds-font-contrast-high')).toBe('100');
   });
 
   it('keeps references for component tokens and exposes var() in the TS module', async () => {
@@ -87,6 +97,7 @@ describe('build output', () => {
     expect(cssName(['color', 'bg', 'canvas'])).toBe('nds-bg-canvas');
     expect(cssName(['color'])).toBeNull();
     expect(cssName(['font', 'family', 'sans'])).toBe('nds-font-sans');
+    expect(cssName(['font', 'contrast', 'mid'])).toBe('nds-font-contrast-mid');
     expect(cssName(['font', 'other'])).toBeNull();
     expect(cssName(['easing', 'enter'])).toBe('nds-ease-enter');
     expect(cssName(['unknown'])).toBeNull();

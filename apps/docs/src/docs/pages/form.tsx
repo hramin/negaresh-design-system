@@ -81,7 +81,7 @@ export const formDoc: ComponentDoc = {
         <State label="گروه با راهنما">
           <div className={styles.field}>
             <FieldGroup label="اطلاعات حساب" description="نامی که در حساب نمایش داده می‌شود.">
-              <TextField label="نام نمایشی" defaultValue="نگارش برتر" />
+              <TextField label="نام نمایشی" defaultValue="نگرش برتر سپاهان" />
             </FieldGroup>
           </div>
         </State>
@@ -153,7 +153,7 @@ export const formDoc: ComponentDoc = {
         <State label="در حال انجام">
           <div className={styles.field}>
             <Stack gap="3">
-              <TextField label="نام در حال بررسی" defaultValue="نگارش برتر" isPending />
+              <TextField label="نام در حال بررسی" defaultValue="نگرش برتر سپاهان" isPending />
               <Button isPending variant="primary">
                 ثبت درخواست
               </Button>

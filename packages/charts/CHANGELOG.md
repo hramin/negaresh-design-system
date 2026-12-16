@@ -1,5 +1,11 @@
 # @negaresh/charts
 
+## 1.1.0
+
+### Minor Changes
+
+- Resolved RTL/compliance audit findings across `Bar`, `Gauge`, `IntervalBar`, `ProfileLine`, and `Radar` and verified Abar Pro 2.2 SVG typography and visual parity.
+
 ## 1.0.0
 
 ### Major Changes

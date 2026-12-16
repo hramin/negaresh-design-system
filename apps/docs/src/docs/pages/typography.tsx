@@ -48,7 +48,7 @@ export const typographyDoc: ComponentDoc = {
       <GalleryRow title="اندازه‌ها">
         {SIZES.map((s) => (
           <State key={s} label={s}>
-            <Text size={s}>نگارش</Text>
+            <Text size={s}>نگرش</Text>
           </State>
         ))}
       </GalleryRow>

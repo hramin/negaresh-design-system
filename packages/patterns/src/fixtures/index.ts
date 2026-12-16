@@ -251,7 +251,7 @@ export const sampleOrderTimeline: readonly TimelineEntry[] = [
 ];
 
 export const sampleInvoiceSeller: readonly KeyValueEntry[] = [
-  { id: 's-name', label: 'نام شرکت', value: 'مؤسسهٔ روان‌سنجی و نرم‌افزار نگرش' },
+  { id: 's-name', label: 'نام شرکت', value: 'نگرش برتر سپاهان' },
   { id: 's-id', label: 'شناسهٔ ملی', value: '14008291450', code: true },
   { id: 's-city', label: 'نشانی', value: 'تهران، خیابان کارگر شمالی، پلاک ۱۴۲' },
 ];

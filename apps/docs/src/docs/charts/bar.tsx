@@ -26,7 +26,7 @@ const groupedSeries = [
 ];
 
 const productCategories = [
-  { id: 'p1', label: 'نگارش تست هوش ۴' },
+  { id: 'p1', label: 'نگرش تست هوش ۴' },
   { id: 'p2', label: 'مقیاس اضطراب نوجوان' },
   { id: 'p3', label: 'پرسشنامهٔ بهزیستی ۸' },
   { id: 'p4', label: 'آزمون شخصیت جامع' },

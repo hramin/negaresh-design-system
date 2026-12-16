@@ -1,5 +1,11 @@
 # @negaresh/icons
 
+## 1.1.0
+
+### Minor Changes
+
+- Versioned in lockstep with NDS v1.1.0.
+
 ## 1.0.0
 
 ### Major Changes

@@ -5,11 +5,11 @@
       "$type": "fontFamily",
       "sans": {
         "$value": [
-          "Vazirmatn",
+          "Abar Pro",
           "system-ui",
           "sans-serif"
         ],
-        "$description": "Interim (D-61). Abar Pro replaces this single token when licensed (D-19, D-33)."
+        "$description": "Universal company typeface: Abar Pro 2.2 variable (D-19, D-33; FontIran commercial license)."
       },
       "code": {
         "$value": [
@@ -20,6 +20,22 @@
           "monospace"
         ],
         "$description": "Serials, system codes, activation codes, IDs only."
+      }
+    },
+    "contrast": {
+      "$type": "number",
+      "$description": "Abar Pro 2.2 CNTR variable axis presets (0–100, fvar/STAT named instances).",
+      "low": {
+        "$value": 0,
+        "$description": "Uniform stroke contrast (CNTR 0) for body copy, UI controls, forms, tables, and 12–14 px labels."
+      },
+      "mid": {
+        "$value": 40,
+        "$description": "Moderate calligraphic contrast (CNTR 40) for section headings and mobile page titles."
+      },
+      "high": {
+        "$value": 100,
+        "$description": "High display contrast (CNTR 100) for desktop page titles, hero headings, and editorial display titles."
       }
     },
     "weight": {

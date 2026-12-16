@@ -164,7 +164,7 @@ interface ParsedPdfSummary {
   byteLength: number;
   pageCount: number;
   mediaBoxA4: boolean;
-  hasEmbeddedVazirmatn: boolean;
+  hasEmbeddedAbarPro: boolean;
 }
 
 function inspectPdfBuffer(buf: Buffer): ParsedPdfSummary {
@@ -178,7 +178,7 @@ function inspectPdfBuffer(buf: Buffer): ParsedPdfSummary {
   const wPt = mediaBoxMatch ? Number.parseFloat(mediaBoxMatch[1] ?? '0') : 0;
   const hPt = mediaBoxMatch ? Number.parseFloat(mediaBoxMatch[2] ?? '0') : 0;
   const mediaBoxA4 = Math.abs(wPt - 595.28) <= 2 && Math.abs(hPt - 841.89) <= 2;
-  const hasEmbeddedVazirmatn = /Vazirmatn/i.test(latin);
+  const hasEmbeddedAbarPro = /Abar/i.test(latin);
 
   return {
     headerOk,
@@ -186,7 +186,7 @@ function inspectPdfBuffer(buf: Buffer): ParsedPdfSummary {
     byteLength: buf.byteLength,
     pageCount: pageMatches.length,
     mediaBoxA4,
-    hasEmbeddedVazirmatn,
+    hasEmbeddedAbarPro,
   };
 }
 
@@ -468,10 +468,10 @@ test.describe('P8 Wave 4 · Test platform (answering page + calm result + PDF)',
       const meta = inspectPdfBuffer(pdfBuf);
       testInfo.annotations.push({
         type: 'pdf-meta',
-        description: `${target.name}: ${meta.byteLength} bytes, ${meta.pageCount} pages, A4=${meta.mediaBoxA4}, Vazirmatn=${meta.hasEmbeddedVazirmatn}`,
+        description: `${target.name}: ${meta.byteLength} bytes, ${meta.pageCount} pages, A4=${meta.mediaBoxA4}, AbarPro=${meta.hasEmbeddedAbarPro}`,
       });
       console.log(
-        `[P8-Wave4-PDF] ${target.name}: bytes=${meta.byteLength} pages=${meta.pageCount} A4=${meta.mediaBoxA4} Vazirmatn=${meta.hasEmbeddedVazirmatn}`,
+        `[P8-Wave4-PDF] ${target.name}: bytes=${meta.byteLength} pages=${meta.pageCount} A4=${meta.mediaBoxA4} AbarPro=${meta.hasEmbeddedAbarPro}`,
       );
 
       expect(meta.headerOk, `${target.name} valid %PDF-1. header`).toBe(true);
@@ -480,7 +480,7 @@ test.describe('P8 Wave 4 · Test platform (answering page + calm result + PDF)',
       expect(meta.mediaBoxA4, `${target.name} exact A4 MediaBox (595x842 pt)`).toBe(true);
       expect(meta.pageCount, `${target.name} bounded page count (1..6)`).toBeGreaterThanOrEqual(1);
       expect(meta.pageCount, `${target.name} bounded page count (1..6)`).toBeLessThanOrEqual(6);
-      expect(meta.hasEmbeddedVazirmatn, `${target.name} embeds self-hosted Vazirmatn`).toBe(true);
+      expect(meta.hasEmbeddedAbarPro, `${target.name} embeds self-hosted Abar Pro`).toBe(true);
 
       await page.emulateMedia({ media: 'screen' });
     }

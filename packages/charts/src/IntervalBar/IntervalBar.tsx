@@ -10,6 +10,7 @@ import {
 } from '../internal/scale.ts';
 import type { ChartDirection, ChartMode, ChartSeverity } from '../internal/types.ts';
 import { useChartMessages } from '../messages/context.tsx';
+import { faChartMessages } from '../messages/fa.ts';
 import type { ChartMessages } from '../messages/types.ts';
 import { Band } from '../primitives/Band.tsx';
 import { ReferenceLine } from '../primitives/ReferenceLine.tsx';
@@ -98,38 +99,37 @@ export function buildIntervalBarTable(
     messages?: ChartMessages | undefined;
   } = {},
 ): ChartTableData {
+  const m = options.messages ?? faChartMessages;
   const mode = options.mode ?? 'professional';
   const fmt = options.formatValue ?? formatChartNumber;
   const hasIntervals = items.some((i) => i.low !== undefined && i.high !== undefined);
   const columns = [
-    { key: 'scale', label: options.messages?.columnScale ?? 'مقیاس' },
-    { key: 'value', label: options.messages?.columnValue ?? 'مقدار', align: 'numeric' as const },
+    { key: 'scale', label: m.columnScale },
+    { key: 'value', label: m.columnValue, align: 'numeric' as const },
     ...(hasIntervals
       ? [
           {
             key: 'interval',
-            label: options.messages?.columnInterval ?? 'بازهٔ اطمینان',
+            label: m.columnInterval,
             align: 'numeric' as const,
           },
         ]
       : []),
-    { key: 'band', label: options.messages?.columnBand ?? 'بازه / وضعیت' },
+    { key: 'band', label: m.columnBand },
   ];
 
   const rows = items.map((item) => {
     const bandWord =
       item.bandLabel ??
-      (item.severity && options.messages
+      (item.severity
         ? mode === 'calm'
-          ? options.messages.severityCalm[item.severity]
-          : options.messages.severityProfessional[item.severity]
-        : (options.messages?.missingValue ?? '—'));
+          ? m.severityCalm[item.severity]
+          : m.severityProfessional[item.severity]
+        : m.missingValue);
     const intervalText =
       item.low !== undefined && item.high !== undefined
-        ? options.messages
-          ? options.messages.rangeBetween(fmt(item.low), fmt(item.high))
-          : `${fmt(item.low)} تا ${fmt(item.high)}`
-        : (options.messages?.missingValue ?? '—');
+        ? m.rangeBetween(fmt(item.low), fmt(item.high))
+        : m.missingValue;
 
     return {
       id: item.id,

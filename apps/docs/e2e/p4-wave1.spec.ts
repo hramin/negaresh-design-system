@@ -137,7 +137,7 @@ test('ProgressBar, UsageMeter, Spinner/GlobalLoadingBar, Skeleton, and ErrorPage
     'true',
   );
   await skeletonRegion.getByRole('button', { name: 'نمایش محتوای واقعی' }).click();
-  await expect(skeletonRegion).toContainText('نگارش تست هوش ۴');
+  await expect(skeletonRegion).toContainText('نگرش تست هوش ۴');
 
   // ErrorPage presets
   await page.goto('/components/error-page');

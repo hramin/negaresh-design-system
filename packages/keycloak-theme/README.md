@@ -48,3 +48,7 @@ docker run --rm --name nds-keycloak -p 8080:8080 \
 ```
 
 Then set **Realm settings → Themes → Login theme = `negaresh`** and **Localization → Internationalization = On, Default locale = `fa`**.
+
+## Typography & FontIran Licensing
+
+The built theme bundle (`dist-theme/` and `negaresh-keycloak-theme.jar`) self-hosts the unmodified **Abar Pro 2.2** variable font (`Abar-VF.woff2`) imported from `@negaresh/theme-company` with zero external CDN requests. Keep the package and built JAR private (`"private": true`), and ensure the FontIran license code is populated in `packages/theme-company/fonts/FontLicense.txt` and `packages/theme-company/src/fonts.css` before building the production JAR.

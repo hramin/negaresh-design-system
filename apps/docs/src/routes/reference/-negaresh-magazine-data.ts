@@ -129,9 +129,9 @@ function buildEditorialSvg(options: {
     <rect width="640" height="360" fill="${p.bg}"/>
     <rect x="20" y="20" width="600" height="320" rx="16" fill="${p.bg}" stroke="${p.border}" stroke-width="1.5"/>
     <rect x="44" y="42" width="146" height="30" rx="15" fill="${p.soft}"/>
-    <text x="117" y="62" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="12" font-weight="600" fill="${p.accent}">${options.badge}</text>
-    <text x="596" y="60" text-anchor="end" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17" font-weight="700" fill="${p.accent}">${options.title}</text>
-    <text x="596" y="84" text-anchor="end" font-family="Vazirmatn, Tahoma, sans-serif" font-size="12" fill="${p.muted}">${options.subtitle}</text>
+    <text x="117" y="62" text-anchor="middle" font-family="Abar Pro, Tahoma, sans-serif" font-size="12" font-weight="600" fill="${p.accent}">${options.badge}</text>
+    <text x="596" y="60" text-anchor="end" font-family="Abar Pro, Tahoma, sans-serif" font-size="17" font-weight="700" fill="${p.accent}">${options.title}</text>
+    <text x="596" y="84" text-anchor="end" font-family="Abar Pro, Tahoma, sans-serif" font-size="12" fill="${p.muted}">${options.subtitle}</text>
     ${graphic}
   </svg>`;
 

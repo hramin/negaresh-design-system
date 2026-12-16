@@ -21,7 +21,7 @@
 | `@negaresh/tokens` CSS per theme | 8 KB |
 | Core CSS (all components) | 40 KB |
 | Button + TextField + Dialog JS (typical form page) | 35 KB |
-| Font: Vazirmatn subset, regular + bold axis | 90 KB |
+| Font: Abar Pro 2.2 unmodified variable (`wght` + `CNTR`, Persian + Latin; FontIran prohibits subsetting) | 160 KB |
 
 ## Manual (end of each phase)
 

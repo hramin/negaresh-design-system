@@ -10,13 +10,13 @@ export const logoSlotDoc: ComponentDoc = {
     'هسته فقط جای لوگو را تعریف می‌کند (D-14، D-37): نشان، نام و برچسب محصول با فضای خالی. تا رسیدن لوگوهای تازه (Q-02) جای‌نما نشان داده می‌شود.',
   status: 'approved',
   products: ['R', 'N', 'T', 'V'],
-  Example: () => <LogoSlot name="نگارش برتر" product="رجیستری" />,
+  Example: () => <LogoSlot name="نگرش برتر سپاهان" product="رجیستری" />,
   Gallery: () => (
     <>
       <GalleryRow title="اندازه‌ها">
         {(['sm', 'md', 'lg'] as const).map((s) => (
           <State key={s} label={s}>
-            <LogoSlot size={s} name="نگارش برتر" />
+            <LogoSlot size={s} name="نگرش برتر سپاهان" />
           </State>
         ))}
       </GalleryRow>
@@ -26,7 +26,7 @@ export const logoSlotDoc: ComponentDoc = {
         </State>
         <State label="نشان + نام + محصول (محصول در موبایل پنهان)">
           <Stack>
-            <LogoSlot name="نگارش برتر" product="پلتفرم آزمون" />
+            <LogoSlot name="نگرش برتر سپاهان" product="پلتفرم آزمون" />
           </Stack>
         </State>
       </GalleryRow>

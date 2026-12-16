@@ -4,6 +4,7 @@ import styles from './Text.module.css';
 
 export type TextSize = '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl';
 export type TextWeight = 'regular' | 'medium' | 'semibold' | 'bold' | 'heavy';
+export type TextContrast = 'low' | 'mid' | 'high';
 export type TextTone =
   | 'default'
   | 'muted'
@@ -22,6 +23,8 @@ export interface TextProps {
   /** Font size token. Default inherits. */
   size?: TextSize;
   weight?: TextWeight;
+  /** Abar Pro variable contrast preset (`CNTR` axis: `low`=0, `mid`=40, `high`=100). */
+  contrast?: TextContrast | undefined;
   tone?: TextTone;
   /** `tight` headings, `ui` controls, `text` running Persian text. */
   leading?: 'tight' | 'ui' | 'text';
@@ -40,6 +43,7 @@ export function Text({
   as: As = 'span',
   size,
   weight,
+  contrast,
   tone,
   leading,
   tabular,
@@ -56,6 +60,7 @@ export function Text({
       data-nds="Text"
       data-size={size}
       data-weight={weight}
+      data-contrast={contrast}
       data-tone={tone}
       data-leading={leading}
       data-tabular={tabular || undefined}

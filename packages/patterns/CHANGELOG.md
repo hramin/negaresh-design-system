@@ -1,5 +1,11 @@
 # @negaresh/patterns
 
+## 1.1.0
+
+### Minor Changes
+
+- Applied commerce CSS compliance fixes (`commerce.module.css`) and standardized Persian brand naming («نگرش» / «نگرش برتر سپاهان») across pattern fixtures.
+
 ## 1.0.0
 
 ### Major Changes

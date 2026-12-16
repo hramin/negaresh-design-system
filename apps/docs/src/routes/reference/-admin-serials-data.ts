@@ -47,7 +47,7 @@ export interface AdminSerialRecord {
 }
 
 export const PRODUCT_LABELS: Record<AdminSerialRecord['productId'], string> = {
-  iq4: 'نگارش تست هوش ۴',
+  iq4: 'نگرش تست هوش ۴',
   clinical: 'بستهٔ آزمون‌های بالینی',
   mmpi: 'تفسیر MMPI-2',
   wisc: 'مقیاس وکسلر کودکان',

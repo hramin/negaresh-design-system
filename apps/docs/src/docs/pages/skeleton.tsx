@@ -25,7 +25,7 @@ function Example() {
             </Stack>
           ) : (
             <Stack gap="1">
-              <Text weight="bold">نگارش تست هوش ۴</Text>
+              <Text weight="bold">نگرش تست هوش ۴</Text>
               <Text size="sm" tone="muted">
                 نسخهٔ دانلودی ویندوز · ۱ از ۳ فعال‌سازی مصرف‌شده
               </Text>

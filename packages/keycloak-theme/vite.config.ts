@@ -3,7 +3,7 @@ import { keycloakify } from 'keycloakify/vite-plugin';
 import { defaultClientConditions, defineConfig } from 'vite';
 
 // Keycloakify login theme Vite build (consumed by `vite build` and `keycloakify build`).
-// Outputs the self-contained web bundle into `dist-theme/` (tokens, Vazirmatn subset, NDS CSS)
+// Outputs the self-contained web bundle into `dist-theme/` (tokens, Abar Pro 2.2 WOFF2, NDS CSS)
 // and packages `dist_keycloak/negaresh-keycloak-theme.jar` for Keycloak 26+ when `build:jar` runs.
 export default defineConfig({
   plugins: [

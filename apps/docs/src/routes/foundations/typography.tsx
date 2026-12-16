@@ -69,7 +69,7 @@ const SCALE = [
     token: '--nds-text-5xl',
     px: 50,
     use: 'فقط تیتر اصلی صفحهٔ فرود سایت نگرش',
-    sample: 'نگارش برتر',
+    sample: 'نگرش برتر سپاهان',
   },
 ] as const;
 
@@ -79,6 +79,36 @@ const WEIGHTS = [
   { token: '--nds-weight-semibold', value: 600, use: 'دکمه‌ها و برچسب فیلدهای فرم' },
   { token: '--nds-weight-bold', value: 700, use: 'عنوان بخش‌ها و زیرتیترها' },
   { token: '--nds-weight-heavy', value: 800, use: 'عنوان صفحه و قیمت‌ها (وزن زیر ۴۰۰ ممنوع است)' },
+] as const;
+
+const CONTRASTS = [
+  {
+    token: '--nds-font-contrast-low',
+    preset: 'low',
+    value: 0,
+    size: 'md',
+    weight: 'regular',
+    use: 'پیش‌فرض متن بدنه، کنترل‌های رابط کاربری، فرم‌ها، جدول‌ها و برچسب‌های ۱۲ تا ۱۴ پیکسل',
+    sample: 'خوانایی دقیق در اندازه‌های کوچک، جدول‌های داده و فرم‌های بالینی نگرش برتر سپاهان · Ravanma',
+  },
+  {
+    token: '--nds-font-contrast-mid',
+    preset: 'mid',
+    value: 40,
+    size: 'xl',
+    weight: 'bold',
+    use: 'عنوان بخش‌ها (H2/H3)، سرصفحهٔ کارت‌ها و عنوان صفحه در موبایل',
+    sample: 'تحلیل نیمرخ روان‌شناختی و گزارش تفسیری نگرش · Ravanma',
+  },
+  {
+    token: '--nds-font-contrast-high',
+    preset: 'high',
+    value: 100,
+    size: '3xl',
+    weight: 'heavy',
+    use: 'تیترهای نمایشی دسکتاپ (H1) و عنوان‌های تحریریه (۲۵ پیکسل به بالا)',
+    sample: 'دیزاین سیستم نگرش · Ravanma',
+  },
 ] as const;
 
 const LEADINGS = [
@@ -109,13 +139,14 @@ function TypographyFoundationPage() {
       <header className={styles.header}>
         <Inline gap="2" align="center">
           <Badge tone="neutral" size="sm">
-            D-19 · D-33 · D-81
+            D-19 · D-33 · Abar Pro 2.2
           </Badge>
         </Inline>
         <Heading level={1}>تایپوگرافی</Heading>
         <Text as="p" size="lg" tone="muted" leading="text" measure>
-          یک خانوادهٔ قلم یکپارچه در همهٔ محصولات: اکنون <strong>وزیرمتن متغیر</strong> (خودمیزبان،
-          مجوز OFL) و پس از تهیهٔ مجوز سازمانی، <strong>ابَر پرو</strong> با تعویض تنها یک توکن (
+          یک خانوادهٔ قلم یکپارچه در همهٔ محصولات: <strong>ابَر پرو ۲٫۲ متغیر</strong> (
+          <Ltr>Abar-VF.woff2</Ltr>، نسخهٔ رسمی تغییرنیافته، خودمیزبان، با دو محور{' '}
+          <Ltr>wght 100–950</Ltr> و <Ltr>CNTR 0–100</Ltr> روی توکن{' '}
           <code className={styles.code}>--nds-font-sans</code>). کدها از پشتهٔ هم‌عرض سیستم (
           <code className={styles.code}>--nds-font-code</code>) بهره می‌برند.
         </Text>
@@ -147,6 +178,46 @@ function TypographyFoundationPage() {
         </ul>
       </section>
 
+      <section className={styles.section} aria-labelledby="contrast-axis">
+        <Heading level={2} id="contrast-axis">
+          محور کنتراست متغیر (<Ltr>CNTR 0–100</Ltr>)
+        </Heading>
+        <Text as="p" size="md" tone="muted" leading="text" measure>
+          قلم ابَر پرو ۲٫۲ سه نقطهٔ نام‌گذاری‌شده روی محور <code className={styles.code}>CNTR</code>{' '}
+          دارد: <strong>کم (۰)</strong> برای وضوح کامل بدنه و برچسب‌های ۱۲ تا ۱۴ پیکسل،{' '}
+          <strong>متوسط (۴۰)</strong> برای عنوان بخش‌ها، و <strong>زیاد (۱۰۰)</strong> برای
+          تیترهای نمایشی و تحریریه. در کامپوننت‌های <code className={styles.code}>Text</code> و{' '}
+          <code className={styles.code}>Heading</code> از ویژگی{' '}
+          <code className={styles.code}>contrast</code> (<Ltr>low | mid | high</Ltr>) استفاده کنید.
+        </Text>
+        <ul className={fStyles.specimenList}>
+          {CONTRASTS.map((row) => (
+            <li key={row.token} className={fStyles.specimenRow}>
+              <div className={fStyles.specimenMeta}>
+                <Inline gap="2" align="center">
+                  <code className={styles.code}>{row.token}</code>
+                  <Badge tone="neutral" size="sm">
+                    CNTR {formatNumber(row.value)}
+                  </Badge>
+                </Inline>
+                <Text size="xs" tone="subtle">
+                  {row.use}
+                </Text>
+              </div>
+              <Text
+                as="p"
+                size={row.size}
+                weight={row.weight}
+                contrast={row.preset}
+                leading="tight"
+              >
+                {row.sample}
+              </Text>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className={styles.section} aria-labelledby="weights">
         <Heading level={2} id="weights">
           وزن‌ها
@@ -168,7 +239,7 @@ function TypographyFoundationPage() {
                     <code className={styles.code}>{w.token}</code>
                   </th>
                   <td>{formatNumber(w.value)}</td>
-                  <td style={{ fontWeight: `var(${w.token})` }}>نگارش برتر · ۱۲۳٬۴۵۶</td>
+                  <td style={{ fontWeight: `var(${w.token})` }}>نگرش برتر سپاهان · ۱۲۳٬۴۵۶</td>
                   <td className={styles.muted}>{w.use}</td>
                 </tr>
               ))}
@@ -212,7 +283,7 @@ function TypographyFoundationPage() {
 
       <section className={styles.section} aria-labelledby="persian-rules">
         <Heading level={2} id="persian-rules">
-          قواعد ویژهٔ فارسی
+          قواعد ویژهٔ فارسی و مجوز فونت‌ایران
         </Heading>
         <ul className={fStyles.bullets}>
           <li>
@@ -225,13 +296,26 @@ function TypographyFoundationPage() {
             کنید. <Ltr>letter-spacing</Ltr> فقط برای کدهای لاتین مجاز است.
           </li>
           <li>
-            <strong>ارقام جدولی:</strong> در جدول‌ها و شاخص‌ها از{' '}
-            <Ltr>font-variant-numeric: tabular-nums</Ltr> استفاده می‌شود تا ستون اعداد تراز بماند.
+            <strong>ارقام جدولی (<Ltr>tnum</Ltr>):</strong> ابَر پرو از ارقام هم‌عرض (
+            <Ltr>font-variant-numeric: tabular-nums</Ltr>) برای هر دو مجموعهٔ ارقام فارسی و لاتین در
+            همهٔ وزن‌ها پشتیبانی می‌کند و در جدول‌ها، نمودارها، تاریخ‌ها و شمارنده‌ها الزامی است.
           </li>
           <li>
             <strong>ایزوله‌سازی دوزبانه:</strong> کدها، سریال‌ها و عبارت‌های لاتین را درون{' '}
             <Code>{'<Ltr>'}</Code> یا <Code>{'<Code>'}</Code> بگذارید؛ نمونه:{' '}
-            <Code>N25AG-EMV0K</Code>.
+            <Code>N25AG-EMV0K</Code> و <Ltr>Ravanma</Ltr>.
+          </li>
+          <li>
+            <strong>مجوز تجاری فونت‌ایران و محرمانگی بسته:</strong> بستهٔ{' '}
+            <code className={styles.code}>@negaresh/theme-company</code> فایل رسمی تغییرنیافتهٔ{' '}
+            <code className={styles.code}>Abar-VF.woff2</code> را دربردارد و باید همیشه خصوصی (
+            <Ltr>private: true</Ltr>) بماند (هرگز در npm یا مخزن عمومی منتشر نشود). پیش از انتشار
+            تولیدی، کد ۶ رقمی مجوز فونت‌ایران را در{' '}
+            <code className={styles.code}>packages/theme-company/fonts/FontLicense.txt</code> و
+            توضیح حفظ‌شدهٔ <code className={styles.code}>src/fonts.css</code> جایگزین کنید؛ در صورت
+            استفاده از مجوز مجزا برای هر محصول/دامنه، هر برنامه باید فایل{' '}
+            <code className={styles.code}>FontLicense.txt</code> اختصاصی خود را در پوشهٔ{' '}
+            <code className={styles.code}>public/</code> قرار دهد.
           </li>
         </ul>
       </section>
