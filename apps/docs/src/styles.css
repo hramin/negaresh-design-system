@@ -1,6 +1,27 @@
 /* Docs site global styles: company theme (tokens, Abar Pro 2.2, base layers) + site basics. */
 @import "@negaresh/theme-company";
 
+@layer nds.foundation {
+  html {
+    overflow-inline: clip;
+    overscroll-behavior-block: none;
+    overscroll-behavior-inline: none;
+    scroll-padding-block-start: calc(var(--nds-topbar) + var(--nds-space-6));
+  }
+
+  body {
+    min-block-size: 100svh;
+    overflow-inline: clip;
+    overscroll-behavior: none;
+  }
+
+  @media (width < 900px) {
+    html {
+      scroll-padding-block-start: var(--nds-space-4);
+    }
+  }
+}
+
 @layer nds.utilities {
   .nds-ltr {
     direction: ltr;

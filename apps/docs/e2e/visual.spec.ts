@@ -19,131 +19,26 @@ async function open(page: Page, path: string) {
   await page.mouse.move(0, 0);
 }
 
-const HIDE_HEADER_SLUGS = new Set([
-  'text-field',
-  'text-area',
-  'search-field',
-  'phone-field',
-  'serial-field',
-  'password-field',
-  'form',
-  'select',
-  'combobox',
-  'checkbox',
-  'radio-group',
-  'choice-card',
-  'segmented-control',
-  'switch',
-  'tag-group',
-  'number-field',
-  'slider',
-  'date-picker',
-  'time-field',
-  'otp-field',
-  'file-upload',
-  'inline-alert',
-  'banner',
-  'toast',
-  'badge',
-  'status-badge',
-  'progress-meter',
-  'usage-meter',
-  'spinner',
-  'skeleton',
-  'empty-state',
-  'error-page',
-  'dialog',
-  'sheet',
-  'popover',
-  'tooltip',
-  'contextual-help',
-  'avatar',
-  'verified-badge',
-  'card',
-  'image',
-  'key-value-list',
-  'side-nav',
-  'tab-strip',
-  'tabs',
-  'breadcrumbs',
-  'pagination',
-  'stepper',
-  'disclosure',
-  'user-menu',
-  'footer',
-  'data-table',
-  'filter-bar',
-  'bulk-action-bar',
-  'list',
-  'stat-tile',
-  'timeline',
-  'diff-view',
-]);
-
 const snap = (locator: Locator, name: string, hidePageHeader = false) =>
   expect(locator).toHaveScreenshot(name, {
     animations: 'disabled',
     caret: 'hide',
     maxDiffPixelRatio: 0.001,
-    // Tall new galleries must remain fully visible beneath the sticky page chrome.
-    // Existing P2 captures keep their original settings and baselines.
-    ...(hidePageHeader ? { style: '[data-docs-topbar] { visibility: hidden !important; }' } : {}),
+    // Tall galleries must remain fully visible beneath the sticky docs topbar on desktop and mobile.
+    ...(hidePageHeader
+      ? {
+          style:
+            '[data-docs-topbar] { visibility: hidden !important; } html { scroll-padding-block-start: 0 !important; }',
+        }
+      : {}),
   });
-
-const PREHIDE_HEADER_SLUGS = new Set([
-  'otp-field',
-  'file-upload',
-  'inline-alert',
-  'banner',
-  'toast',
-  'badge',
-  'status-badge',
-  'progress-meter',
-  'usage-meter',
-  'spinner',
-  'skeleton',
-  'empty-state',
-  'error-page',
-  'dialog',
-  'sheet',
-  'popover',
-  'tooltip',
-  'contextual-help',
-  'avatar',
-  'verified-badge',
-  'card',
-  'image',
-  'key-value-list',
-  'side-nav',
-  'tab-strip',
-  'tabs',
-  'breadcrumbs',
-  'pagination',
-  'stepper',
-  'disclosure',
-  'user-menu',
-  'footer',
-  'data-table',
-  'filter-bar',
-  'bulk-action-bar',
-  'list',
-  'stat-tile',
-  'timeline',
-  'diff-view',
-]);
 
 for (const theme of THEMES) {
   for (const slug of COMPONENT_SLUGS) {
     test(`gallery ${slug} (${theme})`, async ({ page }) => {
       await open(page, `/components/${slug}?theme=${theme}`);
-      if (PREHIDE_HEADER_SLUGS.has(slug)) {
-        await page.addStyleTag({ content: '[data-docs-topbar] { visibility: hidden !important; }' });
-      }
-      await snap(
-        page.locator(`[data-gallery="${slug}"]`),
-        `${slug}-${theme}.png`,
-        HIDE_HEADER_SLUGS.has(slug),
-      );
+      await page.addStyleTag({ content: '[data-docs-topbar] { visibility: hidden !important; }' });
+      await snap(page.locator(`[data-gallery="${slug}"]`), `${slug}-${theme}.png`, true);
     });
   }
 

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, type Locator, type Page, test } from '@playwright/test';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
@@ -12,6 +13,28 @@ import { PNG } from 'pngjs';
 const REFERENCE = process.env.NDS_REFERENCE_URL
   ? new URL(process.env.NDS_REFERENCE_URL)
   : new URL('../../../reference/registry-activation/index.html', import.meta.url);
+// Immutable P0 reference still declares interim Vazirmatn (D-81); inject the approved D-19
+// Abar Pro 2.2 font at test runtime (mirroring packages/tokens/src/build.test.ts) without
+// modifying reference/registry-activation/.
+const ABAR_PRO_BASE64 = readFileSync(
+  new URL('../../../packages/theme-company/fonts/Abar-VF.woff2', import.meta.url),
+).toString('base64');
+const ABAR_PRO_OVERRIDE_CSS = `
+@font-face {
+  font-family: "Abar Pro";
+  src: url("data:font/woff2;base64,${ABAR_PRO_BASE64}") format("woff2");
+  font-weight: 100 950;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --nds-font-sans: "Abar Pro", system-ui, sans-serif !important;
+}
+html, body {
+  font-family: "Abar Pro", system-ui, sans-serif !important;
+  font-variation-settings: "CNTR" 0;
+}
+`;
 const MAX_DIFF_RATIO = 0.005; // 0.5 % of pixels may differ (anti-aliasing)
 
 /**
@@ -106,7 +129,9 @@ async function open(page: Page, url: string) {
   await page.goto(url);
   // The static reference has synchronous scripts and is ready at load + fonts.
   // Waiting for networkidle adds an unrelated browser-network timing dependency.
-  if (!url.startsWith(REFERENCE.href)) {
+  if (url.startsWith(REFERENCE.href)) {
+    await page.addStyleTag({ content: ABAR_PRO_OVERRIDE_CSS });
+  } else {
     await page.waitForLoadState('networkidle');
   }
   await page.evaluate(() => document.fonts.ready);

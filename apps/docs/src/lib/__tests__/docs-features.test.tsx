@@ -13,6 +13,12 @@ import rawCatalog from '../../docs/generated/catalog.json';
 import { PLAYGROUND_PRESETS } from '../../docs/playground/presets.tsx';
 import { MILESTONE_RELEASES, parseChangesetMarkdown } from '../changelog.ts';
 import { DECISIONS_DATA } from '../decisions.ts';
+import {
+  buildDocsNav,
+  countNavGroupItems,
+  resolveActiveNavGroupId,
+  resolveNavItemPath,
+} from '../nav.ts';
 import { compactSearchKey, getSearchIndex, normalizePersianSearch, searchDocs } from '../search.ts';
 
 describe('Persian Search Engine', () => {
@@ -89,6 +95,65 @@ describe('Brand-Package Extension Point (docs.manifest.ts)', () => {
     expect(findBrandManifest('sample-dummy')?.packageName).toBe('@negaresh/brand-sample-dummy');
     expect(findBrandRoute('sample-dummy', 'overview')?.route.title).toContain('نمونه');
     expect(buildBrandNavGroups().length).toBe(BRAND_MANIFESTS.length);
+  });
+});
+
+describe('Reorganized Docs Sidebar Navigation', () => {
+  it('covers every catalog item, brand manifest route, and reference route with zero omissions', () => {
+    const nav = buildDocsNav();
+    expect(nav.map((g) => g.id)).toEqual([
+      'start',
+      'foundations',
+      'components',
+      'charts-assessment',
+      'patterns',
+      'products-brands',
+      'reference',
+    ]);
+
+    const allPaths = nav.flatMap((g) =>
+      g.subGroups.flatMap((sub) => sub.items.map((item) => resolveNavItemPath(item))),
+    );
+    expect(new Set(allPaths).size).toBe(allPaths.length);
+
+    for (const c of rawCatalog.components) {
+      expect(allPaths).toContain(`/components/${c.slug}`);
+    }
+    for (const ch of rawCatalog.charts) {
+      expect(allPaths).toContain(`/charts/${ch.slug}`);
+    }
+    for (const a of rawCatalog.assessment) {
+      expect(allPaths).toContain(`/assessment/${a.slug}`);
+    }
+    for (const p of rawCatalog.patterns) {
+      expect(allPaths).toContain(`/patterns/${p.slug}`);
+    }
+    expect(allPaths).toContain('/brands/ravanma/overview');
+    expect(allPaths).toContain('/brands/sample-dummy/overview');
+    expect(allPaths).toContain('/reference/registry-activation');
+    expect(allPaths).toContain('/reference/admin-serials/N25AG-EMV0K');
+    expect(allPaths).toContain('/reference/test-platform-flow');
+
+    for (const g of nav) {
+      expect(countNavGroupItems(g)).toBeGreaterThan(0);
+    }
+  });
+
+  it('resolves the owning collapsible group ID for every docs route family', () => {
+    const nav = buildDocsNav();
+    expect(resolveActiveNavGroupId('/', nav)).toBe('start');
+    expect(resolveActiveNavGroupId('/start', nav)).toBe('start');
+    expect(resolveActiveNavGroupId('/playground', nav)).toBe('start');
+    expect(resolveActiveNavGroupId('/foundations/typography', nav)).toBe('foundations');
+    expect(resolveActiveNavGroupId('/tokens', nav)).toBe('foundations');
+    expect(resolveActiveNavGroupId('/components/date-picker', nav)).toBe('components');
+    expect(resolveActiveNavGroupId('/charts/interval-bar', nav)).toBe('charts-assessment');
+    expect(resolveActiveNavGroupId('/assessment/question-item', nav)).toBe('charts-assessment');
+    expect(resolveActiveNavGroupId('/patterns/commerce-catalog', nav)).toBe('patterns');
+    expect(resolveActiveNavGroupId('/products/registry', nav)).toBe('products-brands');
+    expect(resolveActiveNavGroupId('/brands', nav)).toBe('products-brands');
+    expect(resolveActiveNavGroupId('/brands/sample-dummy/overview', nav)).toBe('products-brands');
+    expect(resolveActiveNavGroupId('/reference/keycloak-login', nav)).toBe('reference');
   });
 });
 

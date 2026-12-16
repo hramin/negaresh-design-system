@@ -272,12 +272,18 @@ test.describe('P7 · Interactive Playground (props, light/dark/split, density, R
 test.describe('P7 · Brand manifest extension, migrated Badge, forced-colors, and Web Vitals', () => {
   test('Brand manifest injects sidebar navigation and resolves dynamic brand routes', async ({
     page,
+    isMobile,
   }) => {
     await openAndSettle(page, '/brands?theme=light');
-    await expect(page.locator('nav')).toContainText('معماری بستهٔ برند روانما');
-    await expect(page.locator('nav')).toContainText('نمای کلی بستهٔ نمونهٔ برند');
+    if (isMobile) {
+      await page.getByRole('button', { name: 'باز کردن فهرست بخش‌ها' }).click();
+      await settle(page);
+    }
+    const nav = isMobile ? page.locator('[data-docs-mobile-nav]') : page.locator('[data-docs-sidebar] nav');
+    await expect(nav).toContainText('معماری بستهٔ برند روانما');
+    await expect(nav).toContainText('نمای کلی بستهٔ نمونهٔ برند');
 
-    await page.locator('nav').getByRole('link', { name: 'نمای کلی بستهٔ نمونهٔ برند' }).click();
+    await nav.getByRole('link', { name: 'نمای کلی بستهٔ نمونهٔ برند' }).click();
     await page.waitForURL('**/brands/sample-dummy/overview');
     await settle(page);
     await expect(page.getByRole('heading', { level: 1 })).toContainText(

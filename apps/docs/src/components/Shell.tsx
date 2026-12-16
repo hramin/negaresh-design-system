@@ -1,181 +1,275 @@
-import { SkipLink, ToggleButton, ToggleButtonGroup, useTheme } from '@negaresh/react';
-import { Link } from '@tanstack/react-router';
-import type { ReactNode } from 'react';
-import { buildBrandNavGroups } from '../docs/brands/registry.ts';
+import { iconChevronDown, iconMenu } from '@negaresh/icons';
 import {
-  ASSESSMENT_CATALOG,
-  CHART_CATALOG,
-  COMPONENT_CATALOG,
-  PATTERN_CATALOG,
-} from '../docs/catalog.ts';
+  Icon,
+  IconButton,
+  Sheet,
+  SkipLink,
+  ToggleButton,
+  ToggleButtonGroup,
+  useTheme,
+} from '@negaresh/react';
+import { formatNumber } from '@negaresh/utils';
+import { Link, useRouterState } from '@tanstack/react-router';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+import {
+  type Key,
+  Button as RacButton,
+  Disclosure as RacDisclosure,
+  DisclosureGroup as RacDisclosureGroup,
+  DisclosurePanel as RacDisclosurePanel,
+} from 'react-aria-components';
 import { m } from '../lib/messages.ts';
+import {
+  countNavGroupItems,
+  DOCS_NAV,
+  type NavGroup,
+  resolveActiveNavGroupId,
+  resolveNavItemPath,
+} from '../lib/nav.ts';
 import { THEME_CHOICES } from '../lib/theme.ts';
 import { DocsSearch } from './DocsSearch.tsx';
 import styles from './Shell.module.css';
 
-const NAV: {
-  title: string;
-  items: { to: string; params?: Record<string, string>; label: string }[];
-}[] = [
-  {
-    title: m.navGroups.start,
-    items: [
-      { to: '/', label: m.nav.overview },
-      { to: '/start', label: m.nav.start },
-    ],
-  },
-  {
-    title: m.navGroups.foundations,
-    items: [
-      { to: '/foundations/color', label: m.nav.color },
-      { to: '/foundations/typography', label: m.nav.typography },
-      { to: '/foundations/layout', label: m.nav.layout },
-      { to: '/foundations/motion', label: m.nav.motion },
-      { to: '/foundations/icons', label: m.nav.icons },
-      { to: '/foundations/localization', label: m.nav.localization },
-      { to: '/foundations/accessibility', label: m.nav.accessibility },
-      { to: '/foundations/content', label: m.nav.content },
-      { to: '/foundations/data-viz', label: m.nav.dataViz },
-      { to: '/tokens', label: m.nav.tokens },
-    ],
-  },
-  {
-    title: m.navGroups.components,
-    items: [
-      { to: '/components', label: m.nav.components },
-      ...COMPONENT_CATALOG.map((d) => ({
-        to: '/components/$slug',
-        params: { slug: d.slug },
-        label: d.title,
-      })),
-    ],
-  },
-  {
-    title: m.navGroups.charts,
-    items: [
-      { to: '/charts', label: m.nav.charts },
-      ...CHART_CATALOG.map((d) => ({
-        to: '/charts/$slug',
-        params: { slug: d.slug },
-        label: d.title,
-      })),
-    ],
-  },
-  {
-    title: m.navGroups.assessment,
-    items: [
-      { to: '/assessment', label: m.nav.assessment },
-      ...ASSESSMENT_CATALOG.map((d) => ({
-        to: '/assessment/$slug',
-        params: { slug: d.slug },
-        label: d.title,
-      })),
-    ],
-  },
-  {
-    title: m.navGroups.patterns,
-    items: [
-      { to: '/patterns', label: m.nav.patterns },
-      ...PATTERN_CATALOG.map((d) => ({
-        to: '/patterns/$slug',
-        params: { slug: d.slug },
-        label: d.title,
-      })),
-    ],
-  },
-  {
-    title: m.navGroups.products,
-    items: [
-      { to: '/products', label: m.nav.products },
-      { to: '/products/registry', label: m.nav.productRegistry },
-      { to: '/products/negaresh', label: m.nav.productNegaresh },
-      { to: '/products/test-platform', label: m.nav.productTestPlatform },
-      { to: '/products/ravanma', label: m.nav.productRavanma },
-    ],
-  },
-  {
-    title: m.navGroups.brands,
-    items: [{ to: '/brands', label: m.nav.brands }],
-  },
-  ...buildBrandNavGroups(),
-  {
-    title: m.navGroups.tools,
-    items: [
-      { to: '/playground', label: m.nav.playground },
-      { to: '/search', label: m.nav.search },
-      { to: '/guides/tanstack-form-zod', label: m.nav.formAdapter },
-      { to: '/changelog', label: m.nav.changelog },
-      { to: '/decisions', label: m.nav.decisions },
-    ],
-  },
-  {
-    title: m.navGroups.reference,
-    items: [
-      { to: '/reference/registry-activation', label: m.nav.reference },
-      { to: '/reference/admin-serials', label: m.nav.adminSerialsList },
-      {
-        to: '/reference/admin-serials/$serial',
-        params: { serial: 'N25AG-EMV0K' },
-        label: m.nav.adminSerialDetail,
-      },
-      { to: '/reference/assessment-report', label: m.nav.assessmentReport },
-      { to: '/reference/keycloak-login', label: m.nav.keycloakLogin },
-    ],
-  },
-];
-
-/** RTL site shell: skip link, top bar with search & theme switch, side navigation, main content. */
+/**
+ * RTL docs site shell:
+ * - Sticky top bar with search trigger, theme controls, and mobile drawer trigger
+ * - Cleanly bounded sticky desktop sidebar with collapsible Persian categories
+ * - Responsive mobile drawer built on NDS `Sheet` below 900 px (D-90)
+ * - Single-scroll main canvas with zero horizontal overflow or scroll chaining
+ */
 export function Shell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const activeGroupId = resolveActiveNavGroupId(pathname, DOCS_NAV);
+
+  const [expandedKeys, setExpandedKeys] = useState<Set<Key>>(() => new Set<Key>([activeGroupId]));
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  const sidebarRef = useRef<HTMLDivElement>(null);
+  const prevPathnameRef = useRef(pathname);
+
+  // Keep the active route's category automatically expanded on navigation.
+  useEffect(() => {
+    setExpandedKeys((prev) => {
+      if (prev.has(activeGroupId)) return prev;
+      const next = new Set(prev);
+      next.add(activeGroupId);
+      return next;
+    });
+  }, [activeGroupId]);
+
+  // Close mobile drawer on route changes and reveal the active link inside the desktop sidebar
+  // without ever scrolling the outer viewport.
+  useEffect(() => {
+    if (prevPathnameRef.current !== pathname) {
+      prevPathnameRef.current = pathname;
+      setMobileNavOpen(false);
+    }
+
+    const sidebar = sidebarRef.current;
+    if (!sidebar) return;
+    const frame = window.requestAnimationFrame(() => {
+      const activeLink = sidebar.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!activeLink) return;
+      const sidebarRect = sidebar.getBoundingClientRect();
+      const linkRect = activeLink.getBoundingClientRect();
+      if (linkRect.top < sidebarRect.top || linkRect.bottom > sidebarRect.bottom) {
+        const offsetTop = linkRect.top - sidebarRect.top + sidebar.scrollTop;
+        sidebar.scrollTop = Math.max(0, offsetTop - sidebar.clientHeight / 3);
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
+
+  // Close mobile drawer automatically when resizing from mobile to desktop.
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 900px)');
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileNavOpen(false);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const handleExpandedChange = (keys: Set<Key>) => {
+    setExpandedKeys(new Set(keys));
+  };
+
   return (
     <div className={styles.shell}>
       <SkipLink />
+
       <header className={styles.topbar} data-docs-topbar>
-        <Link to="/" className={styles.brand}>
-          {m.siteName}
-          <span className={styles.brandLatin} lang="en" dir="ltr">
-            {m.siteNameLatin}
+        <div className={styles.topbarStart}>
+          <span className={styles.mobileMenuWrap} data-testid="docs-mobile-menu-wrap">
+            <IconButton
+              icon={iconMenu}
+              variant="ghost"
+              size="md"
+              aria-label={m.navOpenDrawer}
+              aria-expanded={mobileNavOpen}
+              onPress={() => setMobileNavOpen(true)}
+            />
           </span>
-        </Link>
+          <Link to="/" className={styles.brand}>
+            <span className={styles.brandTitle}>{m.siteName}</span>
+            <span className={styles.brandLatin} lang="en" dir="ltr">
+              {m.siteNameLatin}
+            </span>
+          </Link>
+        </div>
+
         <div className={styles.topbarActions}>
-          <ThemeSwitch />
           <div className={styles.topbarSearch}>
             <DocsSearch />
           </div>
+          <div className={styles.topbarTheme}>
+            <span className={styles.mobileThemeLabel} aria-hidden="true">
+              {m.theme.legend}
+            </span>
+            <ThemeSwitch />
+          </div>
         </div>
       </header>
-      <nav className={styles.nav} aria-label={m.navLabel}>
-        {NAV.map((group) => (
-          <div key={group.title} className={styles.navGroup}>
-            <p className={styles.navTitle}>{group.title}</p>
-            <ul>
-              {group.items.map((item) => (
-                <li
-                  key={`${item.to}:${item.params?.brand ?? ''}:${item.params?.slug ?? ''}:${item.params?.serial ?? ''}`}
-                >
-                  <Link
-                    to={item.to}
-                    {...(item.params ? { params: item.params } : {})}
-                    className={styles.navLink}
-                    activeOptions={{ exact: true, includeSearch: false }}
-                    activeProps={{ 'aria-current': 'page' }}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </nav>
+
+      <div ref={sidebarRef} className={styles.sidebar} data-docs-sidebar>
+        <nav className={styles.nav} aria-label={m.navLabel}>
+          <NavTree
+            idPrefix="sidebar"
+            groups={DOCS_NAV}
+            activeGroupId={activeGroupId}
+            expandedKeys={expandedKeys}
+            onExpandedChange={handleExpandedChange}
+          />
+        </nav>
+      </div>
+
+      <Sheet
+        title={m.navLabel}
+        description={m.navDrawerDescription}
+        side="start"
+        size="sm"
+        isOpen={mobileNavOpen}
+        onOpenChange={setMobileNavOpen}
+        className={styles.mobileDrawer}
+      >
+        {(close) => (
+          <nav className={styles.drawerNav} aria-label={m.navLabel} data-docs-mobile-nav>
+            <NavTree
+              idPrefix="drawer"
+              groups={DOCS_NAV}
+              activeGroupId={activeGroupId}
+              expandedKeys={expandedKeys}
+              onExpandedChange={handleExpandedChange}
+              onNavigate={close}
+            />
+          </nav>
+        )}
+      </Sheet>
+
       <main id="main" className={styles.main} tabIndex={-1}>
         {children}
       </main>
+
       <footer className={styles.footer}>
         <code className={styles.build} dir="ltr" data-testid="build-info">
           {m.build(__NDS_BUILD__.branch, __NDS_BUILD__.sha)}
         </code>
       </footer>
     </div>
+  );
+}
+
+interface NavTreeProps {
+  idPrefix: string;
+  groups: readonly NavGroup[];
+  activeGroupId: string;
+  expandedKeys: Set<Key>;
+  onExpandedChange: (keys: Set<Key>) => void;
+  onNavigate?: (() => void) | undefined;
+}
+
+function NavTree({
+  idPrefix,
+  groups,
+  activeGroupId,
+  expandedKeys,
+  onExpandedChange,
+  onNavigate,
+}: NavTreeProps) {
+  return (
+    <RacDisclosureGroup
+      allowsMultipleExpanded
+      expandedKeys={expandedKeys}
+      onExpandedChange={onExpandedChange}
+      className={styles.navGroups ?? ''}
+    >
+      {groups.map((group) => {
+        const isActiveGroup = group.id === activeGroupId;
+        const isExpanded = expandedKeys.has(group.id);
+        const totalItems = countNavGroupItems(group);
+
+        return (
+          <RacDisclosure
+            key={group.id}
+            id={group.id}
+            className={styles.navGroup ?? ''}
+            data-nav-group={group.id}
+            data-active-group={isActiveGroup ? 'true' : undefined}
+          >
+            <RacButton slot="trigger" className={styles.groupTrigger ?? ''}>
+              <span className={styles.groupTitle}>{group.title}</span>
+              <span className={styles.groupMeta}>
+                <span className={styles.groupCount} aria-hidden="true">
+                  {formatNumber(totalItems)}
+                </span>
+                <span className={styles.groupChevron} aria-hidden="true">
+                  <Icon icon={iconChevronDown} size="sm" />
+                </span>
+              </span>
+            </RacButton>
+
+            <RacDisclosurePanel className={styles.groupPanel ?? ''}>
+              {isExpanded && (
+                <div className={styles.groupPanelInner}>
+                  {group.subGroups.map((sub) => {
+                    const subHeadingId = sub.title
+                      ? `${idPrefix}-nav-${group.id}-${sub.id}`
+                      : undefined;
+
+                    return (
+                      <div key={sub.id} className={styles.subGroup}>
+                        {sub.title && (
+                          <p id={subHeadingId} className={styles.subGroupTitle}>
+                            {sub.title}
+                          </p>
+                        )}
+                        <ul className={styles.navList} aria-labelledby={subHeadingId}>
+                          {sub.items.map((item) => (
+                            <li key={resolveNavItemPath(item)} className={styles.navItem}>
+                              <Link
+                                to={item.to}
+                                {...(item.params ? { params: item.params } : {})}
+                                className={styles.navLink}
+                                activeOptions={{ exact: true, includeSearch: false }}
+                                activeProps={{ 'aria-current': 'page' }}
+                                {...(onNavigate ? { onClick: onNavigate } : {})}
+                              >
+                                {item.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </RacDisclosurePanel>
+          </RacDisclosure>
+        );
+      })}
+    </RacDisclosureGroup>
   );
 }
 

@@ -38,7 +38,9 @@
     direction: ltr;
     unicode-bidi: isolate;
     text-align: start;
+    max-inline-size: 100%;
     overflow: auto;
+    overscroll-behavior: contain;
   }
 
   .codePre {
